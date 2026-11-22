@@ -1,0 +1,174 @@
+// packages/database/prisma/schema.prisma
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum ContractSource {
+  PDF_UPLOAD
+  IMAGE_UPLOAD
+  EXTENSION_WEB
+  PASTE_TEXT
+}
+
+enum ContractType {
+  RENTAL_LEASE
+  TERMS_OF_SERVICE
+  GYM_SUBSCRIPTION
+  TELECOM
+  EMPLOYMENT
+  INSURANCE
+  OTHER
+}
+
+enum ScanStatus {
+  QUEUED
+  PARSING_OCR
+  CLASSIFYING
+  RETRIEVING_LAW
+  SYNTHESIZING
+  COMPLETED
+  FAILED
+}
+
+enum RiskSeverity {
+  SAFE
+  CAUTION
+  ABUSIVE
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  emailVerified Boolean    @default(false)
+  image         String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  documents     Document[]
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model Document {
+  id               String          @id @default(cuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  source           ContractSource
+  sourceUrl        String?
+  contractType     ContractType    @default(OTHER)
+  language         String          @default("ro") // "ro" | "en"
+  status           ScanStatus      @default(QUEUED)
+  riskScore        Int? // 0 to 100 deterministic score
+  executiveSummary String?         @db.Text
+  totalClauses     Int             @default(0)
+  abusiveCount     Int             @default(0)
+  cautionCount     Int             @default(0)
+  piiRedactedCount Int             @default(0)
+  fileStorageKey   String? // Encrypted object key (optional, auto-purged after 30d)
+  errorMessage     String?
+  clauses          ClauseFinding[]
+  actionDrafts     ActionDraft[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model ClauseFinding {
+  id                   String       @id @default(cuid())
+  documentId           String
+  document             Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  clauseIndex          Int
+  sectionHeading       String?
+  originalText         String       @db.Text
+  pageNumber           Int?
+  boundingBoxJson      Json? // { x0, y0, x1, y1, pageWidth, pageHeight }
+  severity             RiskSeverity
+  classifierConfidence Float // Calibrated probability [0.0, 1.0]
+  trapCategories       String[] // e.g. ["AUTO_RENEWAL_TRAP", "DISPROPORTIONATE_PENALTY"]
+  plainExplanation     String?      @db.Text
+  consumerImpact       String?      @db.Text
+  suggestedRewrite     String?      @db.Text
+  citedLawsJson        Json? // [{ statuteCode, articleNumber, snippet, relevanceScore }]
+
+  @@index([documentId, severity])
+}
+
+model LegalStatuteChunk {
+  id            String                      @id @default(cuid())
+  statuteCode   String // e.g. "LEGEA_193_2000", "OUG_34_2014", "COD_CIVIL"
+  statuteTitle  String
+  jurisdiction  String // "RO" | "EU"
+  articleNumber String // e.g. "Art. 4 alin. (1)", "Anexa lit. i)"
+  contractScope String[] // e.g. ["RENTAL_LEASE", "ALL"]
+  language      String // "ro" | "en"
+  content       String                      @db.Text
+  embedding     Unsupported("vector(1024)") // BAAI/bge-m3 embedding vector
+  createdAt     DateTime                    @default(now())
+
+  @@index([statuteCode, jurisdiction])
+}
+
+model ActionDraft {
+  id          String   @id @default(cuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  draftType   String // "NEGOTIATION_EMAIL" | "ANPC_COMPLAINT" | "WITHDRAWAL_NOTICE"
+  language    String   @default("ro")
+  subjectLine String
+  bodyText    String   @db.Text
+  createdAt   DateTime @default(now())
+}

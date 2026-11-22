@@ -1,0 +1,101 @@
+[
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Contractul de locațiune (Art. 1777–1823)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1786–1789",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Locatorul (proprietarul) este obligat să predea bunul în stare corespunzătoare destinației, să îl mențină în stare corespunzătoare de folosință pe toată durata locațiunii, să efectueze toate reparațiile capitale necesare și să asigure locatarului folosința liniștită și utilă a locuinței fără tulburări."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Contractul de locațiune (Art. 1777–1823)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1788 alin. (1)–(3)",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Proprietarul are obligația legală de a efectua reparațiile necesare pentru menținerea bunului în stare de întrebuințare; în sarcina chiriașului cad doar reparațiile locative de întreținere curentă rezultate din folosința obișnuită. Clauzele care transferă integral reparațiile structurale sau capitale asupra chiriașului sunt abuzive."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Contractul de locațiune (Art. 1777–1823)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1810",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Tacita relocațiune operează numai dacă, după împlinirea termenului, chiriașul continuă să folosească bunul și să își îndeplinească obligațiile fără împotrivirea proprietarului; noul contract se consideră încheiat pe durată nedeterminată, permițând denunțarea cu preaviz legal, nu o nouă perioadă fixă obligatorie de un an."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Contractul de locațiune (Art. 1777–1823)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1816",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Dacă locațiunea a fost încheiată fără determinarea duratei, oricare dintre părți poate denunța contractul prin notificare scrisă cu respectarea unui termen rezonabil de preaviz stabilit de lege sau de uzanțe; rezilierea instantanee fără preaviz este nelegală."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Contractul de locațiune (Art. 1777–1823)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1817",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Rezilierea locațiunii pentru neexecutarea obligațiilor presupune neîndeplinirea culpabilă și fără justificare a obligațiilor esențiale ale uneia dintre părți; proprietarul nu poate impune rezilierea discreționară și evacuarea forțată fără respectarea procedurii legale."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Restituirea bunului și uzura normală",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1821 alin. (1)",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "La încetarea locațiunii, locatarul restituie bunul în starea primită, însă locatarul nu răspunde pentru pieirea sau deteriorarea rezultată din vechime ori din folosința normală (uzura normală) a bunului. Reținerea integrală a garanției de către proprietar pentru uzură normală a pereților sau mobilierului contravine acestui articol."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Închirierea locuințelor (Art. 1824–1835)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1824",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "În cazul închirierii locuințelor încheiate pe durată nedeterminată, proprietarul nu poate rezilia sau denunța contractul oricând fără preaviz: termenul minim legal de preaviz acordat chiriașului de către proprietar este de cel puțin 60 de zile (dacă chiria se plătește lunar sau la intervale mai mari) ori 15 zile (dacă intervalul de plată este mai mic de o lună)."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Închirierea locuințelor (Art. 1824–1835)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1825",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "În contractele de închiriere a locuințelor pe durată determinată, chiriașul poate denunța unilateral contractul cu un preaviz de cel puțin 60 de zile, orice clauză contrară fiind considerată nescrisă. Proprietarul poate denunța contractul înainte de termen doar dacă acest drept a fost prevăzut expres pentru nevoile locative proprii sau ale familiei sale și numai cu respectarea unui preaviz legal minim, niciodată oricând fără preaviz."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Închirierea locuințelor (Art. 1824–1835)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1826",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Sunt considerate nescrise și lipsite de orice efect clauzele din contractul de închiriere a locuinței prin care chiriașul este obligat la plata asigurării impuse discreționar de proprietar, la răspundere solidară pentru daune neproduse de el ori prin care se restrâng drepturile imperative ale chiriașului prevăzute de Codul Civil."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Codul Civil al României - Închirierea locuințelor (Art. 1824–1835)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1827–1831",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Locuința trebuie să fie corespunzătoare locuirii și să nu pună în pericol sănătatea chiriașului; dacă proprietarul nu remediază viciile grave, chiriașul poate cere rezilierea sau reducerea chiriei. Evacuarea chiriașului nu se poate realiza abuziv de către proprietar fără hotărâre judecătorească și respectarea garanțiilor legale, iar intrarea neanunțată a proprietarului în apartament încalcă dreptul la folosință liniștită și inviolabilitatea domiciliului."
+  },
+  {
+    "statute_code": "COD_CIVIL",
+    "statute_title": "Romanian Civil Code - Residential Lease Protections (Art. 1821, 1824–1826)",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1821 & 1824–1826 (EN Summary)",
+    "contract_scope": ["RENTAL_LEASE"],
+    "language": "en",
+    "content": "Under Romanian residential lease law, landlords cannot terminate a lease at any time without prior notice (minimum 60-day statutory notice applies for monthly leases), tenants cannot be held liable or lose their security deposit for normal wear and tear, tenants retain a statutory right to terminate fixed-term leases with 60 days notice, and clauses waiving these protections are deemed null and unwritten."
+  }
+]

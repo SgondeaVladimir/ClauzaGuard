@@ -1,0 +1,110 @@
+[
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive din contractele încheiate între profesioniști și consumatori",
+    "jurisdiction": "RO",
+    "article_number": "Art. 1 alin. (3)",
+    "contract_scope": ["ALL"],
+    "language": "ro",
+    "content": "Profesioniștilor le este interzis să introducă clauze abuzive în contractele încheiate cu consumatorii. Orice contract destinat consumatorilor trebuie redactat în termeni clari, inteligibili și fără echivoc."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive din contractele încheiate între profesioniști și consumatori",
+    "jurisdiction": "RO",
+    "article_number": "Art. 4 alin. (1)",
+    "contract_scope": ["ALL"],
+    "language": "ro",
+    "content": "O clauză contractuală care nu a fost negociată direct cu consumatorul este considerată abuzivă dacă, prin ea însăși sau împreună cu alte prevederi ale contractului, creează un dezechilibru semnificativ între drepturile și obligațiile părților, în detrimentul consumatorului și contrar cerințelor bunei-credințe."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive din contractele încheiate între profesioniști și consumatori",
+    "jurisdiction": "RO",
+    "article_number": "Art. 6",
+    "contract_scope": ["ALL"],
+    "language": "ro",
+    "content": "Clauzele abuzive incluse în contract și constatate personal ori prin organele abilitate nu produc efecte asupra consumatorului. Contractul continuă să se deruleze cu acordul consumatorului numai dacă poate continua după eliminarea clauzelor abuzive."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. a)",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Este considerată abuzivă clauza care dă dreptul profesionistului sau furnizorului de a modifica unilateral clauzele contractului, tarifele, condițiile sau caracteristicile serviciului, fără a avea un motiv întemeiat prevăzut expres în contract și fără dreptul consumatorului de a rezilia gratuit contractul."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. c)",
+    "contract_scope": ["ALL", "RENTAL_LEASE", "GYM_SUBSCRIPTION", "TELECOM"],
+    "language": "ro",
+    "content": "Este abuzivă clauza care îi permite profesionistului să rețină sumele plătite de consumator (avans, garanție, depozit) în cazul în care consumatorul nu mai încheie sau nu execută contractul, fără a prevedea o despăgubire echivalentă pentru consumator atunci când profesionistul nu își execută obligațiile."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. g)",
+    "contract_scope": ["ALL", "RENTAL_LEASE", "TELECOM", "GYM_SUBSCRIPTION", "TERMS_OF_SERVICE"],
+    "language": "ro",
+    "content": "Este considerată abuzivă clauza care dă dreptul exclusiv profesionistului, proprietarului sau furnizorului să rezilieze sau să denunțe unilateral contractul oricând, discreționar și fără preaviz rezonabil, mai ales în contractele pe durată nedeterminată, fără a acorda același drept consumatorului."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. h)",
+    "contract_scope": ["ALL", "GYM_SUBSCRIPTION", "TELECOM", "TERMS_OF_SERVICE", "RENTAL_LEASE"],
+    "language": "ro",
+    "content": "Este abuzivă clauza de prelungire automată (reînnoire tacită) a unui contract pe durată determinată în lipsa manifestării de voință a consumatorului, atunci când termenul-limită pentru notificarea refuzului prelungirii este stabilit nejustificat de devreme față de data expirării contractului."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. i)",
+    "contract_scope": ["ALL", "RENTAL_LEASE", "GYM_SUBSCRIPTION", "TELECOM"],
+    "language": "ro",
+    "content": "Este abuzivă clauza care obligă consumatorul la plata unor sume disproporționat de mari, penalități excesive sau despăgubiri nejustificate în raport cu prejudiciul real produs profesionistului în cazul neîndeplinirii obligațiilor ori al rezilierii anticipate."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. j)",
+    "contract_scope": ["ALL", "TELECOM", "GYM_SUBSCRIPTION", "TERMS_OF_SERVICE"],
+    "language": "ro",
+    "content": "Este abuzivă clauza care permite profesionistului să majoreze unilateral prețul sau chiria fără a oferi consumatorului dreptul corelativ de a anula ori rezilia contractul fără penalități atunci când prețul final depășește substanțial prețul convenit inițial."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. l)",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "INSURANCE", "GYM_SUBSCRIPTION"],
+    "language": "ro",
+    "content": "Este abuzivă clauza care exclude sau limitează nejustificat răspunderea legală a profesionistului în caz de prejudiciu, neexecutare totală sau parțială, vătămare ori defectare a serviciului sau bunului furnizat consumatorului."
+  },
+  {
+    "statute_code": "LEGEA_193_2000",
+    "statute_title": "Legea nr. 193/2000 privind clauzele abuzive (Anexa - Lista clauzelor considerate abuzive)",
+    "jurisdiction": "RO",
+    "article_number": "Anexa lit. t)",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "TELECOM", "EMPLOYMENT"],
+    "language": "ro",
+    "content": "Este abuzivă clauza care exclude sau restrânge dreptul consumatorului de a introduce o acțiune în justiție, îl obligă exclusiv la arbitraj privat ori impune o instanță competentă și o lege aplicabilă străină care îngreunează excesiv exercitarea drepturilor legale."
+  },
+  {
+    "statute_code": "EU_DIR_93_13",
+    "statute_title": "EU Directive 93/13/EEC on Unfair Terms in Consumer Contracts (transposed by Romanian Law 193/2000)",
+    "jurisdiction": "EU",
+    "article_number": "Art. 3 & Annex (1)",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "GYM_SUBSCRIPTION", "TELECOM", "RENTAL_LEASE"],
+    "language": "en",
+    "content": "A non-individually negotiated consumer contract term is unfair and non-binding when it creates a significant imbalance to the consumer's detriment, including unilateral price hikes, unilateral modification without valid reason, unilateral termination without notice, disproportionate early-termination penalties, hidden automatic renewals, broad liability waivers, and mandatory arbitration or unfair foreign jurisdiction clauses."
+  }
+]

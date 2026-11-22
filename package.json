@@ -1,0 +1,28 @@
+{
+  "name": "clauzaguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ClauzaGuard - EU & Romanian Fine Print Contract Detector",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @clauzaguard/web dev",
+    "dev:web": "pnpm --filter @clauzaguard/web dev",
+    "dev:extension": "pnpm --filter @clauzaguard/extension dev",
+    "build": "pnpm --filter @clauzaguard/shared build && pnpm --filter @clauzaguard/database db:generate && pnpm --filter @clauzaguard/web build && pnpm --filter @clauzaguard/extension build",
+    "build:extension": "pnpm --filter @clauzaguard/extension build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @clauzaguard/database db:generate",
+    "db:migrate": "pnpm --filter @clauzaguard/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @clauzaguard/database db:migrate:deploy",
+    "db:push": "pnpm --filter @clauzaguard/database db:push",
+    "db:setup-vectors": "pnpm --filter @clauzaguard/database db:setup-vectors",
+    "db:studio": "pnpm --filter @clauzaguard/database db:studio",
+    "docker:up": "docker compose up -d postgres",
+    "docker:up:all": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  }
+}

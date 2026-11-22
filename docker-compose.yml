@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: clauzaguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-clauzaguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clauzaguard_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-clauzaguard}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - clauzaguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-clauzaguard} -d ${POSTGRES_DB:-clauzaguard}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml-engine:
+    build:
+      context: ./services/ml-engine
+      dockerfile: Dockerfile
+    container_name: clauzaguard-ml-engine
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-clauzaguard}:${POSTGRES_PASSWORD:-clauzaguard_dev}@postgres:5432/${POSTGRES_DB:-clauzaguard}
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:-clauzaguard-dev-service-token}
+      APP_ENV: ${APP_ENV:-development}
+      CORS_ORIGINS: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    ports:
+      - "${ML_ENGINE_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  clauzaguard_pgdata:

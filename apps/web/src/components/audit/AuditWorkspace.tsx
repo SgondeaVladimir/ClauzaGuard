@@ -1,0 +1,317 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  FileWarning,
+  Lock,
+  Mail,
+  Trash2,
+} from "lucide-react";
+import {
+  ActionDraftModal,
+  type ActionDraftKind,
+} from "@/components/actions/ActionDraftModal";
+import {
+  CitationModal,
+  type LawCitationItem,
+} from "@/components/audit/CitationModal";
+import {
+  ClauseCard,
+  type AuditClauseItem,
+} from "@/components/audit/ClauseCard";
+import { RiskGauge } from "@/components/audit/RiskGauge";
+
+const ContractPdfViewer = dynamic(
+  () =>
+    import("@/components/pdf/ContractPdfViewer").then(
+      (mod) => mod.ContractPdfViewer,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full min-h-[520px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-sm text-slate-500">
+        Initializing PDF viewer...
+      </div>
+    ),
+  },
+);
+
+export interface AuditDocumentPayload {
+  id: string;
+  title: string;
+  source: "PDF_UPLOAD" | "IMAGE_UPLOAD" | "EXTENSION_WEB" | "PASTE_TEXT";
+  contractType: string;
+  language: string;
+  status: string;
+  riskScore: number | null;
+  executiveSummary: string | null;
+  totalClauses: number;
+  abusiveCount: number;
+  cautionCount: number;
+  piiRedactedCount: number;
+  hasStoredFile: boolean;
+  errorMessage: string | null;
+  createdAt: string;
+  clauses: AuditClauseItem[];
+}
+
+type FilterTab = "ALL" | "ABUSIVE" | "CAUTION" | "SAFE";
+
+export function AuditWorkspace({
+  document: doc,
+}: {
+  document: AuditDocumentPayload;
+}) {
+  const router = useRouter();
+  const [filter, setFilter] = useState<FilterTab>(
+    doc.abusiveCount > 0 ? "ALL" : "ALL",
+  );
+  const [selectedClauseId, setSelectedClauseId] = useState<string | null>(
+    () =>
+      doc.clauses.find((c) => c.severity === "ABUSIVE")?.id ??
+      doc.clauses.find((c) => c.severity === "CAUTION")?.id ??
+      null,
+  );
+  const [activeCitation, setActiveCitation] = useState<LawCitationItem | null>(
+    null,
+  );
+  const [actionDraftKind, setActionDraftKind] =
+    useState<ActionDraftKind | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const filteredClauses = useMemo(() => {
+    const ordered = [...doc.clauses].sort((a, b) => {
+      const rank = { ABUSIVE: 0, CAUTION: 1, SAFE: 2 };
+      if (rank[a.severity] !== rank[b.severity]) {
+        return rank[a.severity] - rank[b.severity];
+      }
+      return a.clauseIndex - b.clauseIndex;
+    });
+    if (filter === "ALL") return ordered;
+    return ordered.filter((c) => c.severity === filter);
+  }, [doc.clauses, filter]);
+
+  function handleSelectFromPdf(clauseId: string) {
+    setSelectedClauseId(clauseId);
+    const clause = doc.clauses.find((c) => c.id === clauseId);
+    if (clause && filter !== "ALL" && filter !== clause.severity) {
+      setFilter("ALL");
+    }
+    setTimeout(() => {
+      const el = document.getElementById(`clause-card-${clauseId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 60);
+  }
+
+  async function handleDeleteAndShred() {
+    const confirmed = window.confirm(
+      "Permanently delete this audit report and shred the uploaded contract file from disk? This action cannot be undone.",
+    );
+    if (!confirmed) return;
+
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/documents/${doc.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        throw new Error("Failed to delete document.");
+      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setDeleting(false);
+      alert("Could not delete document. Please try again.");
+    }
+  }
+
+  const safeCount = Math.max(
+    0,
+    doc.totalClauses - doc.abusiveCount - doc.cautionCount,
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* Top Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-2xs">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Dashboard
+          </Link>
+          <div className="min-w-0">
+            <h1 className="truncate text-base font-bold text-slate-900">
+              {doc.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>{doc.contractType.replaceAll("_", " ")}</span>
+              <span>•</span>
+              <span className="uppercase">{doc.language}</span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                <Lock className="h-3 w-3" />
+                {doc.piiRedactedCount} PII token
+                {doc.piiRedactedCount === 1 ? "" : "s"} masked locally
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          disabled={deleting}
+          onClick={() => void handleDeleteAndShred()}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          {deleting ? "Shredding..." : "Delete Document & Shred Data"}
+        </button>
+      </div>
+
+      {/* Low OCR Quality Warning (Section 10 Guardrail) */}
+      {doc.errorMessage && (
+        <div className="flex items-center gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+          <span>{doc.errorMessage}</span>
+        </div>
+      )}
+
+      {/* 60% / 40% Split-Screen Workspace */}
+      <div className="grid gap-5 lg:grid-cols-12 lg:h-[calc(100vh-14rem)]">
+        {/* Left Pane (60% -> 7 cols) */}
+        <div className="min-h-[520px] lg:col-span-7 lg:h-full">
+          <ContractPdfViewer
+            documentId={doc.id}
+            source={doc.source}
+            hasStoredFile={doc.hasStoredFile}
+            filename={doc.title}
+            clauses={doc.clauses}
+            selectedClauseId={selectedClauseId}
+            onSelectClause={handleSelectFromPdf}
+          />
+        </div>
+
+        {/* Right Pane (40% -> 5 cols) */}
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs lg:col-span-5 lg:h-full">
+          {/* Risk Gauge + Summary Header */}
+          <div className="border-b border-slate-200 bg-slate-50/70 p-5">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+              <div className="shrink-0">
+                <RiskGauge
+                  score={doc.riskScore ?? 0}
+                  language={doc.language}
+                />
+              </div>
+              <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  Executive Summary
+                </h2>
+                <p className="text-xs leading-relaxed text-slate-700">
+                  {doc.executiveSummary ||
+                    "Audit completed. Click any clause below to inspect its statutory grounding."}
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-1 sm:justify-start">
+                  <span className="rounded-md bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-700">
+                    {doc.abusiveCount} Red Flags
+                  </span>
+                  <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                    {doc.cautionCount} Cautions
+                  </span>
+                  <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                    {safeCount} Safe
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {(
+                [
+                  ["ALL", `All (${doc.totalClauses})`],
+                  ["ABUSIVE", `Red Flags Only (${doc.abusiveCount})`],
+                  ["CAUTION", `Cautions (${doc.cautionCount})`],
+                  ["SAFE", `Safe (${safeCount})`],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFilter(key)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    filter === key
+                      ? "bg-slate-900 text-white"
+                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Scrollable Clause Cards */}
+          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+            {filteredClauses.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
+                No clauses match this filter.
+              </div>
+            ) : (
+              filteredClauses.map((clause) => (
+                <ClauseCard
+                  key={clause.id}
+                  clause={clause}
+                  isSelected={selectedClauseId === clause.id}
+                  onSelect={() => setSelectedClauseId(clause.id)}
+                  onInspectCitation={(cit) => setActiveCitation(cit)}
+                />
+              ))
+            )}
+          </div>
+
+          {/* Floating Bottom Counter-Action CTA Bar */}
+          <div className="flex flex-wrap gap-2 border-t border-slate-200 bg-white p-3.5">
+            <button
+              type="button"
+              onClick={() => setActionDraftKind("NEGOTIATION_EMAIL")}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              Generate Negotiation Email
+            </button>
+            <button
+              type="button"
+              onClick={() => setActionDraftKind("ANPC_COMPLAINT")}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-50"
+            >
+              <FileWarning className="h-3.5 w-3.5 text-amber-600" />
+              Draft ANPC / Withdrawal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <CitationModal
+        citation={activeCitation}
+        onClose={() => setActiveCitation(null)}
+      />
+
+      <ActionDraftModal
+        documentId={doc.id}
+        defaultLanguage={doc.language === "en" ? "en" : "ro"}
+        initialDraftType={actionDraftKind}
+        onClose={() => setActionDraftKind(null)}
+      />
+    </div>
+  );
+}

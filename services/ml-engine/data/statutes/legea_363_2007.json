@@ -1,0 +1,29 @@
+[
+  {
+    "statute_code": "LEGEA_363_2007",
+    "statute_title": "Legea nr. 363/2007 privind combaterea practicilor incorecte ale comercianților în relația cu consumatorii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 4 alin. (1)",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION"],
+    "language": "ro",
+    "content": "Sunt interzise practicile comerciale incorecte, înșelătoare sau agresive ale comercianților față de consumatori, care contravin diligenței profesionale și deformează semnificativ comportamentul economic al consumatorului mediu."
+  },
+  {
+    "statute_code": "LEGEA_363_2007",
+    "statute_title": "Legea nr. 363/2007 privind combaterea practicilor incorecte ale comercianților în relația cu consumatorii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 6–7",
+    "contract_scope": ["ALL", "TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "INSURANCE"],
+    "language": "ro",
+    "content": "Constituie practică comercială înșelătoare ascunderea sau furnizarea neclară, ambiguă ori întârziată a informațiilor esențiale privind prețul real, comisioanele ascunse, recurența abonamentului, reînnoirea automată sau restricțiile de anulare."
+  },
+  {
+    "statute_code": "LEGEA_363_2007",
+    "statute_title": "Legea nr. 363/2007 privind combaterea practicilor incorecte ale comercianților în relația cu consumatorii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 8–9",
+    "contract_scope": ["ALL", "GYM_SUBSCRIPTION", "TELECOM", "TERMS_OF_SERVICE"],
+    "language": "ro",
+    "content": "Constituie practică comercială agresivă impunerea de obstacole oneroase sau disproporționate (precum solicitarea prezenței fizice ori a scrisorii recomandate pentru a anula un abonament încheiat online) menite să împiedice consumatorul să își exercite dreptul contractual de reziliere sau schimbare a furnizorului."
+  }
+]

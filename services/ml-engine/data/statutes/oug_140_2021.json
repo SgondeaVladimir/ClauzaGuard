@@ -1,0 +1,38 @@
+[
+  {
+    "statute_code": "OUG_140_2021",
+    "statute_title": "OUG nr. 140/2021 privind anumite aspecte referitoare la contractele de vânzare de bunuri",
+    "jurisdiction": "RO",
+    "article_number": "Art. 5 & Art. 9 alin. (1)",
+    "contract_scope": ["TERMS_OF_SERVICE", "ALL"],
+    "language": "ro",
+    "content": "Vânzătorul răspunde față de consumator pentru orice neconformitate existentă la momentul livrării bunului și constatată în termen de 2 ani (garanția legală de conformitate de 2 ani). Clauzele care reduc garanția legală sub 2 ani sau exclud răspunderea pentru produse defecte sunt nule."
+  },
+  {
+    "statute_code": "OUG_140_2021",
+    "statute_title": "OUG nr. 140/2021 privind anumite aspecte referitoare la contractele de vânzare de bunuri",
+    "jurisdiction": "RO",
+    "article_number": "Art. 11 alin. (1)–(4)",
+    "contract_scope": ["TERMS_OF_SERVICE", "ALL"],
+    "language": "ro",
+    "content": "În caz de neconformitate sau produs defect, consumatorul are dreptul legal la remediere gratuită prin reparare ori înlocuire în maximum 15 zile calendaristice, sau la reducerea proporțională a prețului ori încetarea contractului cu rambursarea integrală a banilor. Vânzătorul nu poate impune taxe de constatare sau reparație în perioada garanției legale."
+  },
+  {
+    "statute_code": "OUG_140_2021",
+    "statute_title": "OUG nr. 140/2021 privind anumite aspecte referitoare la contractele de vânzare de bunuri",
+    "jurisdiction": "RO",
+    "article_number": "Art. 12 & Art. 15",
+    "contract_scope": ["TERMS_OF_SERVICE", "ALL"],
+    "language": "ro",
+    "content": "Orice neconformitate constatată în termen de 1 an de la livrare se prezumă că a existat la momentul livrării, sarcina probei revenind vânzătorului. Garanția comercială nu poate restrânge sau înlocui garanția legală obligatorie de conformitate de 2 ani."
+  },
+  {
+    "statute_code": "OUG_140_2021",
+    "statute_title": "Romanian GEO 140/2021 (transposing EU Sale of Goods Directive 2019/771)",
+    "jurisdiction": "EU",
+    "article_number": "Art. 9–12 (2-Year Legal Conformity Warranty)",
+    "contract_scope": ["TERMS_OF_SERVICE", "ALL"],
+    "language": "en",
+    "content": "Consumers in Romania and the EU benefit from a mandatory 2-year legal guarantee of conformity for goods, with free repair or replacement within 15 days or a full refund. Contract clauses stating products are sold 'as is' with zero warranty or limiting remedies to store credit only are unenforceable."
+  }
+]

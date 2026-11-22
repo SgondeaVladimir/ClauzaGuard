@@ -1,0 +1,74 @@
+[
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 6 alin. (1)",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "ro",
+    "content": "Înainte ca un contract la distanță sau online să producă efecte, profesionistul trebuie să informeze clar consumatorul despre prețul total cu toate taxele incluse, durata contractului, condițiile de reînnoire automată, costurile ascunse și condițiile de reziliere sau retragere."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 9 alin. (1)",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "ro",
+    "content": "Consumatorul beneficiază de o perioadă legală de 14 zile calendaristice (sau 30 de zile în cazul contractelor încheiate în contextul vizitelor nesolicitate ori excursiilor comerciale) pentru a se retrage dintr-un contract la distanță sau online, fără a fi nevoit să justifice decizia și fără penalități suplimentare."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 10 alin. (1)",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "ro",
+    "content": "Dacă profesionistul nu a informat consumatorul despre dreptul legal de retragere de 14 zile înainte de încheierea contractului la distanță, termenul de retragere se prelungește automat cu 12 luni de la sfârșitul perioadei inițiale de retragere."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 11–12",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "ro",
+    "content": "Consumatorul își exercită dreptul de retragere prin formularul model sau printr-o declarație neechivocă trimisă înainte de expirarea celor 14 zile. Profesionistul nu poate impune proceduri abuzive (precum prezență fizică obligatorie) care blochează retragerea din contractele încheiate online."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 13 alin. (1)",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "ALL"],
+    "language": "ro",
+    "content": "În urma retragerii consumatorului din contractul la distanță, profesionistul are obligația să ramburseze toate sumele primite, inclusiv costurile livrării standard, fără întârzieri nejustificate și nu mai târziu de 14 zile calendaristice de la data la care este informat despre decizia de retragere."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 14 alin. (2)",
+    "contract_scope": ["TERMS_OF_SERVICE", "ALL"],
+    "language": "ro",
+    "content": "Consumatorul suportă doar costurile directe legate de returnarea produselor, și numai dacă profesionistul l-a informat clar în prealabil despre această obligație. Orice taxă suplimentară de procesare a returului sau penalitate de retragere este nelegală."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "OUG nr. 34/2014 privind drepturile consumatorilor în cadrul contractelor încheiate cu profesioniștii",
+    "jurisdiction": "RO",
+    "article_number": "Art. 15–16",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "ro",
+    "content": "Retragerea din contractul principal încetează automat și contractele auxiliare fără costuri pentru consumator. Excepțiile de la dreptul de retragere (bunuri sigilate din motive de igienă, produse personalizate, conținut digital descărcat cu acordul expres prealabil al consumatorului) sunt strict limitate de lege și nu pot fi extinse abuziv."
+  },
+  {
+    "statute_code": "OUG_34_2014",
+    "statute_title": "Romanian GEO 34/2014 (transposing EU Consumer Rights Directive 2011/83/EU)",
+    "jurisdiction": "EU",
+    "article_number": "Art. 9–14 (Distance Withdrawal & Refunds)",
+    "contract_scope": ["TERMS_OF_SERVICE", "TELECOM", "GYM_SUBSCRIPTION", "ALL"],
+    "language": "en",
+    "content": "For online and distance contracts, EU and Romanian consumers have a mandatory 14-day right of withdrawal without giving a reason or paying penalties, and traders must refund all payments within 14 days. Clauses stating 'all sales are final', 'no refunds under any circumstances', or charging restocking fees violate statutory consumer withdrawal rights."
+  }
+]

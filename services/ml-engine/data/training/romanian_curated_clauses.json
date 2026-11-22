@@ -1,0 +1,212 @@
+[
+  {
+    "text": "Proprietarul își rezervă dreptul de a reține integral garanția pentru orice urmă de uzură normală a pereților sau a mobilierului.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["ILLEGAL_DEPOSIT_RETENTION"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Proprietarul poate rezilia contractul oricând fără preaviz și fără intervenția instanței judecătorești, evacuând locatarul imediat.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["UNILATERAL_MODIFICATION"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Proprietarul poate majora unilateral chiria oricând pe durata contractului, fără acordul scris prealabil al chiriașului.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["UNILATERAL_MODIFICATION"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "În cazul denunțării anticipate de către chiriaș, acesta datorează penalități egale cu întreaga chirie rămasă până la finalul perioadei contractuale.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["DISPROPORTIONATE_PENALTY"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Contractul se prelungește automat pe o nouă perioadă de un an dacă locatarul nu trimite notificare scrisă cu 60 de zile înainte de expirare.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["AUTO_RENEWAL_TRAP"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Toate reparațiile capitale și structurale ale imobilului cad exclusiv în sarcina chiriașului.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["LIABILITY_WAIVER"],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Anularea abonamentului la sală se face exclusiv prin prezență fizică la recepție cu cel puțin 60 de zile înainte, iar sumele plătite nu se rambursează.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["RESTRICTED_WITHDRAWAL"],
+    "language": "ro",
+    "contract_type": "GYM_SUBSCRIPTION"
+  },
+  {
+    "text": "Operatorul telecom își rezervă dreptul de a modifica unilateral tarifele fără notificarea clientului, iar clientul datorează penalități de întârziere de 5% pe zi.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["UNILATERAL_MODIFICATION", "DISPROPORTIONATE_PENALTY"],
+    "language": "ro",
+    "contract_type": "TELECOM"
+  },
+  {
+    "text": "Comenzile online nu pot fi anulate și consumatorul renunță la dreptul de retragere de 14 zile fără rambursare.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["RESTRICTED_WITHDRAWAL"],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Furnizorul poate vinde datele personale ale utilizatorului către terți parteneri de marketing și își rezervă un drept perpetuu și irevocabil asupra conținutului.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["DATA_EXPLOITATION"],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Consumatorul renunță la dreptul de a se adresa instanței din România, litigiile fiind soluționate exclusiv prin arbitraj privat în Delaware.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["UNFAIR_JURISDICTION"],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Furnizorul nu își asumă sub nicio formă răspunderea pentru niciun fel de prejudiciu, defect sau nefuncționare a serviciului plătit.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["LIABILITY_WAIVER"],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Furnizorul își rezervă dreptul de a actualiza periodic condițiile de utilizare prin afișare pe website.",
+    "severity": "CAUTION",
+    "trap_categories": ["UNILATERAL_MODIFICATION"],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Abonamentul lunar se reînnoiește automat la fiecare dată de facturare până la solicitarea de anulare.",
+    "severity": "CAUTION",
+    "trap_categories": ["AUTO_RENEWAL_TRAP"],
+    "language": "ro",
+    "contract_type": "GYM_SUBSCRIPTION"
+  },
+  {
+    "text": "We reserve the right to modify these terms and pricing from time to time.",
+    "severity": "CAUTION",
+    "trap_categories": ["UNILATERAL_MODIFICATION"],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "All sales are final and no refunds under any circumstances will be issued; you waive your 14-day right of withdrawal.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["RESTRICTED_WITHDRAWAL"],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "By using this service you agree to mandatory binding arbitration and waive your right to sue in court or participate in a class action.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["UNFAIR_JURISDICTION"],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "You grant us a perpetual, irrevocable right to sell your personal data to third-party brokers.",
+    "severity": "ABUSIVE",
+    "trap_categories": ["DATA_EXPLOITATION"],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Chiria lunară în cuantum de 500 EUR se achită prin transfer bancar până la data de 5 a fiecărei luni.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Garanția va fi restituită integral în 15 zile de la predarea apartamentului, cu excepția deteriorărilor care depășesc uzura normală.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Oricare dintre părți poate denunța contractul cu un preaviz scris de cel puțin 60 de zile calendaristice.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Locatorul se obligă să predea apartamentul curat, funcțional și cu toate utilitățile conectate la data semnării.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Consumatorul beneficiază de drept de retragere de 14 zile calendaristice fără penalități și de garanție legală de conformitate de 2 ani.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "Prezentul contract a fost încheiat astăzi în două exemplare originale, câte unul pentru fiecare parte.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Consumatorul va utiliza bunul cu diligență, conform destinației sale locative, și va respecta regulamentul de ordine interioară al imobilului.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Facturile de utilități aferente consumului lunar de energie electrică, apă și gaze naturale vor fi achitate de locatar pe baza indexului contoarelor.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "ro",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "Customers receive a 14-day right of withdrawal for online orders and full refunds within 14 calendar days.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "All notices under this agreement shall be sent in writing via email to the contact addresses listed in Section 1.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "en",
+    "contract_type": "TERMS_OF_SERVICE"
+  },
+  {
+    "text": "The landlord is responsible for structural repairs and maintaining the heating installation in proper working order.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "en",
+    "contract_type": "RENTAL_LEASE"
+  },
+  {
+    "text": "This agreement takes effect on the date signed by both parties and continues for an initial period of twelve months.",
+    "severity": "SAFE",
+    "trap_categories": [],
+    "language": "en",
+    "contract_type": "RENTAL_LEASE"
+  }
+]

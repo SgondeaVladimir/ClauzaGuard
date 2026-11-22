@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/services/ml-engine/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": ["${workspaceFolder}/services/ml-engine"]
+}

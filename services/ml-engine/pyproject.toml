@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clauzaguard-ml-engine"
+version = "0.1.0"
+description = "ClauzaGuard AI/ML Microservice (OCR, PII Scrubbing, Clause Classification, Legal RAG, Grounded Synthesis)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "psycopg[binary]>=3.2.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.12",
+    "docling>=2.140.0",
+    "rapidocr-onnxruntime>=1.4.0",
+    "pypdf>=5.0.0",
+    "pillow>=10.4.0",
+    "sentence-transformers>=3.2.0",
+    "pgvector>=0.3.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+training = [
+    "datasets>=3.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
