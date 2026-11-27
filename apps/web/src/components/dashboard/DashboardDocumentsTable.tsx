@@ -7,10 +7,11 @@ import {
   ArrowUpRight,
   FileText,
   Lock,
+  Search,
   ShieldAlert,
   Trash2,
 } from "lucide-react";
-import { getRiskBand } from "@clauzaguard/shared";
+import { getRiskBand, type RiskBand } from "@clauzaguard/shared";
 
 export interface DashboardDocSummary {
   id: string;
@@ -33,7 +34,19 @@ export function DashboardDocumentsTable({
 }) {
   const router = useRouter();
   const [documents, setDocuments] = useState(initialDocuments);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [riskFilter, setRiskFilter] = useState<"ALL" | RiskBand>("ALL");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const visibleDocuments = documents.filter((doc) => {
+    const matchesSearch =
+      !searchQuery.trim() ||
+      doc.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+      doc.contractType.toLowerCase().includes(searchQuery.trim().toLowerCase());
+    const matchesRisk =
+      riskFilter === "ALL" || getRiskBand(doc.riskScore ?? 0) === riskFilter;
+    return matchesSearch && matchesRisk;
+  });
 
   async function handleDelete(docId: string, title: string) {
     const confirmed = window.confirm(
@@ -77,7 +90,7 @@ export function DashboardDocumentsTable({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             Past Contract Audits
@@ -95,8 +108,51 @@ export function DashboardDocumentsTable({
         </Link>
       </div>
 
+      {/* Search & Risk Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3">
+        <div className="relative min-w-[220px] flex-1 max-w-sm">
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by contract title or type..."
+            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 outline-none focus:border-slate-900"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              ["ALL", "All"],
+              ["HIGH", "High Risk"],
+              ["MODERATE", "Moderate"],
+              ["LOW", "Low Risk"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setRiskFilter(key)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                riskFilter === key
+                  ? "bg-slate-900 text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="divide-y divide-slate-100">
-        {documents.map((doc) => {
+        {visibleDocuments.length === 0 ? (
+          <div className="p-8 text-center text-xs text-slate-500">
+            No contracts match your search or filter.
+          </div>
+        ) : (
+          visibleDocuments.map((doc) => {
           const score = doc.riskScore ?? 0;
           const band = getRiskBand(score);
           const badgeStyle =
@@ -170,7 +226,8 @@ export function DashboardDocumentsTable({
               </div>
             </div>
           );
-        })}
+          })
+        )}
       </div>
     </div>
   );

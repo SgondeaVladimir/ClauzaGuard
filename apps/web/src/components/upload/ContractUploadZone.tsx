@@ -30,6 +30,34 @@ const PROGRESS_STEPS = [
   "Generating Grounded Audit Report",
 ];
 
+const SAMPLE_ROMANIAN_LEASE = {
+  title: "Model Contract Închiriere Apartament (Demo)",
+  contractType: "RENTAL_LEASE",
+  rawText: `CAPITOLUL I - PĂRȚILE CONTRACTANTE
+
+1.1. Locatorul Ion Ionescu, identificat cu C.I. seria RX nr. 123456, CNP 1900515400013, telefon +40 721 234 567, email locator@exemplu.ro, închiriază apartamentul situat în București.
+
+1.2. Chiria lunară de 550 EUR se achită prin transfer bancar în contul IBAN RO49AAAA1B31007593840000 până la data de 5 a fiecărei luni.
+
+Art. 2 - Durata și reînnoirea
+
+2.1. Contractul se prelungește automat pe o nouă perioadă de un an dacă locatarul nu trimite notificare scrisă cu 60 de zile înainte de expirare.
+
+Art. 3 - Chiria și majorări
+
+3.1. Proprietarul poate majora unilateral chiria oricând pe durata contractului, fără acordul scris prealabil al chiriașului.
+
+Art. 4 - Garanția
+
+4.1. Proprietarul își rezervă dreptul de a reține integral garanția pentru orice urmă de uzură normală a pereților sau mobilierului.
+
+Art. 5 - Rezilierea
+
+5.1. Proprietarul poate rezilia contractul oricând fără preaviz și fără intervenția instanței judecătorești, evacuând locatarul imediat.
+
+5.2. În cazul denunțării anticipate de către chiriaș, acesta datorează penalități egale cu întreaga chirie rămasă până la finalul perioadei contractuale.`,
+};
+
 interface ContractUploadZoneProps {
   isAuthenticated: boolean;
 }
@@ -137,31 +165,50 @@ export function ContractUploadZone({
           PII Redaction Active: CNP &amp; IBAN masked locally
         </div>
 
-        <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setMode("file")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
-              mode === "file"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
+            disabled={submitting}
+            onClick={() => {
+              setMode("paste");
+              setContractType(SAMPLE_ROMANIAN_LEASE.contractType);
+              setLanguageHint("ro");
+              setPasteTitle(SAMPLE_ROMANIAN_LEASE.title);
+              setPasteText(SAMPLE_ROMANIAN_LEASE.rawText);
+              setError(null);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 disabled:opacity-50"
           >
-            <FileUp className="h-3.5 w-3.5" />
-            Upload File
+            <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+            Try Sample Romanian Lease
           </button>
-          <button
-            type="button"
-            onClick={() => setMode("paste")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
-              mode === "paste"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            <ClipboardPaste className="h-3.5 w-3.5" />
-            Paste Text
-          </button>
+
+          <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setMode("file")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                mode === "file"
+                  ? "bg-white text-slate-900 shadow-2xs"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              <FileUp className="h-3.5 w-3.5" />
+              Upload File
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("paste")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                mode === "paste"
+                  ? "bg-white text-slate-900 shadow-2xs"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              <ClipboardPaste className="h-3.5 w-3.5" />
+              Paste Text
+            </button>
+          </div>
         </div>
       </div>
 

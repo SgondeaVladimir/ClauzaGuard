@@ -146,7 +146,9 @@ In a second terminal:
 pnpm dev
 ```
 
-Open **http://localhost:3000** — verify all 3 status cards (**PostgreSQL 16**, **pgvector**, **FastAPI ML Engine**) are green (`GET /api/health` → `200 OK`), create an account, and upload a contract.
+*(Windows shortcut: once setup above is done, you can launch PostgreSQL, FastAPI, and Next.js all at once anytime by running `.\scripts\start-dev.ps1` in PowerShell.)*
+
+Open **http://localhost:3000** — verify all 3 status cards (**PostgreSQL 16**, **pgvector**, **FastAPI ML Engine**) are green (`GET /api/health` → `200 OK`), create an account, and upload a contract (or click **Try Sample Romanian Lease** for an instant demo).
 
 ### 5. Build & Load the Chrome Extension (Manifest V3)
 
@@ -195,6 +197,7 @@ python services/ml-engine/training/evaluate_ablation.py
 | **Web BFF (`:3000`)** | `POST /api/documents` | Uploads a contract file or pasted text, runs Stages 1–5, persists report |
 | **Web BFF (`:3000`)** | `GET / DELETE /api/documents/[id]` | Fetches audit report or permanently shreds stored file + DB rows |
 | **Web BFF (`:3000`)** | `POST /api/documents/[id]/action` | Generates & saves a Negotiation Email, ANPC Complaint, or Withdrawal Notice |
+| **Web BFF (`:3000`)** | `POST /api/cron/cleanup` | 30-day TTL automatic uploaded-file shredder (protected by `X-Service-Token`) |
 | **Web BFF (`:3000`)** | `POST /api/extension/analyze` | CORS-enabled endpoint for live Chrome Extension webpage scans |
 | **ML Engine (`:8000`)** | `POST /v1/analyze/file` | Full Stages 1–5 audit on PDF / DOCX / PNG / JPG uploads |
 | **ML Engine (`:8000`)** | `POST /v1/analyze/text` | Fast Stages 2–5 audit on raw text / webpage DOM content |

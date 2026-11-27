@@ -6,6 +6,7 @@ import { CONTRACT_TYPES } from "@clauzaguard/shared";
 import { auth } from "@/lib/auth";
 import { analyzeFileWithMl, analyzeTextWithMl } from "@/lib/ml-client";
 import { prisma } from "@/lib/prisma";
+import { triggerLazyRetentionSweep } from "@/lib/retention";
 import { saveUploadedFile } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -93,6 +94,9 @@ export async function POST(request: NextRequest) {
       { status: 401 },
     );
   }
+
+  // Opportunistically enforce 30-day uploaded file retention policy in background
+  triggerLazyRetentionSweep();
 
   const contentType = request.headers.get("content-type") ?? "";
   let createdDocId: string | null = null;

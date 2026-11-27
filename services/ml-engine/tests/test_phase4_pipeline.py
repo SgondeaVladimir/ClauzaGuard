@@ -153,12 +153,15 @@ def test_citation_verifier_blocks_hallucinated_articles() -> None:
     assert verified[0].article_number == "Art. 1821 alin. (1)"
 
 
-def test_ten_page_digital_pdf_end_to_end_under_8s_zero_hallucinations() -> None:
+def test_ten_page_digital_pdf_end_to_end_under_8s_zero_hallucinations(monkeypatch) -> None:
     """Phase 4 Acceptance Criteria:
     - Full pipeline processes a 10-page digital PDF in under 8 seconds (warm models)
     - Skips LLM calls on high-confidence SAFE clauses
     - Produces valid JSON with zero hallucinated article numbers
     """
+    # Keep deterministic local latency test independent of external API free-tier rate limits
+    monkeypatch.setattr(settings, "llm_provider", "offline")
+
     # Warm singleton OCR converter + embedder + DB connection (simulates running production server)
     from app.pipeline.ocr_parser import ocr_parser
 

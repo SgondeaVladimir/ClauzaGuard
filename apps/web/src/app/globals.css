@@ -19,3 +19,11 @@ body {
     Arial,
     sans-serif;
 }
+
+@media print {
+  header,
+  footer,
+  button {
+    display: none !important;
+  }
+}

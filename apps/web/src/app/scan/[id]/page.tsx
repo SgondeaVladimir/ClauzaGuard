@@ -27,6 +27,7 @@ export default async function ScanAuditPage({
     where: { id, userId: session.user.id },
     include: {
       clauses: { orderBy: { clauseIndex: "asc" } },
+      actionDrafts: { orderBy: { createdAt: "desc" } },
     },
   });
 
@@ -50,6 +51,14 @@ export default async function ScanAuditPage({
     hasStoredFile: Boolean(document.fileStorageKey),
     errorMessage: document.errorMessage,
     createdAt: document.createdAt.toISOString(),
+    savedDrafts: document.actionDrafts.map((d) => ({
+      id: d.id,
+      draftType: d.draftType,
+      language: d.language,
+      subjectLine: d.subjectLine,
+      bodyText: d.bodyText,
+      createdAt: d.createdAt.toISOString(),
+    })),
     clauses: document.clauses.map((c) => ({
       id: c.id,
       clauseIndex: c.clauseIndex,

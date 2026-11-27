@@ -47,7 +47,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.1:8b"
     llm_timeout_seconds: float = 20.0
-    llm_max_concurrency: int = 4
+    llm_max_concurrency: int = 2
 
     @property
     def cors_origins_list(self) -> list[str]:

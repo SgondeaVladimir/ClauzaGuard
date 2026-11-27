@@ -17,10 +17,21 @@ export type ActionDraftKind =
   | "ANPC_COMPLAINT"
   | "WITHDRAWAL_NOTICE";
 
+export interface SavedActionDraftItem {
+  id: string;
+  draftType: string;
+  language: string;
+  subjectLine: string;
+  bodyText: string;
+  createdAt: string;
+}
+
 interface ActionDraftModalProps {
   documentId: string;
   defaultLanguage: "ro" | "en";
   initialDraftType: ActionDraftKind | null;
+  savedDrafts?: SavedActionDraftItem[];
+  onDraftSaved?: (draft: SavedActionDraftItem) => void;
   onClose: () => void;
 }
 
@@ -28,6 +39,8 @@ export function ActionDraftModal({
   documentId,
   defaultLanguage,
   initialDraftType,
+  savedDrafts = [],
+  onDraftSaved,
   onClose,
 }: ActionDraftModalProps) {
   const [draftType, setDraftType] = useState<ActionDraftKind>(
@@ -61,7 +74,14 @@ export function ActionDraftModal({
           }),
         });
         const data = (await res.json()) as {
-          draft?: { subjectLine: string; bodyText: string };
+          draft?: {
+            id: string;
+            draftType: string;
+            language: string;
+            subjectLine: string;
+            bodyText: string;
+            createdAt: string;
+          };
           providerUsed?: string;
           error?: string;
         };
@@ -71,6 +91,7 @@ export function ActionDraftModal({
         setSubject(data.draft.subjectLine);
         setBody(data.draft.bodyText);
         setProviderUsed(data.providerUsed ?? null);
+        onDraftSaved?.(data.draft);
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Unable to generate draft.",
@@ -79,12 +100,22 @@ export function ActionDraftModal({
         setLoading(false);
       }
     },
-    [documentId],
+    [documentId, onDraftSaved],
   );
 
   useEffect(() => {
     if (!initialDraftType) return;
     setDraftType(initialDraftType);
+    const existing = savedDrafts.find(
+      (d) => d.draftType === initialDraftType && d.language === language,
+    );
+    if (existing) {
+      setSubject(existing.subjectLine);
+      setBody(existing.bodyText);
+      setProviderUsed("saved draft");
+      setError(null);
+      return;
+    }
     void generateDraft(initialDraftType, language, tone);
   }, [initialDraftType]); // eslint-disable-line react-hooks/exhaustive-deps
 
