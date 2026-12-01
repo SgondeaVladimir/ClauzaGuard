@@ -115,9 +115,10 @@ model Document {
   executiveSummary String?         @db.Text
   totalClauses     Int             @default(0)
   abusiveCount     Int             @default(0)
-  cautionCount     Int             @default(0)
-  piiRedactedCount Int             @default(0)
-  fileStorageKey   String? // Encrypted object key (optional, auto-purged after 30d)
+  cautionCount      Int             @default(0)
+  piiRedactedCount  Int             @default(0)
+  omissionAuditJson Json? // Omission Audit ("Missing Protections") checklist result
+  fileStorageKey    String? // Encrypted object key (optional, auto-purged after 30d)
   errorMessage     String?
   clauses          ClauseFinding[]
   actionDrafts     ActionDraft[]

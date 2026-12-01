@@ -1,3 +1,5 @@
+import type { OmissionAudit } from "@clauzaguard/shared";
+
 export interface ExtensionCitedLaw {
   statute_code: string;
   article_number: string;
@@ -36,6 +38,7 @@ export interface ExtensionAnalyzeResponse {
     llm_provider_used?: string;
   };
   findings: ExtensionFinding[];
+  omission_audit?: OmissionAudit;
 }
 
 export interface ExtractedPagePayload {

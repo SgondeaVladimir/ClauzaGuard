@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import type { OmissionAudit } from "@clauzaguard/shared";
 import {
   AuditWorkspace,
   type AuditDocumentPayload,
@@ -48,6 +49,8 @@ export default async function ScanAuditPage({
     abusiveCount: document.abusiveCount,
     cautionCount: document.cautionCount,
     piiRedactedCount: document.piiRedactedCount,
+    omissionAudit:
+      (document.omissionAuditJson as unknown as OmissionAudit | null) ?? null,
     hasStoredFile: Boolean(document.fileStorageKey),
     errorMessage: document.errorMessage,
     createdAt: document.createdAt.toISOString(),

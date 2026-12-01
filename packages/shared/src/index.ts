@@ -92,6 +92,33 @@ export const AnalyzeMetricsSchema = z.object({
   processing_ms: z.number().nonnegative(),
 });
 
+export const MissingProtectionLegalBasisSchema = z.object({
+  statute_code: z.string(),
+  article_number: z.string(),
+});
+
+export const ProtectionCheckItemSchema = z.object({
+  code: z.string(),
+  title: z.string(),
+  status: z.enum(["PRESENT", "MISSING"]),
+  importance: z.enum(["CRITICAL", "RECOMMENDED"]),
+  why_it_matters: z.string(),
+  suggested_clause: z.string(),
+  legal_basis: MissingProtectionLegalBasisSchema,
+  framing_note: z.string(),
+});
+
+export const OmissionAuditSchema = z.object({
+  contract_type: z.string(),
+  total_checked: z.number().int().nonnegative(),
+  present_count: z.number().int().nonnegative(),
+  missing_count: z.number().int().nonnegative(),
+  is_short_excerpt: z.boolean(),
+  short_excerpt_note: z.string().nullable().optional(),
+  missing_protections: z.array(ProtectionCheckItemSchema),
+  present_protections: z.array(ProtectionCheckItemSchema),
+});
+
 export const AnalyzeResponseSchema = z.object({
   detected_language: z.enum(["ro", "en"]),
   risk_score: z.number().int().min(0).max(100),
@@ -99,6 +126,7 @@ export const AnalyzeResponseSchema = z.object({
   pii_redacted_count: z.number().int().nonnegative(),
   metrics: AnalyzeMetricsSchema,
   findings: z.array(ClauseFindingOutputSchema),
+  omission_audit: OmissionAuditSchema.optional(),
 });
 
 export const AnalyzeTextRequestSchema = z.object({
@@ -145,6 +173,8 @@ export type DraftType = z.infer<typeof DraftTypeSchema>;
 export type BoundingBox = z.infer<typeof BoundingBoxSchema>;
 export type CitedLaw = z.infer<typeof CitedLawSchema>;
 export type ClauseFindingOutput = z.infer<typeof ClauseFindingOutputSchema>;
+export type ProtectionCheckItem = z.infer<typeof ProtectionCheckItemSchema>;
+export type OmissionAudit = z.infer<typeof OmissionAuditSchema>;
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 

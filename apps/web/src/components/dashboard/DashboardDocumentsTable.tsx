@@ -24,6 +24,7 @@ export interface DashboardDocSummary {
   abusiveCount: number;
   cautionCount: number;
   piiRedactedCount: number;
+  missingProtectionsCount?: number;
   createdAt: string;
 }
 
@@ -190,6 +191,11 @@ export function DashboardDocumentsTable({
                     <ShieldAlert className="h-3.5 w-3.5" />
                     {doc.abusiveCount} red flags, {doc.cautionCount} cautions
                   </span>
+                  {(doc.missingProtectionsCount ?? 0) > 0 && (
+                    <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                      {doc.missingProtectionsCount} missing protections
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1 text-emerald-700">
                     <Lock className="h-3 w-3" />
                     {doc.piiRedactedCount} PII masked

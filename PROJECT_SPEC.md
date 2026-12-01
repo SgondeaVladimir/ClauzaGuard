@@ -14,8 +14,9 @@ Instead of generic text summarization, the system combines **layout-aware OCR**,
 
 1. **PDF / Image Contract Audit (Web App):** Drag-and-drop digital or scanned contracts; receive an interactive split-screen viewer highlighting risky clauses directly on the document with a **1-to-100 Risk Score**, plain-language explanations, and exact legal citations.
 2. **Live Webpage Scanner (Chrome Manifest V3 Extension):** One-click scan of Terms of Service, checkout fine print, or subscription pages directly in the browser, injecting non-intrusive red/amber highlights and a side-panel risk summary.
-3. **One-Click Counter-Actions:** Auto-generate a polite negotiation email requesting specific clause edits, or a structured **ANPC / SAL-ADR** formal complaint draft referencing the exact violated articles.
+3. **One-Click Counter-Actions:** Auto-generate a polite negotiation email requesting specific clause edits (including missing protections to add), or a structured **ANPC / SAL-ADR** formal complaint draft referencing the exact violated articles.
 4. **Privacy-First PII Masking:** Automatically detects and redacts sensitive personal data (Romanian CNP, IBAN, phone numbers, email addresses, ID series) *locally* before any external LLM API call.
+5. **Missing Protections Detector (Omission Audit):** Checks what critical consumer safeguards are absent based on `contractType` (e.g., handover inventory / *proces-verbal de predare-primire*, clear deposit return deadline, major structural repairs allocation, and early-exit notice rules for Romanian apartment leases), explicitly framed as *"Not found in this file — verify before signing"* with a short-excerpt guardrail so partial summaries never trigger false alarms.
 
 ---
 

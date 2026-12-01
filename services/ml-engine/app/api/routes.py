@@ -35,6 +35,7 @@ class GenerateActionRequest(BaseModel):
     language: Literal["ro", "en"] = "ro"
     tone: Literal["polite", "firm"] = "polite"
     findings: list[dict[str, Any]] = Field(min_length=1)
+    missing_protections: list[dict[str, Any]] = Field(default_factory=list)
 
 
 def verify_service_token(x_service_token: str | None = Header(default=None)) -> None:
@@ -272,6 +273,7 @@ async def generate_action_endpoint(payload: GenerateActionRequest) -> dict[str, 
         language=payload.language,
         tone=payload.tone,
         findings=payload.findings,
+        missing_protections=payload.missing_protections,
     )
     return {
         "subject_line": draft.subject_line,

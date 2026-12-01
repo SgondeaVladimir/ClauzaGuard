@@ -225,6 +225,9 @@ export async function POST(request: NextRequest) {
             abusiveCount: mlResult.metrics.abusive_count,
             cautionCount: mlResult.metrics.caution_count,
             piiRedactedCount: mlResult.pii_redacted_count,
+            omissionAuditJson: mlResult.omission_audit
+              ? (mlResult.omission_audit as unknown as Prisma.InputJsonValue)
+              : undefined,
             errorMessage:
               mlResult.low_quality_pages && mlResult.low_quality_pages.length > 0
                 ? `Low OCR readability detected on page(s): ${mlResult.low_quality_pages.join(", ")}`
@@ -324,6 +327,9 @@ export async function POST(request: NextRequest) {
           abusiveCount: mlResult.metrics.abusive_count,
           cautionCount: mlResult.metrics.caution_count,
           piiRedactedCount: mlResult.pii_redacted_count,
+          omissionAuditJson: mlResult.omission_audit
+            ? (mlResult.omission_audit as unknown as Prisma.InputJsonValue)
+            : undefined,
         },
       });
     });

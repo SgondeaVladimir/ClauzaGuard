@@ -245,8 +245,11 @@ def test_analyze_text_and_generate_action_endpoints() -> None:
     assert analysis["detected_language"] == "en"
     assert analysis["metrics"]["abusive_count"] >= 2
     assert analysis["metrics"]["safe_skipped_count"] >= 1
+    assert "omission_audit" in analysis
+    assert analysis["omission_audit"]["contract_type"] == "TERMS_OF_SERVICE"
+    assert analysis["omission_audit"]["total_checked"] >= 3
 
-    # Generate Negotiation Email & ANPC Complaint from findings
+    # Generate Negotiation Email & ANPC Complaint from findings (+ missing protections)
     for draft_type in ("NEGOTIATION_EMAIL", "ANPC_COMPLAINT", "WITHDRAWAL_NOTICE"):
         action_resp = client.post(
             "/v1/generate-action",
@@ -256,6 +259,7 @@ def test_analyze_text_and_generate_action_endpoints() -> None:
                 "language": "ro",
                 "tone": "polite",
                 "findings": analysis["findings"],
+                "missing_protections": analysis["omission_audit"]["missing_protections"],
             },
         )
         assert action_resp.status_code == 200, action_resp.text

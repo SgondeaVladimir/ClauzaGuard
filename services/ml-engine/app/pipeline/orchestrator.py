@@ -17,6 +17,7 @@ from typing import Any, Literal
 from app.pipeline.classifier import ClausePrediction, clause_classifier
 from app.pipeline.models import SegmentedClause
 from app.pipeline.ocr_parser import detect_language, ocr_parser
+from app.pipeline.omission_detector import detect_missing_protections
 from app.pipeline.pii_scrubber import PIIScrubber
 from app.pipeline.rag_retriever import RetrievedStatute, rag_retriever
 from app.pipeline.segmenter import segment_blocks, segment_raw_text
@@ -100,6 +101,15 @@ async def _run_stages_2_to_5(
         for idx, synth_out in zip(flagged_indices, synth_outputs, strict=True):
             synthesis_by_idx[idx] = synth_out
 
+    # Stage 3b: Missing Protections Detector (Omission Audit — never inflates Risk Score)
+    full_redacted_text = "\n\n".join(contextualized_redacted)
+    omission_audit = detect_missing_protections(
+        full_text=full_redacted_text,
+        contract_type=contract_type,
+        language=detected_language,
+        total_clauses=len(clauses),
+    )
+
     # Compute deterministic Risk Score (never invented by LLM)
     risk_score = compute_deterministic_risk_score(predictions)
     abusive_count = sum(1 for p in predictions if p.severity == "ABUSIVE")
@@ -175,6 +185,7 @@ async def _run_stages_2_to_5(
             "abusive_count": abusive_count,
             "caution_count": caution_count,
             "safe_skipped_count": safe_skipped_count,
+            "missing_protections_count": omission_audit.missing_count,
             "ocr_used": ocr_used,
             "processing_ms": processing_ms,
             "classifier_backend": clause_classifier.backend_name,
@@ -183,6 +194,7 @@ async def _run_stages_2_to_5(
             ),
         },
         "findings": findings,
+        "omission_audit": omission_audit.model_dump(),
     }
 
 

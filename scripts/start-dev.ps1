@@ -14,9 +14,16 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-# 2. Start PostgreSQL + pgvector container
+# 2. Start PostgreSQL + pgvector container & apply any pending Prisma migrations
 Write-Host "[1/3] Starting PostgreSQL 16 + pgvector..." -ForegroundColor Yellow
 docker compose up -d postgres | Out-Null
+for ($i = 0; $i -lt 20; $i++) {
+    $status = docker inspect -f "{{.State.Health.Status}}" clauzaguard-postgres 2>$null
+    if ($status -eq "healthy") { break }
+    Start-Sleep -Seconds 1
+}
+Write-Host "      Applying any pending database migrations..." -ForegroundColor DarkGray
+pnpm db:migrate:deploy | Out-Null
 
 # 3. Launch Python FastAPI ML Engine in a dedicated window
 Write-Host "[2/3] Launching Python FastAPI ML Engine on http://127.0.0.1:8000 ..." -ForegroundColor Yellow

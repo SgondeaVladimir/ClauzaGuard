@@ -46,7 +46,10 @@ export function App() {
   const [result, setResult] = useState<ExtensionAnalyzeResponse | null>(null);
   const [highlightedCount, setHighlightedCount] = useState<number>(0);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
-  const [filter, setFilter] = useState<"FLAGGED" | "ALL">("FLAGGED");
+  const [copiedOmissionCode, setCopiedOmissionCode] = useState<string | null>(
+    null,
+  );
+  const [filter, setFilter] = useState<"FLAGGED" | "MISSING" | "ALL">("FLAGGED");
 
   // Load saved API base URL from chrome.storage.local
   useEffect(() => {
@@ -452,8 +455,13 @@ export function App() {
                 <span className="rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800">
                   {result.metrics.caution_count} Cautions
                 </span>
+                {result.omission_audit && (
+                  <span className="rounded-md bg-indigo-100 px-2 py-0.5 font-bold text-indigo-800">
+                    {result.omission_audit.missing_count} Missing
+                  </span>
+                )}
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
-                  {highlightedCount} highlighted on page
+                  {highlightedCount} highlighted
                 </span>
               </div>
 
@@ -472,9 +480,11 @@ export function App() {
             </section>
 
             {/* Filter Switch */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold text-slate-700">
-                Clauses (click to jump on page)
+                {filter === "MISSING"
+                  ? "Missing Protections"
+                  : "Clauses (click to jump)"}
               </p>
               <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-semibold">
                 <button
@@ -488,6 +498,19 @@ export function App() {
                 >
                   Flagged
                 </button>
+                {result.omission_audit && (
+                  <button
+                    type="button"
+                    onClick={() => setFilter("MISSING")}
+                    className={`rounded-md px-2 py-0.5 ${
+                      filter === "MISSING"
+                        ? "bg-indigo-700 text-white"
+                        : "text-indigo-700"
+                    }`}
+                  >
+                    Missing ({result.omission_audit.missing_count})
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setFilter("ALL")}
@@ -502,9 +525,75 @@ export function App() {
               </div>
             </div>
 
-            {/* Clause Cards */}
+            {/* Clause Cards or Missing Protections Checklist */}
             <div className="space-y-2.5">
-              {visibleFindings.length === 0 ? (
+              {filter === "MISSING" && result.omission_audit ? (
+                <>
+                  {result.omission_audit.is_short_excerpt &&
+                    result.omission_audit.short_excerpt_note && (
+                      <div className="rounded-xl border border-slate-200 bg-slate-100 p-2.5 text-[11px] text-slate-600">
+                        {result.omission_audit.short_excerpt_note}
+                      </div>
+                    )}
+                  {result.omission_audit.missing_protections.length === 0 ? (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center text-xs text-emerald-800">
+                      All key protections checked for this contract type were
+                      found on this page.
+                    </div>
+                  ) : (
+                    result.omission_audit.missing_protections.map((item) => (
+                      <article
+                        key={item.code}
+                        className="rounded-xl border border-indigo-200 bg-white p-3.5 space-y-2"
+                      >
+                        <span className="inline-block rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
+                          {item.framing_note}
+                        </span>
+                        <h4 className="text-xs font-bold text-slate-900">
+                          {item.title}
+                        </h4>
+                        <p className="text-[11px] leading-relaxed text-slate-600">
+                          {item.why_it_matters}
+                        </p>
+                        <div className="rounded-lg bg-emerald-50/70 p-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-bold text-emerald-800">
+                              Suggested Clause
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                void navigator.clipboard.writeText(
+                                  item.suggested_clause,
+                                );
+                                setCopiedOmissionCode(item.code);
+                                setTimeout(
+                                  () => setCopiedOmissionCode(null),
+                                  1600,
+                                );
+                              }}
+                              className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700"
+                            >
+                              {copiedOmissionCode === item.code ? (
+                                <>
+                                  <Check className="h-3 w-3" /> Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3" /> Copy
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <p className="mt-1 text-[11px] leading-snug text-slate-700">
+                            {item.suggested_clause}
+                          </p>
+                        </div>
+                      </article>
+                    ))
+                  )}
+                </>
+              ) : visibleFindings.length === 0 ? (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center text-xs text-emerald-800">
                   No abusive or caution clauses found on this page!
                 </div>

@@ -1,3 +1,5 @@
+import type { OmissionAudit } from "@clauzaguard/shared";
+
 export interface MlEngineHealthResult {
   ok: boolean;
   latencyMs: number;
@@ -50,12 +52,14 @@ export interface MlAnalyzeResponse {
     abusive_count: number;
     caution_count: number;
     safe_skipped_count?: number;
+    missing_protections_count?: number;
     ocr_used: boolean;
     processing_ms: number;
     classifier_backend?: string;
     llm_provider_used?: string;
   };
   findings: MlFinding[];
+  omission_audit?: OmissionAudit;
 }
 
 export interface MlActionDraftResponse {
@@ -213,6 +217,13 @@ export async function generateActionWithMl(params: {
     suggested_rewrite?: string | null;
     cited_laws: MlCitedLaw[];
   }>;
+  missingProtections?: Array<{
+    code: string;
+    title: string;
+    importance: string;
+    suggested_clause: string;
+    legal_basis: { statute_code: string; article_number: string };
+  }>;
 }): Promise<MlActionDraftResponse> {
   const response = await fetch(`${ML_ENGINE_URL}/v1/generate-action`, {
     method: "POST",
@@ -225,6 +236,7 @@ export async function generateActionWithMl(params: {
       language: params.language,
       tone: params.tone,
       findings: params.findings,
+      missing_protections: params.missingProtections ?? [],
     }),
     cache: "no-store",
     signal: AbortSignal.timeout(45_000),

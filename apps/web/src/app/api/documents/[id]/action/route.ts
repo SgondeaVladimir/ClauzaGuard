@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import type { OmissionAudit } from "@clauzaguard/shared";
 import { auth } from "@/lib/auth";
 import { generateActionWithMl } from "@/lib/ml-client";
 import { prisma } from "@/lib/prisma";
@@ -58,6 +59,21 @@ export async function POST(
     );
   }
 
+  const omissionAudit = document.omissionAuditJson as unknown as OmissionAudit | null;
+  const missingProtections =
+    draftType === "NEGOTIATION_EMAIL" &&
+    omissionAudit &&
+    !omissionAudit.is_short_excerpt &&
+    Array.isArray(omissionAudit.missing_protections)
+      ? omissionAudit.missing_protections.map((m) => ({
+          code: m.code,
+          title: m.title,
+          importance: m.importance,
+          suggested_clause: m.suggested_clause,
+          legal_basis: m.legal_basis,
+        }))
+      : [];
+
   try {
     const mlDraft = await generateActionWithMl({
       draftType,
@@ -83,6 +99,7 @@ export async function POST(
             })),
         };
       }),
+      missingProtections,
     });
 
     const savedDraft = await prisma.actionDraft.create({

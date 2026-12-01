@@ -528,8 +528,12 @@ class GroundedSynthesizer:
         language: Literal["ro", "en"],
         tone: Literal["polite", "firm"],
         findings: list[dict[str, Any]],
+        missing_protections: list[dict[str, Any]] | None = None,
     ) -> ActionDraftOutput:
         relevant = [f for f in findings if f.get("severity") in {"ABUSIVE", "CAUTION"}] or findings
+        missing_list = [
+            m for m in (missing_protections or []) if m.get("importance") == "CRITICAL"
+        ][:4] or (missing_protections or [])[:3]
         disclaimer = DISCLAIMER_RO if language == "ro" else DISCLAIMER_EN
 
         # Try live LLM first if configured
@@ -548,12 +552,30 @@ class GroundedSynthesizer:
                 ],
                 ensure_ascii=False,
             )
+            missing_section = ""
+            if draft_type == "NEGOTIATION_EMAIL" and missing_list:
+                missing_json = json.dumps(
+                    [
+                        {
+                            "title": m.get("title"),
+                            "suggested_clause": m.get("suggested_clause"),
+                            "legal_basis": m.get("legal_basis"),
+                        }
+                        for m in missing_list
+                    ],
+                    ensure_ascii=False,
+                )
+                missing_section = (
+                    f"\nMISSING PROTECTIONS TO REQUEST ADDING (frame politely as additions to clarify before signing):\n"
+                    f"{missing_json}\n"
+                )
             prompt = (
                 f"Draft a {tone} {draft_type} in {lang_name} for a consumer in Romania/EU.\n"
-                f"STRICT RULE: Reference ONLY the findings and statutory articles provided below. "
+                f"STRICT RULE: Reference ONLY the findings, missing protections, and statutory articles provided below. "
                 f"Do not invent any extra law articles.\n"
                 f"Include this disclaimer at the bottom: {disclaimer}\n\n"
-                f"FINDINGS:\n{findings_json}\n\n"
+                f"FINDINGS:\n{findings_json}\n"
+                f"{missing_section}\n"
                 f"Return JSON with subject_line and body_text."
             )
             parsed, used_provider = await self._call_llm_json(prompt, _ACTION_JSON_SCHEMA)
@@ -573,6 +595,7 @@ class GroundedSynthesizer:
             language=language,
             tone=tone,
             findings=relevant,
+            missing_protections=missing_list if draft_type == "NEGOTIATION_EMAIL" else [],
         )
 
 
@@ -592,6 +615,7 @@ def _offline_generate_action_draft(
     language: Literal["ro", "en"],
     tone: Literal["polite", "firm"],
     findings: list[dict[str, Any]],
+    missing_protections: list[dict[str, Any]] | None = None,
 ) -> ActionDraftOutput:
     bullet_lines: list[str] = []
     for idx, f in enumerate(findings[:8], start=1):
@@ -610,6 +634,25 @@ def _offline_generate_action_draft(
         bullet_lines.append(line)
 
     bullets_block = "\n\n".join(bullet_lines)
+
+    missing_block = ""
+    if missing_protections:
+        m_lines: list[str] = []
+        for idx, m in enumerate(missing_protections[:4], start=1):
+            title = m.get("title") or m.get("code") or "Protecție lipsă"
+            suggested = m.get("suggested_clause") or ""
+            if language == "ro":
+                m_lines.append(f"- {title}: „{suggested}”" if suggested else f"- {title}")
+            else:
+                m_lines.append(f'- {title}: "{suggested}"' if suggested else f"- {title}")
+        header = (
+            "\n\nDe asemenea, pentru claritate deplină înainte de semnare, propun includerea următoarelor aspecte care lipsesc din varianta actuală:\n"
+            if language == "ro"
+            else "\n\nAdditionally, to ensure clarity before signing, I propose adding the following protections not currently specified in the draft:\n"
+        )
+        missing_block = header + "\n".join(m_lines)
+
+    bullets_block = f"{bullets_block}{missing_block}"
 
     if language == "ro":
         if draft_type == "ANPC_COMPLAINT":

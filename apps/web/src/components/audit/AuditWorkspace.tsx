@@ -13,6 +13,7 @@ import {
   Printer,
   Trash2,
 } from "lucide-react";
+import type { OmissionAudit } from "@clauzaguard/shared";
 import {
   ActionDraftModal,
   type ActionDraftKind,
@@ -26,6 +27,7 @@ import {
   ClauseCard,
   type AuditClauseItem,
 } from "@/components/audit/ClauseCard";
+import { MissingProtectionsPanel } from "@/components/audit/MissingProtectionsPanel";
 import { RiskGauge } from "@/components/audit/RiskGauge";
 
 const ContractPdfViewer = dynamic(
@@ -56,6 +58,7 @@ export interface AuditDocumentPayload {
   abusiveCount: number;
   cautionCount: number;
   piiRedactedCount: number;
+  omissionAudit?: OmissionAudit | null;
   hasStoredFile: boolean;
   errorMessage: string | null;
   createdAt: string;
@@ -63,7 +66,7 @@ export interface AuditDocumentPayload {
   clauses: AuditClauseItem[];
 }
 
-type FilterTab = "ALL" | "ABUSIVE" | "CAUTION" | "SAFE";
+type FilterTab = "ALL" | "ABUSIVE" | "CAUTION" | "MISSING" | "SAFE";
 
 export function AuditWorkspace({
   document: doc,
@@ -97,6 +100,7 @@ export function AuditWorkspace({
       return a.clauseIndex - b.clauseIndex;
     });
     if (filter === "ALL") return ordered;
+    if (filter === "MISSING") return [];
     return ordered.filter((c) => c.severity === filter);
   }, [doc.clauses, filter]);
 
@@ -140,6 +144,7 @@ export function AuditWorkspace({
     0,
     doc.totalClauses - doc.abusiveCount - doc.cautionCount,
   );
+  const missingCount = doc.omissionAudit?.missing_count ?? 0;
 
   return (
     <div className="space-y-4">
@@ -242,6 +247,11 @@ export function AuditWorkspace({
                   <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
                     {doc.cautionCount} Cautions
                   </span>
+                  {doc.omissionAudit && (
+                    <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-800">
+                      {missingCount} Missing
+                    </span>
+                  )}
                   <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                     {safeCount} Safe
                   </span>
@@ -254,8 +264,13 @@ export function AuditWorkspace({
               {(
                 [
                   ["ALL", `All (${doc.totalClauses})`],
-                  ["ABUSIVE", `Red Flags Only (${doc.abusiveCount})`],
+                  ["ABUSIVE", `Red Flags (${doc.abusiveCount})`],
                   ["CAUTION", `Cautions (${doc.cautionCount})`],
+                  ...(doc.omissionAudit
+                    ? ([
+                        ["MISSING", `Missing Protections (${missingCount})`],
+                      ] as const)
+                    : []),
                   ["SAFE", `Safe (${safeCount})`],
                 ] as const
               ).map(([key, label]) => (
@@ -263,10 +278,15 @@ export function AuditWorkspace({
                   key={key}
                   type="button"
                   onClick={() => setFilter(key)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${filter === key
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
-                    }`}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    filter === key
+                      ? key === "MISSING"
+                        ? "bg-indigo-700 text-white"
+                        : "bg-slate-900 text-white"
+                      : key === "MISSING"
+                        ? "border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
+                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                  }`}
                 >
                   {label}
                 </button>
@@ -274,22 +294,57 @@ export function AuditWorkspace({
             </div>
           </div>
 
-          {/* Scrollable Clause Cards */}
+          {/* Scrollable Clause Cards or Missing Protections Omission Audit */}
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
-            {filteredClauses.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
-                No clauses match this filter.
-              </div>
+            {filter === "MISSING" && doc.omissionAudit ? (
+              <MissingProtectionsPanel
+                audit={doc.omissionAudit}
+                language={doc.language}
+              />
             ) : (
-              filteredClauses.map((clause) => (
-                <ClauseCard
-                  key={clause.id}
-                  clause={clause}
-                  isSelected={selectedClauseId === clause.id}
-                  onSelect={() => setSelectedClauseId(clause.id)}
-                  onInspectCitation={(cit) => setActiveCitation(cit)}
-                />
-              ))
+              <>
+                {filter === "ALL" &&
+                  doc.omissionAudit &&
+                  doc.omissionAudit.missing_count > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setFilter("MISSING")}
+                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-left text-xs transition hover:bg-indigo-100/70"
+                    >
+                      <div>
+                        <p className="font-bold text-indigo-900">
+                          {doc.omissionAudit.missing_count} key protection
+                          {doc.omissionAudit.missing_count === 1 ? "" : "s"} not
+                          found in this file
+                        </p>
+                        <p className="text-[11px] text-indigo-700">
+                          Click to review omission checklist &amp; copy clauses
+                          before signing →
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-indigo-800 ring-1 ring-indigo-200">
+                        {doc.omissionAudit.present_count}/
+                        {doc.omissionAudit.total_checked}
+                      </span>
+                    </button>
+                  )}
+
+                {filteredClauses.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
+                    No clauses match this filter.
+                  </div>
+                ) : (
+                  filteredClauses.map((clause) => (
+                    <ClauseCard
+                      key={clause.id}
+                      clause={clause}
+                      isSelected={selectedClauseId === clause.id}
+                      onSelect={() => setSelectedClauseId(clause.id)}
+                      onInspectCitation={(cit) => setActiveCitation(cit)}
+                    />
+                  ))
+                )}
+              </>
             )}
           </div>
 

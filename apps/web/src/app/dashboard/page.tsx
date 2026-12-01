@@ -42,14 +42,28 @@ export default async function DashboardPage() {
       abusiveCount: true,
       cautionCount: true,
       piiRedactedCount: true,
+      omissionAuditJson: true,
       createdAt: true,
     },
   });
 
-  const documents: DashboardDocSummary[] = rawDocuments.map((d) => ({
-    ...d,
-    createdAt: d.createdAt.toISOString(),
-  }));
+  const documents: DashboardDocSummary[] = rawDocuments.map((d) => {
+    const omission = d.omissionAuditJson as { missing_count?: number } | null;
+    return {
+      id: d.id,
+      title: d.title,
+      contractType: d.contractType,
+      language: d.language,
+      status: d.status,
+      riskScore: d.riskScore,
+      totalClauses: d.totalClauses,
+      abusiveCount: d.abusiveCount,
+      cautionCount: d.cautionCount,
+      piiRedactedCount: d.piiRedactedCount,
+      missingProtectionsCount: omission?.missing_count ?? 0,
+      createdAt: d.createdAt.toISOString(),
+    };
+  });
 
   const totalTraps = documents.reduce(
     (sum, doc) => sum + doc.abusiveCount + doc.cautionCount,
@@ -63,9 +77,9 @@ export default async function DashboardPage() {
   const avgRiskScore =
     scored.length > 0
       ? Math.round(
-          scored.reduce((sum, d) => sum + (d.riskScore ?? 0), 0) /
-            scored.length,
-        )
+        scored.reduce((sum, d) => sum + (d.riskScore ?? 0), 0) /
+        scored.length,
+      )
       : 0;
 
   return (

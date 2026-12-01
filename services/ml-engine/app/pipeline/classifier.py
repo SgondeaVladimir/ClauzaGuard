@@ -214,7 +214,7 @@ _TRAP_PATTERNS: list[tuple[re.Pattern[str], str, float, float]] = [
         re.compile(
             r"(?:nu\s+(?:isi\s+asuma|raspunde|este\s+raspunzator)\s+(?:sub\s+nicio\s+forma|pentru\s+niciun\s+fel\s+de\s+(?:prejudiciu|daune|defect))|"
             r"exclude\s+(?:integral|complet|orice)\s+raspundere|"
-            r"reparati[ia]\s+(?:capitale|structurale).{0,45}(?:sarcina|cheltuiala)\s+(?:chirias|locatar)|"
+            r"reparati(?:a|i|ile)\s+(?:capitale|structurale).{0,45}(?:sarcina|cheltuiala)\s+(?:chirias|locatar)|"
             r"in\s+no\s+event\s+shall\s+.{0,35}be\s+liable\s+for\s+any\s+(?:direct|indirect|consequential|damages)|"
             r"sold\s+['\"]?as[\-\s]is['\"]?\s+without\s+(?:any\s+)?warrant|"
             r"disclaim[s]?\s+all\s+warranties|waive[s]?\s+all\s+claims)",
