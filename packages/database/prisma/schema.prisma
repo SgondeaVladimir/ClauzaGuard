@@ -118,6 +118,7 @@ model Document {
   cautionCount      Int             @default(0)
   piiRedactedCount  Int             @default(0)
   omissionAuditJson Json? // Omission Audit ("Missing Protections") checklist result
+  deadlineRadarJson Json? // Deadline & Auto-Renewal Radar (.ics export metadata)
   fileStorageKey    String? // Encrypted object key (optional, auto-purged after 30d)
   errorMessage     String?
   clauses          ClauseFinding[]

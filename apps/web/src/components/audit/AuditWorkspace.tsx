@@ -7,13 +7,14 @@ import { useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
+  CalendarClock,
   FileWarning,
   Lock,
   Mail,
   Printer,
   Trash2,
 } from "lucide-react";
-import type { OmissionAudit } from "@clauzaguard/shared";
+import type { DeadlineRadar, OmissionAudit } from "@clauzaguard/shared";
 import {
   ActionDraftModal,
   type ActionDraftKind,
@@ -27,6 +28,7 @@ import {
   ClauseCard,
   type AuditClauseItem,
 } from "@/components/audit/ClauseCard";
+import { DeadlineRadarPanel } from "@/components/audit/DeadlineRadarPanel";
 import { MissingProtectionsPanel } from "@/components/audit/MissingProtectionsPanel";
 import { RiskGauge } from "@/components/audit/RiskGauge";
 
@@ -59,6 +61,7 @@ export interface AuditDocumentPayload {
   cautionCount: number;
   piiRedactedCount: number;
   omissionAudit?: OmissionAudit | null;
+  deadlineRadar?: DeadlineRadar | null;
   hasStoredFile: boolean;
   errorMessage: string | null;
   createdAt: string;
@@ -66,7 +69,7 @@ export interface AuditDocumentPayload {
   clauses: AuditClauseItem[];
 }
 
-type FilterTab = "ALL" | "ABUSIVE" | "CAUTION" | "MISSING" | "SAFE";
+type FilterTab = "ALL" | "ABUSIVE" | "CAUTION" | "MISSING" | "DEADLINES" | "SAFE";
 
 export function AuditWorkspace({
   document: doc,
@@ -100,7 +103,7 @@ export function AuditWorkspace({
       return a.clauseIndex - b.clauseIndex;
     });
     if (filter === "ALL") return ordered;
-    if (filter === "MISSING") return [];
+    if (filter === "MISSING" || filter === "DEADLINES") return [];
     return ordered.filter((c) => c.severity === filter);
   }, [doc.clauses, filter]);
 
@@ -145,6 +148,7 @@ export function AuditWorkspace({
     doc.totalClauses - doc.abusiveCount - doc.cautionCount,
   );
   const missingCount = doc.omissionAudit?.missing_count ?? 0;
+  const deadlinesCount = doc.deadlineRadar?.deadlines.length ?? 0;
 
   return (
     <div className="space-y-4">
@@ -252,6 +256,11 @@ export function AuditWorkspace({
                       {missingCount} Missing
                     </span>
                   )}
+                  {doc.deadlineRadar && deadlinesCount > 0 && (
+                    <span className="rounded-md bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-800">
+                      {deadlinesCount} Deadlines
+                    </span>
+                  )}
                   <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                     {safeCount} Safe
                   </span>
@@ -271,6 +280,11 @@ export function AuditWorkspace({
                         ["MISSING", `Missing Protections (${missingCount})`],
                       ] as const)
                     : []),
+                  ...(doc.deadlineRadar
+                    ? ([
+                        ["DEADLINES", `Deadlines (${deadlinesCount})`],
+                      ] as const)
+                    : []),
                   ["SAFE", `Safe (${safeCount})`],
                 ] as const
               ).map(([key, label]) => (
@@ -282,10 +296,14 @@ export function AuditWorkspace({
                     filter === key
                       ? key === "MISSING"
                         ? "bg-indigo-700 text-white"
-                        : "bg-slate-900 text-white"
+                        : key === "DEADLINES"
+                          ? "bg-sky-700 text-white"
+                          : "bg-slate-900 text-white"
                       : key === "MISSING"
                         ? "border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
-                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                        : key === "DEADLINES"
+                          ? "border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100"
+                          : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
                   }`}
                 >
                   {label}
@@ -294,15 +312,48 @@ export function AuditWorkspace({
             </div>
           </div>
 
-          {/* Scrollable Clause Cards or Missing Protections Omission Audit */}
+          {/* Scrollable Clause Cards, Missing Protections, or Deadline Radar */}
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
             {filter === "MISSING" && doc.omissionAudit ? (
               <MissingProtectionsPanel
                 audit={doc.omissionAudit}
                 language={doc.language}
               />
+            ) : filter === "DEADLINES" && doc.deadlineRadar ? (
+              <DeadlineRadarPanel
+                radar={doc.deadlineRadar}
+                documentTitle={doc.title}
+                language={doc.language}
+              />
             ) : (
               <>
+                {filter === "ALL" &&
+                  doc.deadlineRadar &&
+                  deadlinesCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setFilter("DEADLINES")}
+                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 text-left text-xs transition hover:bg-sky-100/70"
+                    >
+                      <div className="flex items-start gap-2">
+                        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-sky-700" />
+                        <div>
+                          <p className="font-bold text-sky-950">
+                            {doc.deadlineRadar.auto_renews
+                              ? `Auto-renewal detected — ${deadlinesCount} calendar reminder${deadlinesCount === 1 ? "" : "s"} ready`
+                              : `${deadlinesCount} critical contract deadline${deadlinesCount === 1 ? "" : "s"} detected`}
+                          </p>
+                          <p className="text-[11px] text-sky-800">
+                            Open Deadline Radar to pick start date &amp; export
+                            .ics reminders →
+                          </p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-sky-800 ring-1 ring-sky-200">
+                        .ics
+                      </span>
+                    </button>
+                  )}
                 {filter === "ALL" &&
                   doc.omissionAudit &&
                   doc.omissionAudit.missing_count > 0 && (

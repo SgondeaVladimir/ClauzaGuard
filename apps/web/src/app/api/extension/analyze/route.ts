@@ -150,6 +150,9 @@ export async function POST(request: NextRequest) {
           omissionAuditJson: mlResult.omission_audit
             ? (mlResult.omission_audit as unknown as Prisma.InputJsonValue)
             : undefined,
+          deadlineRadarJson: mlResult.deadline_radar
+            ? (mlResult.deadline_radar as unknown as Prisma.InputJsonValue)
+            : undefined,
         },
       });
     });

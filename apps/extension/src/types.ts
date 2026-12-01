@@ -1,4 +1,4 @@
-import type { OmissionAudit } from "@clauzaguard/shared";
+import type { DeadlineRadar, OmissionAudit } from "@clauzaguard/shared";
 
 export interface ExtensionCitedLaw {
   statute_code: string;
@@ -39,6 +39,7 @@ export interface ExtensionAnalyzeResponse {
   };
   findings: ExtensionFinding[];
   omission_audit?: OmissionAudit;
+  deadline_radar?: DeadlineRadar;
 }
 
 export interface ExtractedPagePayload {

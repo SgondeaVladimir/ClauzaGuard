@@ -119,6 +119,48 @@ export const OmissionAuditSchema = z.object({
   present_protections: z.array(ProtectionCheckItemSchema),
 });
 
+export const DeadlineEventTypeSchema = z.enum([
+  "WITHDRAWAL_DEADLINE",
+  "AUTO_RENEWAL_CUTOFF",
+  "LOCK_IN_END",
+  "DEPOSIT_RETURN",
+  "EARLY_EXIT_NOTICE",
+  "CONTRACT_START",
+  "CUSTOM_DATE",
+]);
+
+export const DeadlineAnchorSchema = z.enum([
+  "EXACT_DATE",
+  "START_DATE",
+  "END_DATE",
+]);
+
+export const DeadlineEventSchema = z.object({
+  id: z.string(),
+  event_type: DeadlineEventTypeSchema,
+  title: z.string(),
+  description: z.string(),
+  urgency: z.enum(["CRITICAL", "IMPORTANT", "INFO"]),
+  anchor: DeadlineAnchorSchema,
+  exact_date: z.string().nullable().optional(), // YYYY-MM-DD when explicit
+  offset_days: z.number().int().default(0),
+  offset_months: z.number().int().default(0),
+  relative_label: z.string(),
+  source_snippet: z.string().nullable().optional(),
+});
+
+export const DeadlineRadarSchema = z.object({
+  contract_type: z.string(),
+  detected_start_date: z.string().nullable().optional(), // YYYY-MM-DD
+  detected_end_date: z.string().nullable().optional(), // YYYY-MM-DD
+  lock_in_months: z.number().int().positive().nullable().optional(),
+  auto_renews: z.boolean().default(false),
+  auto_renewal_notice_days: z.number().int().positive().nullable().optional(),
+  payment_due_day: z.number().int().min(1).max(31).nullable().optional(),
+  needs_start_date_input: z.boolean().default(false),
+  deadlines: z.array(DeadlineEventSchema).default([]),
+});
+
 export const AnalyzeResponseSchema = z.object({
   detected_language: z.enum(["ro", "en"]),
   risk_score: z.number().int().min(0).max(100),
@@ -127,6 +169,7 @@ export const AnalyzeResponseSchema = z.object({
   metrics: AnalyzeMetricsSchema,
   findings: z.array(ClauseFindingOutputSchema),
   omission_audit: OmissionAuditSchema.optional(),
+  deadline_radar: DeadlineRadarSchema.optional(),
 });
 
 export const AnalyzeTextRequestSchema = z.object({
@@ -175,7 +218,13 @@ export type CitedLaw = z.infer<typeof CitedLawSchema>;
 export type ClauseFindingOutput = z.infer<typeof ClauseFindingOutputSchema>;
 export type ProtectionCheckItem = z.infer<typeof ProtectionCheckItemSchema>;
 export type OmissionAudit = z.infer<typeof OmissionAuditSchema>;
+export type DeadlineEventType = z.infer<typeof DeadlineEventTypeSchema>;
+export type DeadlineAnchor = z.infer<typeof DeadlineAnchorSchema>;
+export type DeadlineEvent = z.infer<typeof DeadlineEventSchema>;
+export type DeadlineRadar = z.infer<typeof DeadlineRadarSchema>;
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
+
+export * from "./ics";
 export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 
 export type RiskBand = "LOW" | "MODERATE" | "HIGH";

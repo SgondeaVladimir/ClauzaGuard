@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import type { OmissionAudit } from "@clauzaguard/shared";
+import type { DeadlineRadar, OmissionAudit } from "@clauzaguard/shared";
 import {
   AuditWorkspace,
   type AuditDocumentPayload,
@@ -51,6 +51,8 @@ export default async function ScanAuditPage({
     piiRedactedCount: document.piiRedactedCount,
     omissionAudit:
       (document.omissionAuditJson as unknown as OmissionAudit | null) ?? null,
+    deadlineRadar:
+      (document.deadlineRadarJson as unknown as DeadlineRadar | null) ?? null,
     hasStoredFile: Boolean(document.fileStorageKey),
     errorMessage: document.errorMessage,
     createdAt: document.createdAt.toISOString(),

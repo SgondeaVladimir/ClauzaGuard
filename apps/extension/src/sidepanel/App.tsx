@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   BookOpen,
+  CalendarClock,
   Check,
   Copy,
+  Download,
   Eraser,
   ExternalLink,
   Loader2,
@@ -14,7 +16,13 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
-import { getRiskBand, LEGAL_DISCLAIMER } from "@clauzaguard/shared";
+import {
+  formatIsoDateUtc,
+  generateIcsCalendar,
+  getRiskBand,
+  LEGAL_DISCLAIMER,
+  resolveDeadlineDates,
+} from "@clauzaguard/shared";
 import type {
   ExtensionAnalyzeResponse,
   ExtensionFinding,
@@ -49,7 +57,12 @@ export function App() {
   const [copiedOmissionCode, setCopiedOmissionCode] = useState<string | null>(
     null,
   );
-  const [filter, setFilter] = useState<"FLAGGED" | "MISSING" | "ALL">("FLAGGED");
+  const [filter, setFilter] = useState<
+    "FLAGGED" | "MISSING" | "DEADLINES" | "ALL"
+  >("FLAGGED");
+  const todayIso = useMemo(() => formatIsoDateUtc(new Date()), []);
+  const [deadlineStartDate, setDeadlineStartDate] = useState<string>(todayIso);
+  const [icsDownloaded, setIcsDownloaded] = useState(false);
 
   // Load saved API base URL from chrome.storage.local
   useEffect(() => {
@@ -162,6 +175,9 @@ export function App() {
       }
 
       setResult(payload);
+      setDeadlineStartDate(
+        payload.deadline_radar?.detected_start_date ?? todayIso,
+      );
 
       // Inject red/amber <mark> highlights directly onto the active webpage DOM
       const highlightItems: HighlightRequestItem[] = payload.findings
@@ -242,6 +258,39 @@ export function App() {
           return rank[a.severity] - rank[b.severity];
         })
     : [];
+
+  const resolvedDeadlines = useMemo(() => {
+    if (!result?.deadline_radar) return null;
+    return resolveDeadlineDates(
+      result.deadline_radar,
+      deadlineStartDate,
+      todayIso,
+    );
+  }, [result, deadlineStartDate, todayIso]);
+
+  function handleDownloadExtensionIcs() {
+    if (!result || !resolvedDeadlines) return;
+    const exportable = resolvedDeadlines.events.filter((ev) =>
+      Boolean(ev.computed_date),
+    );
+    if (exportable.length === 0) return;
+    const ics = generateIcsCalendar({
+      documentTitle: result.title,
+      events: exportable,
+      language: result.detected_language,
+    });
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `clauzaguard-${result.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 36) || "page"}-reminders.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setIcsDownloaded(true);
+    setTimeout(() => setIcsDownloaded(false), 2500);
+  }
 
   const riskBand = result ? getRiskBand(result.risk_score) : null;
 
@@ -460,6 +509,12 @@ export function App() {
                     {result.omission_audit.missing_count} Missing
                   </span>
                 )}
+                {result.deadline_radar &&
+                  result.deadline_radar.deadlines.length > 0 && (
+                    <span className="rounded-md bg-sky-100 px-2 py-0.5 font-bold text-sky-800">
+                      {result.deadline_radar.deadlines.length} Deadlines
+                    </span>
+                  )}
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
                   {highlightedCount} highlighted
                 </span>
@@ -484,9 +539,11 @@ export function App() {
               <p className="text-xs font-bold text-slate-700">
                 {filter === "MISSING"
                   ? "Missing Protections"
-                  : "Clauses (click to jump)"}
+                  : filter === "DEADLINES"
+                    ? "Deadline & Auto-Renewal Radar"
+                    : "Clauses (click to jump)"}
               </p>
-              <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-semibold">
+              <div className="flex flex-wrap rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setFilter("FLAGGED")}
@@ -511,6 +568,19 @@ export function App() {
                     Missing ({result.omission_audit.missing_count})
                   </button>
                 )}
+                {result.deadline_radar && (
+                  <button
+                    type="button"
+                    onClick={() => setFilter("DEADLINES")}
+                    className={`rounded-md px-2 py-0.5 ${
+                      filter === "DEADLINES"
+                        ? "bg-sky-700 text-white"
+                        : "text-sky-700"
+                    }`}
+                  >
+                    Dates ({result.deadline_radar.deadlines.length})
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setFilter("ALL")}
@@ -525,9 +595,97 @@ export function App() {
               </div>
             </div>
 
-            {/* Clause Cards or Missing Protections Checklist */}
+            {/* Clause Cards, Missing Protections, or Deadline Radar */}
             <div className="space-y-2.5">
-              {filter === "MISSING" && result.omission_audit ? (
+              {filter === "DEADLINES" &&
+              result.deadline_radar &&
+              resolvedDeadlines ? (
+                <div className="space-y-2.5">
+                  {resolvedDeadlines.events.length === 0 ? (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 text-center text-xs text-slate-500">
+                      No critical deadlines or auto-renewal windows detected on
+                      this page.
+                    </div>
+                  ) : (
+                    <>
+                      <div className="rounded-xl border border-sky-200 bg-white p-3 space-y-2">
+                        {result.deadline_radar.needs_start_date_input && (
+                          <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">
+                            No signing date found — pick your Start Date below:
+                          </p>
+                        )}
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-[11px] font-bold text-slate-700">
+                            Start Date
+                          </label>
+                          <input
+                            type="date"
+                            value={deadlineStartDate}
+                            onChange={(e) => {
+                              if (e.target.value)
+                                setDeadlineStartDate(e.target.value);
+                            }}
+                            className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-800"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleDownloadExtensionIcs}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-emerald-400 hover:bg-slate-800"
+                        >
+                          {icsDownloaded ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              Downloaded .ics!
+                            </>
+                          ) : (
+                            <>
+                              <Download className="h-3.5 w-3.5" />
+                              Download Calendar Reminders (.ics)
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      {resolvedDeadlines.events.map((ev) => (
+                        <article
+                          key={ev.id}
+                          className={`rounded-xl border bg-white p-3 space-y-1.5 ${
+                            ev.urgency === "CRITICAL"
+                              ? "border-red-200"
+                              : "border-sky-200"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                ev.urgency === "CRITICAL"
+                                  ? "bg-red-100 text-red-700"
+                                  : "bg-sky-100 text-sky-800"
+                              }`}
+                            >
+                              <CalendarClock className="h-2.5 w-2.5" />
+                              {ev.urgency}
+                            </span>
+                            <span className="text-xs font-extrabold text-slate-900">
+                              {ev.computed_date ?? "Pick date"}
+                            </span>
+                          </div>
+                          <h4 className="text-xs font-bold text-slate-900">
+                            {ev.title}
+                          </h4>
+                          <p className="text-[11px] leading-relaxed text-slate-600">
+                            {ev.description}
+                          </p>
+                          <p className="text-[10px] font-medium text-slate-400">
+                            {ev.relative_label}
+                          </p>
+                        </article>
+                      ))}
+                    </>
+                  )}
+                </div>
+              ) : filter === "MISSING" && result.omission_audit ? (
                 <>
                   {result.omission_audit.is_short_excerpt &&
                     result.omission_audit.short_excerpt_note && (

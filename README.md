@@ -11,7 +11,8 @@ Instead of a raw LLM wrapper that hallucinates laws and leaks personal data, Cla
 - **PDF / Scan / DOCX / Paste Contract Audit (Web App):** Upload digital or scanned contracts (up to 15 MB) and inspect an interactive **60/40 split-screen viewer** (`react-pdf`) with clickable red (`ABUSIVE`) and amber (`CAUTION`) bounding-box highlights mapped directly onto the document pages.
 - **Deterministic 0–100 Risk Score & Plain-Language Reports:** Mathematical risk score mapped to **Low (0–25)**, **Moderate (26–59)**, and **High (60–100)** bands, expandable Clause Cards, clickable statutory citation modals, and copyable fair replacement wording.
 - **Missing Protections Detector (Omission Audit):** Checks what critical consumer safeguards are suspiciously *absent* based on `contractType` (e.g., for Romanian apartment leases: *proces-verbal de predare-primire*, clear deposit return deadline, major/structural repairs responsibility, early-exit notice rule, and landlord visit notice; plus dedicated checklists for Terms of Service, Gym/Telecom subscriptions, and Employment contracts). Explicitly framed as *"Not found in this file — verify before signing"* (with an automatic short-excerpt guardrail) without inflating the Risk Score, and optionally included in Negotiation Email drafts.
-- **Live Webpage Scanner (Chrome Manifest V3 Extension):** Automatically detects Terms of Service / Privacy / Checkout pages, opens Chrome's native **Side Panel**, injects non-intrusive red/amber `<mark>` highlights onto the live webpage DOM, displays Missing Protections, and syncs every scan to your Dashboard.
+- **Deadline & Auto-Renewal Radar (.ics Calendar Export):** Deterministically extracts critical dates, lock-in periods, auto-renewal cancellation cutoffs (e.g. *"60 days before expiration"*), 14-day statutory withdrawal windows (OUG 34/2014), deposit return checks, early-exit notice windows, and monthly payment days from Romanian & English contracts. Handles relative dates seamlessly via an interactive **Contract Start / Signing Date** picker with instant recalculation and one-click RFC 5545 **`.ics` calendar download** (compatible with Google Calendar, Apple Calendar, and Outlook, with built-in `-7d` and `-1d` `VALARM` reminders and zero OAuth required).
+- **Live Webpage Scanner (Chrome Manifest V3 Extension):** Automatically detects Terms of Service / Privacy / Checkout pages, opens Chrome's native **Side Panel**, injects non-intrusive red/amber `<mark>` highlights onto the live webpage DOM, displays Missing Protections and Deadline Radar (`.ics` export), and syncs every scan to your Dashboard.
 - **One-Click Counter-Actions:** Generate polite or firm **Negotiation Emails**, **ANPC / SAL-ADR Complaints**, or **14-Day Withdrawal Notices** (in Romanian or English) grounded strictly in the contract's verified citations, with Copy and `mailto:` support.
 - **Privacy-First Local PII Masking & GDPR Shred:** Automatically detects and masks Romanian **CNP** (modulo-11 checksum & calendar validated), **IBAN**, **phone numbers**, **emails**, and **CI/BI series** *locally* before any external LLM call, plus one-click **"Delete Document & Shred Data"** (overwriting files on disk before unlinking).
 
@@ -39,6 +40,7 @@ Instead of a raw LLM wrapper that hallucinates laws and leaks personal data, Cla
 |  Stage 2: Legal Clause Segmenter + Local PII Scrubber (CNP, IBAN, Phone, CI)  |
 |  Stage 3: Calibrated Clause Risk Classifier (SAFE > 0.92 skips RAG & LLM)     |
 |           + Missing Protections Detector (Contract-Type Omission Audit)       |
+|           + Deadline & Auto-Renewal Radar (Relative + Exact Date Extractor)   |
 |  Stage 4: Hybrid Legal RAG (BAAI/bge-m3 1024-d HNSW + Romanian/EN FTS RRF)    |
 |  Stage 5: Grounded LLM Synthesis (Gemini API / OpenAI / Ollama / Offline)     |
 |           + Zero-Hallucination Citation Filter + Deterministic Risk Formula   |
@@ -77,14 +79,14 @@ ClauzaGuard/
 │   └── extension/              # Chrome Manifest V3 (Vite, @crxjs/vite-plugin, React, Side Panel)
 ├── services/
 │   └── ml-engine/              # Python 3.11+ FastAPI AI/ML microservice
-│       ├── app/pipeline/       # ocr_parser, segmenter, pii_scrubber, classifier, omission_detector, rag_retriever, synthesizer, orchestrator
+│       ├── app/pipeline/       # ocr_parser, segmenter, pii_scrubber, classifier, omission_detector, deadline_extractor, rag_retriever, synthesizer, orchestrator
 │       ├── data/statutes/      # Curated JSON files for RO & EU legislation
 │       ├── scripts/            # seed_legal_corpus.py (BAAI/bge-m3 -> pgvector)
 │       ├── training/           # prepare_dataset.py, train_classifier.py, evaluate_ablation.py
 │       └── tests/              # Unit & integration test suite (pytest)
 ├── packages/
 │   ├── database/               # Prisma schema, migrations, and pgvector HNSW + FTS SQL script
-│   └── shared/                 # Shared Zod schemas, TypeScript types, and disclaimers
+│   └── shared/                 # Shared Zod schemas, RFC 5545 .ics calendar generator, types, and disclaimers
 ├── docker-compose.yml          # Local PostgreSQL 16 (pgvector/pgvector:pg16) + ML Engine
 └── package.json                # pnpm workspace scripts
 ```
@@ -169,10 +171,11 @@ pnpm build:extension
 
 ### Run Tests & Linting
 ```bash
-# TypeScript typecheck across all packages
+# TypeScript typecheck & shared .ics calendar generator tests
 pnpm typecheck
+pnpm --filter @clauzaguard/shared test
 
-# Python lint & test suite (OCR, PII scrubber, segmenter, hybrid RAG, full pipeline)
+# Python lint & test suite (OCR, PII scrubber, segmenter, omission audit, deadline radar, hybrid RAG, full pipeline)
 services/ml-engine/.venv/Scripts/ruff.exe check services/ml-engine/app services/ml-engine/scripts services/ml-engine/training services/ml-engine/tests
 services/ml-engine/.venv/Scripts/pytest.exe services/ml-engine/tests -v
 ```

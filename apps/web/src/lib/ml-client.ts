@@ -1,4 +1,4 @@
-import type { OmissionAudit } from "@clauzaguard/shared";
+import type { DeadlineRadar, OmissionAudit } from "@clauzaguard/shared";
 
 export interface MlEngineHealthResult {
   ok: boolean;
@@ -53,6 +53,7 @@ export interface MlAnalyzeResponse {
     caution_count: number;
     safe_skipped_count?: number;
     missing_protections_count?: number;
+    deadlines_count?: number;
     ocr_used: boolean;
     processing_ms: number;
     classifier_backend?: string;
@@ -60,6 +61,7 @@ export interface MlAnalyzeResponse {
   };
   findings: MlFinding[];
   omission_audit?: OmissionAudit;
+  deadline_radar?: DeadlineRadar;
 }
 
 export interface MlActionDraftResponse {

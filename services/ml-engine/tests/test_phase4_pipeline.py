@@ -40,7 +40,8 @@ def _build_digital_10_page_pdf() -> bytes:
         [
             "Art. 2 - Durata contractului",
             "2.1. Durata inchirierii este de 12 luni de la data semnarii procesului verbal.",
-            "2.2. Contractul se prelungeste automat pe o noua perioada de un an daca locatarul nu trimite notificare scrisa cu 60 de zile inainte.",
+            "2.2. Contractul se prelungeste automat pe o noua perioada de un an daca",
+            "locatarul nu trimite notificare scrisa cu 60 de zile inainte.",
             "2.3. Predarea cheilor se consemneaza intr-un proces verbal semnat de ambele parti.",
         ],
         [
@@ -202,6 +203,15 @@ def test_ten_page_digital_pdf_end_to_end_under_8s_zero_hallucinations(monkeypatc
         f"Expected SAFE clauses to skip LLM, got metrics={metrics}"
     )
 
+    # Deadline & Auto-Renewal Radar verification
+    assert "deadline_radar" in body
+    radar = body["deadline_radar"]
+    assert radar["lock_in_months"] == 12
+    assert radar["auto_renews"] is True
+    assert radar["auto_renewal_notice_days"] == 60
+    assert radar["needs_start_date_input"] is True
+    assert len(radar["deadlines"]) >= 3
+
     # Verify ZERO hallucinated legal citations against PostgreSQL corpus
     with psycopg.connect(settings.psycopg_dsn) as conn, conn.cursor() as cur:
         cur.execute('SELECT "statuteCode", "articleNumber" FROM "LegalStatuteChunk";')
@@ -248,6 +258,12 @@ def test_analyze_text_and_generate_action_endpoints() -> None:
     assert "omission_audit" in analysis
     assert analysis["omission_audit"]["contract_type"] == "TERMS_OF_SERVICE"
     assert analysis["omission_audit"]["total_checked"] >= 3
+    assert "deadline_radar" in analysis
+    assert analysis["deadline_radar"]["contract_type"] == "TERMS_OF_SERVICE"
+    assert any(
+        d["event_type"] == "WITHDRAWAL_DEADLINE"
+        for d in analysis["deadline_radar"]["deadlines"]
+    )
 
     # Generate Negotiation Email & ANPC Complaint from findings (+ missing protections)
     for draft_type in ("NEGOTIATION_EMAIL", "ANPC_COMPLAINT", "WITHDRAWAL_NOTICE"):

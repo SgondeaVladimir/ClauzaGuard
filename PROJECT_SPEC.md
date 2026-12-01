@@ -17,6 +17,7 @@ Instead of generic text summarization, the system combines **layout-aware OCR**,
 3. **One-Click Counter-Actions:** Auto-generate a polite negotiation email requesting specific clause edits (including missing protections to add), or a structured **ANPC / SAL-ADR** formal complaint draft referencing the exact violated articles.
 4. **Privacy-First PII Masking:** Automatically detects and redacts sensitive personal data (Romanian CNP, IBAN, phone numbers, email addresses, ID series) *locally* before any external LLM API call.
 5. **Missing Protections Detector (Omission Audit):** Checks what critical consumer safeguards are absent based on `contractType` (e.g., handover inventory / *proces-verbal de predare-primire*, clear deposit return deadline, major structural repairs allocation, and early-exit notice rules for Romanian apartment leases), explicitly framed as *"Not found in this file — verify before signing"* with a short-excerpt guardrail so partial summaries never trigger false alarms.
+6. **Deadline & Auto-Renewal Radar (.ics Calendar Export):** Extracts every critical contract date, lock-in period, auto-renewal cancellation cutoff, 14-day withdrawal window, deposit return check, and recurring payment day in Romanian & English; provides an interactive Contract Start Date picker for relative windows and a one-click RFC 5545 `.ics` export compatible with Google Calendar, Apple Calendar, and Outlook (with `-7d` / `-1d` `VALARM` reminders and zero OAuth).
 
 ---
 

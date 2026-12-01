@@ -15,6 +15,7 @@ import time
 from typing import Any, Literal
 
 from app.pipeline.classifier import ClausePrediction, clause_classifier
+from app.pipeline.deadline_extractor import extract_deadlines
 from app.pipeline.models import SegmentedClause
 from app.pipeline.ocr_parser import detect_language, ocr_parser
 from app.pipeline.omission_detector import detect_missing_protections
@@ -110,6 +111,16 @@ async def _run_stages_2_to_5(
         total_clauses=len(clauses),
     )
 
+    # Stage 3c: Deadline & Auto-Renewal Radar (.ics export metadata)
+    # Use raw redacted clause text (without repeated "[Section: Art. X]" prefixes)
+    # so sentences spanning adjacent PDF blocks stay contiguous for regex matching.
+    full_plain_redacted = "\n\n".join(redacted_texts)
+    deadline_radar = extract_deadlines(
+        full_text=full_plain_redacted,
+        contract_type=contract_type,
+        language=detected_language,
+    )
+
     # Compute deterministic Risk Score (never invented by LLM)
     risk_score = compute_deterministic_risk_score(predictions)
     abusive_count = sum(1 for p in predictions if p.severity == "ABUSIVE")
@@ -186,6 +197,7 @@ async def _run_stages_2_to_5(
             "caution_count": caution_count,
             "safe_skipped_count": safe_skipped_count,
             "missing_protections_count": omission_audit.missing_count,
+            "deadlines_count": len(deadline_radar.deadlines),
             "ocr_used": ocr_used,
             "processing_ms": processing_ms,
             "classifier_backend": clause_classifier.backend_name,
@@ -195,6 +207,7 @@ async def _run_stages_2_to_5(
         },
         "findings": findings,
         "omission_audit": omission_audit.model_dump(),
+        "deadline_radar": deadline_radar.model_dump(),
     }
 
 
