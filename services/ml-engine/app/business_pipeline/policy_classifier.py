@@ -279,7 +279,8 @@ def _heading_depth(text: str) -> tuple[int, str] | None:
     stripped = re.sub(r"\s+", " ", text).strip()
     if len(stripped) < 4 or len(stripped) > 125:
         return None
-    if stripped.endswith(".") and len(stripped) > 65:
+    # Sentences and numbered SOP steps end with punctuation; headings do not
+    if stripped.endswith((".", "!", "?", ";")):
         return None
 
     m_num = _NUMERIC_HEADING_RE.match(stripped)
