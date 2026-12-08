@@ -225,6 +225,7 @@ export type DeadlineRadar = z.infer<typeof DeadlineRadarSchema>;
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 
 export * from "./ics";
+export * from "./business";
 export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 
 export type RiskBand = "LOW" | "MODERATE" | "HIGH";

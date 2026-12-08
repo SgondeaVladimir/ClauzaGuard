@@ -49,6 +49,13 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 20.0
     llm_max_concurrency: int = 2
 
+    # Business Mode (Stages B1-B6) settings — strictly additive
+    policy_classifier_mode: str = "auto"  # "auto" | "checkpoint" | "fallback"
+    policy_classifier_model_dir: str = str(
+        Path(__file__).resolve().parents[2] / "models" / "policy-classifier"
+    )
+    enable_local_nli: bool = True
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

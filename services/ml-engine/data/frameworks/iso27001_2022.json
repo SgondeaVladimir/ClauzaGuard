@@ -1,0 +1,354 @@
+[
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_1",
+    "title": "Politici de securitate a informației / Policies for Information Security (A.5.1)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.1",
+    "requirementText": "Politica de securitate a informației și politicile tematice trebuie definite, aprobate de conducere, publicate, comunicate personalului și revizuite la intervale planificate sau la schimbări semnificative. / Information security policy and topic-specific policies must be defined, approved by management, published, communicated to personnel, and reviewed at planned intervals or upon significant changes.",
+    "mandatoryCriteria": [
+      "Aprobare formală a conducerii și proprietar al documentului desemnat | Formal executive management approval and named policy owner",
+      "Ciclu planificat de revizuire (cel puțin anual) și evidența comunicării/luării la cunoștință | Planned review cycle (at least annually) and staff acknowledgment records"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_2",
+    "title": "Roluri și responsabilități de securitate a informației / Information Security Roles and Responsibilities (A.5.2)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.2",
+    "requirementText": "Rolurile și responsabilitățile privind securitatea informației trebuie definite și alocate clar în întreaga organizație, evitând ambiguitatea de proprietate. / Information security roles and responsibilities must be clearly defined and allocated across the organization without ambiguous ownership.",
+    "mandatoryCriteria": [
+      "Roluri explicit definite (CISO, administratori IT, proprietari de active, angajați) | Explicitly defined roles (CISO, IT admins, asset owners, employees)",
+      "Alocare clară a responsabilității pentru protecția activelor și raportarea incidentelor | Clear accountability for asset protection and incident reporting"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_3",
+    "title": "Separarea atribuțiilor / Segregation of Duties (A.5.3)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.3",
+    "requirementText": "Atribuțiile și ariile de responsabilitate conflictuale trebuie separate pentru a reduce riscul de modificări neautorizate sau abuz de privilegii. / Conflicting duties and conflicting areas of responsibility must be segregated to reduce unauthorized modification or privilege misuse.",
+    "mandatoryCriteria": [
+      "Separarea rolurilor de solicitare, aprobare și implementare pentru schimbări și acces privilegiat | Separation of request, approval, and execution roles for changes and privileged access",
+      "Controale compensatorii (audit/monitorizare) acolo unde separarea completă nu este fezabilă | Compensating monitoring/audit controls where full segregation is not feasible"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_7",
+    "title": "Informații privind amenințările cibernetice / Threat Intelligence (A.5.7)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.7",
+    "requirementText": "Informațiile referitoare la amenințările de securitate a informației trebuie colectate și analizate din surse de încredere (ex. alerte DNSC, CERT, furnizori) pentru a produce acțiuni preventive. / Information relating to information security threats must be collected and analyzed from trusted sources (e.g., DNSC/CERT advisories, vendor feeds) to produce actionable threat intelligence.",
+    "mandatoryCriteria": [
+      "Surse definite de monitorizare a amenințărilor și vulnerabilităților | Defined threat and advisory intelligence sources",
+      "Proces de analiză și integrare a alertelor în gestionarea vulnerabilităților și a riscurilor | Process to analyze alerts and feed them into risk/vulnerability management"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_9",
+    "title": "Inventarul informațiilor și al activelor asociate / Inventory of Information and Other Associated Assets (A.5.9)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.9",
+    "requirementText": "Trebuie dezvoltat și menținut un inventar complet al informațiilor și activelor IT asociate, incluzând proprietarii desemnați pentru fiecare activ. / An inventory of information and associated IT assets, including assigned asset owners, must be developed and maintained.",
+    "mandatoryCriteria": [
+      "Registru actualizat al activelor hardware, software, date și servicii cloud | Maintained register of hardware, software, data, and cloud assets",
+      "Proprietar desemnat și proces de actualizare la achiziție/casare | Named owner per asset and lifecycle update process"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_10",
+    "title": "Utilizarea acceptabilă a activelor / Acceptable Use of Information and Associated Assets (A.5.10)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.10",
+    "requirementText": "Regulile privind utilizarea acceptabilă a informațiilor, dispozitivelor, emailului și resurselor IT ale companiei trebuie identificate, documentate și implementate. / Rules for the acceptable use of company information, devices, email, and IT resources must be identified, documented, and implemented.",
+    "mandatoryCriteria": [
+      "Reguli clare privind software neautorizat (Shadow IT), medii amovibile și utilizare personală | Clear rules on unauthorized software (Shadow IT), removable media, and personal use",
+      "Obligație de returnare a activelor la încetarea colaborării | Mandatory return of company assets upon termination"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_12",
+    "title": "Clasificarea informațiilor / Classification of Information (A.5.12)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.12",
+    "requirementText": "Informațiile trebuie clasificate în funcție de nevoile de confidențialitate, integritate, disponibilitate și cerințe legale, cu reguli corespunzătoare de etichetare și manipulare. / Information must be classified according to confidentiality, integrity, availability, and legal requirements, with matching labeling and handling rules.",
+    "mandatoryCriteria": [
+      "Niveluri explicite de clasificare (Public / Intern / Confidențial / Restricționat) | Explicit classification tiers (Public / Internal / Confidential / Restricted)",
+      "Reguli de etichetare, stocare și partajare externă pentru fiecare nivel | Labeling, storage, and external sharing rules per tier"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_15",
+    "title": "Controlul accesului / Access Control (A.5.15)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.15",
+    "requirementText": "Regulile de control al accesului fizic și logic la informații și active trebuie stabilite și implementate pe baza principiilor need-to-know și least privilege. / Rules to control physical and logical access to information and assets must be established and implemented based on need-to-know and least privilege.",
+    "mandatoryCriteria": [
+      "Control al accesului bazat pe roluri (RBAC) și principiul privilegiului minim | Role-based access control (RBAC) and least-privilege enforcement",
+      "Interzicerea conturilor partajate fără justificare și aprobare documentată | Prohibition of shared accounts without documented approval and accountability"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_18",
+    "title": "Drepturi de acces și revizuire periodică / Access Rights Provisioning & Review (A.5.18)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.18",
+    "requirementText": "Drepturile de acces trebuie acordate, revizuite, modificate și retrase conform politicii de control al accesului, cu recertificări periodice documentate. / Access rights must be provisioned, reviewed, modified, and removed in accordance with access control policy, with documented periodic recertifications.",
+    "mandatoryCriteria": [
+      "Proces formal de acordare aprobat de proprietarul sistemului/manager | Formal provisioning workflow approved by system owner/manager",
+      "Recertificare periodică cu frecvență concretă (ex. trimestrial/anual) și dovezi reținute | Periodic access recertification with fixed cadence and retained evidence",
+      "Revocare imediată/cu SLA fix la schimbarea rolului sau încetarea contractului | SLA-bound access removal on role change or offboarding"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_19",
+    "title": "Securitatea informației în relațiile cu furnizorii / Information Security in Supplier Relationships (A.5.19)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.19 & A.5.20",
+    "requirementText": "Procesele și procedurile trebuie definite pentru a gestiona riscurile asociate utilizării produselor și serviciilor furnizorilor, incluzând cerințe de securitate în contracte. / Processes and procedures must be defined to manage risks associated with supplier products and services, embedding security requirements into supplier agreements.",
+    "mandatoryCriteria": [
+      "Evaluarea riscului de securitate înainte de integrarea furnizorilor critici | Security risk assessment prior to onboarding critical suppliers",
+      "Acorduri contractuale cu NDA, obligații de securitate și notificare a breșelor | Contractual clauses covering NDA, security controls, and breach reporting"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_23",
+    "title": "Securitatea informației pentru utilizarea serviciilor cloud / Information Security for Use of Cloud Services (A.5.23)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.23",
+    "requirementText": "Procesele de achiziție, utilizare, gestionare și încetare a serviciilor cloud trebuie stabilite conform cerințelor de securitate ale organizației, clarificând modelul de responsabilitate partajată. / Processes for acquisition, use, management, and exit from cloud services must be established per security requirements, clarifying the shared responsibility model.",
+    "mandatoryCriteria": [
+      "Delimitarea clară a responsabilităților între companie și furnizorul cloud | Clear shared-responsibility boundaries between company and cloud provider",
+      "Cerințe de configurare securizată, rezidență a datelor și strategie de ieșire (exit plan) | Secure configuration baselines, data residency, and cloud exit strategy"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_24",
+    "title": "Planificarea și pregătirea gestionării incidentelor / Information Security Incident Management Planning (A.5.24)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.24–A.5.26",
+    "requirementText": "Organizația trebuie să planifice și să pregătească gestionarea incidentelor prin definirea rolurilor, canalelor de raportare, criteriilor de triere și procedurilor de răspuns. / The organization must plan and prepare for managing information security incidents by defining roles, reporting channels, triage criteria, and response procedures.",
+    "mandatoryCriteria": [
+      "Canale clare și timpi țintă pentru raportarea incidentelor de către angajați | Clear channels and target timelines for employee incident reporting",
+      "Responsabilități definite pentru evaluare, izolare, remediere și documentare | Defined responsibilities for triage, containment, remediation, and documentation"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_29",
+    "title": "Securitatea informației în timpul întreruperilor / Information Security During Disruption & ICT Readiness (A.5.29 & A.5.30)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.29 & A.5.30",
+    "requirementText": "Organizația trebuie să planifice menținerea securității informației la nivelul necesar în timpul întreruperilor și să pregătească infrastructura TIC pentru continuitatea activității (RTO/RPO și teste DR). / The organization must plan how to maintain information security during disruption and ensure ICT readiness for business continuity (RTO/RPO targets and DR testing).",
+    "mandatoryCriteria": [
+      "Plan documentat de continuitate și recuperare TIC cu RTO/RPO definite | Documented ICT continuity/recovery plan with explicit RTO/RPO targets",
+      "Testare periodică a planului de continuitate cu rapoarte de verificare | Periodic continuity testing with retained verification reports"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_31",
+    "title": "Cerințe legale, statutare, de reglementare și contractuale / Legal, Statutory, Regulatory and Contractual Requirements (A.5.31)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.31 & A.5.34",
+    "requirementText": "Cerințele legale, de reglementare și contractuale relevante pentru securitatea informației și protecția datelor (ex. GDPR, NIS2, drepturi de autor) trebuie identificate, documentate și menținute actualizate. / Legal, statutory, regulatory, and contractual requirements relevant to information security and privacy (e.g., GDPR, NIS2, IP) must be identified, documented, and kept up to date.",
+    "mandatoryCriteria": [
+      "Registru actualizat al obligațiilor legale și contractuale aplicabile fără referințe abrogate | Up-to-date register of applicable statutory/contractual obligations with no repealed laws",
+      "Protecția datelor cu caracter personal integrată în politicile de securitate | Personal data protection integrated into security policies"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A5_36",
+    "title": "Conformitatea cu politicile și standardele de securitate / Compliance with Policies, Rules and Standards (A.5.36)",
+    "category": "A.5 Organizational",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.5.36",
+    "requirementText": "Conformitatea cu politicile, normele și standardele interne de securitate trebuie revizuită regulat, iar excepțiile trebuie aprobate formal și limitate în timp. / Compliance with information security policies, rules, and standards must be regularly reviewed, and policy exceptions must be formally approved and time-bound.",
+    "mandatoryCriteria": [
+      "Verificări periodice de conformitate internă cu dovezi păstrate | Periodic internal compliance reviews with retained records",
+      "Proces formal de derogare/excepție cu aprobare de risc și dată de expirare | Formal exception/waiver process with risk sign-off and expiration date"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A6_1",
+    "title": "Verificarea personalului și clauze contractuale / Screening & Terms of Employment (A.6.1 & A.6.2)",
+    "category": "A.6 People",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.6.1 & A.6.2",
+    "requirementText": "Verificările prealabile angajării trebuie efectuate proporțional cu riscul rolului și legea aplicabilă, iar contractele trebuie să includă obligații de confidențialitate și securitate. / Pre-employment background checks must be performed proportionately under applicable law, and employment agreements must specify security and confidentiality responsibilities.",
+    "mandatoryCriteria": [
+      "Acorduri de confidențialitate (NDA) și clauze de securitate pentru angajați și contractori | Confidentiality (NDA) and security clauses for employees and contractors",
+      "Verificare proporțională a candidaților pentru roluri cu acces privilegiat | Proportionate screening for privileged or sensitive roles"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A6_3",
+    "title": "Conștientizare, educație și instruire în securitatea informației / Information Security Awareness, Education and Training (A.6.3)",
+    "category": "A.6 People",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.6.3",
+    "requirementText": "Personalul organizației și părțile relevante trebuie să primească instruire și actualizări regulate privind politicile și procedurile de securitate relevante rolului lor. / Personnel and relevant parties must receive appropriate information security awareness, education, and regular policy updates tailored to their job functions.",
+    "mandatoryCriteria": [
+      "Program de instruire la angajare și reînnoire anuală obligatorie | Mandatory onboarding and annual security awareness training",
+      "Evidențe de participare și evaluare păstrate pentru audit | Retained attendance and assessment records for audits"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A6_5",
+    "title": "Responsabilități la încetarea sau schimbarea angajării / Responsibilities After Termination or Change of Employment (A.6.5)",
+    "category": "A.6 People",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.6.5",
+    "requirementText": "Responsabilitățile de securitate care rămân valabile după încetarea sau schimbarea contractului (NDA, returnare echipamente, revocare conturi) trebuie definite, comunicate și aplicate. / Information security responsibilities remaining valid after termination or role change (NDA, asset return, access revocation) must be defined, communicated, and enforced.",
+    "mandatoryCriteria": [
+      "Checklist coordonat HR-IT pentru revocarea conturilor și returnarea echipamentelor la offboarding | Coordinated HR-IT offboarding checklist for account revocation and asset return",
+      "Menținerea obligațiilor de confidențialitate post-angajare | Post-employment confidentiality survival terms"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A6_7",
+    "title": "Munca la distanță (Telemuncă) / Remote Working Security (A.6.7)",
+    "category": "A.6 People",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.6.7",
+    "requirementText": "Trebuie implementate măsuri de securitate atunci când personalul lucrează de la distanță (VPN, dispozitive aprobate, criptare, protecție ecran, rețele securizate). / Security measures must be implemented for remote working (VPN, approved endpoints, disk encryption, screen privacy, secure networks).",
+    "mandatoryCriteria": [
+      "Utilizarea obligatorie a VPN/acces criptat și MFA pentru conectarea la resursele interne | Mandatory VPN/encrypted access and MFA for connecting to internal systems",
+      "Reguli pentru dispozitive aprobate, blocare automată a ecranului și securitate fizică acasă/în deplasare | Rules for approved devices, auto screen lock, and physical protection off-site"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A7_1",
+    "title": "Perimetre de securitate fizică și control al intrării / Physical Security Perimeters & Entry Controls (A.7.1 & A.7.2)",
+    "category": "A.7 Physical",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.7.1 & A.7.2",
+    "requirementText": "Zonele care conțin informații și echipamente critice trebuie protejate prin perimetre fizice, control al accesului (cartele/biometrie), registru de vizitatori și politică Clear Desk / Clear Screen. / Areas containing sensitive information and critical assets must be protected by physical perimeters, entry controls, visitor logs, and a Clear Desk / Clear Screen policy.",
+    "mandatoryCriteria": [
+      "Acces fizic controlat pe bază de autorizare și însoțire/înregistrare a vizitatorilor | Authorized physical entry controls and escorted/logged visitor access",
+      "Politica Clear Desk & Clear Screen aplicată în birouri | Clear Desk & Clear Screen rules enforced"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_1",
+    "title": "Dispozitive finale ale utilizatorilor (Endpoints) / User Endpoint Devices (A.8.1)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.1",
+    "requirementText": "Informațiile stocate pe, procesate de sau accesibile prin dispozitivele utilizatorilor (laptopuri, telefoane, BYOD) trebuie protejate prin MDM, criptare și blocare la inactivitate. / Information stored on, processed by, or accessible via user endpoint devices (laptops, mobile, BYOD) must be protected with MDM, encryption, and inactivity locks.",
+    "mandatoryCriteria": [
+      "Criptare integrală a discului, blocare automată ecran și gestionare centralizată (MDM/EDR) | Full-disk encryption, automatic screen lock, and central MDM/EDR management",
+      "Reguli explicite privind dispozitivele personale (BYOD) sau interzicerea acestora | Explicit BYOD security rules or prohibition"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_2",
+    "title": "Drepturi de acces privilegiat / Privileged Access Rights (A.8.2)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.2",
+    "requirementText": "Alocarea și utilizarea drepturilor de acces privilegiat (admin/root) trebuie restricționate strict, separate de conturile zilnice, protejate cu MFA și monitorizate integral. / Allocation and use of privileged access rights (admin/root) must be strictly restricted, separated from daily accounts, protected with MFA, and fully logged.",
+    "mandatoryCriteria": [
+      "Conturi de administrare dedicate separate de conturile de email/uz zilnic | Dedicated administrative accounts separated from daily user/email accounts",
+      "Aprobare formală, MFA obligatoriu și revizuire frecventă (ex. trimestrială) | Formal approval, mandatory MFA, and frequent review (e.g., quarterly)"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_5",
+    "title": "Autentificare securizată și managementul parolelor / Secure Authentication & Password Governance (A.8.5)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.5",
+    "requirementText": "Tehnologiile și procedurile de autentificare securizată trebuie implementate pe baza restricțiilor de acces (lungime/complexitate parole, blocare la încercări eșuate, MFA, manager de parole). / Secure authentication technologies and procedures must be implemented (password length/strength, lockout thresholds, MFA, password manager rules).",
+    "mandatoryCriteria": [
+      "Cerințe concrete și consistente de parole (lungime minimă, fără reutilizare, fără credențiale implicite) | Concrete, consistent password standards (minimum length, no reuse, no default credentials)",
+      "Autentificare multi-factor (MFA) și blocare cont după încercări eșuate repetate | Multi-factor authentication (MFA) and lockout after repeated failed logins"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_8",
+    "title": "Managementul vulnerabilităților tehnice / Management of Technical Vulnerabilities (A.8.8)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.8",
+    "requirementText": "Informațiile privind vulnerabilitățile tehnice ale sistemelor trebuie obținute la timp, evaluate ca expunere și remediate prin patching sau măsuri compensatorii în termene definite. / Information about technical vulnerabilities must be obtained timely, assessed for exposure, and remediated via patching or compensating controls within defined SLAs.",
+    "mandatoryCriteria": [
+      "Scanare regulată de vulnerabilități și monitorizare patch-uri de securitate | Regular vulnerability scanning and security patch tracking",
+      "Termene SLA măsurabile de aplicare a patch-urilor pe niveluri de severitate | Measurable patch deployment SLAs per severity tier"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_13",
+    "title": "Copierea de rezervă a informațiilor / Information Backup (A.8.13)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.13",
+    "requirementText": "Copiile de rezervă ale informațiilor, software-ului și sistemelor trebuie efectuate, protejate (criptate/izolate) și testate periodic conform politicii de backup. / Backup copies of information, software, and systems must be maintained, protected (encrypted/isolated), and periodically tested per a documented backup policy.",
+    "mandatoryCriteria": [
+      "Frecvență explicită de backup, retenție și stocare offsite/imutabilă | Explicit backup frequency, retention period, and offsite/immutable storage",
+      "Testare periodică a restaurării cu rezultate documentate | Documented periodic backup restore verification tests"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_15",
+    "title": "Jurnalizare și monitorizare / Logging & Monitoring Activities (A.8.15 & A.8.16)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.15 & A.8.16",
+    "requirementText": "Jurnalele care înregistrează activități, excepții, defecțiuni și evenimente de securitate trebuie produse, stocate securizat, protejate împotriva manipulării și analizate regulat. / Logs recording user activities, exceptions, faults, and security events must be produced, stored securely, protected from tampering, and monitored regularly.",
+    "mandatoryCriteria": [
+      "Categorii clare de evenimente jurnalizate și perioadă minimă de păstrare | Clear event categories logged and explicit minimum retention period",
+      "Protecție împotriva modificării log-urilor și monitorizare a comportamentului anormal | Tamper protection for logs and anomaly alerting"
+    ]
+  },
+  {
+    "framework": "ISO_27001_2022",
+    "controlCode": "ISO27001_A8_24",
+    "title": "Utilizarea criptografiei / Use of Cryptography (A.8.24)",
+    "category": "A.8 Technological",
+    "language": "ro-en",
+    "statutoryReference": "ISO/IEC 27001:2022 Annex A.8.24",
+    "requirementText": "Regulile pentru utilizarea eficientă a criptografiei, incluzând managementul cheilor criptografice, trebuie definite și implementate pe întregul ciclu de viață. / Rules for the effective use of cryptography, including cryptographic key management across their lifecycle, must be defined and implemented.",
+    "mandatoryCriteria": [
+      "Algoritmi și protocoale aprobate pentru date în repaus și în tranzit | Approved algorithms/protocols for data at rest and in transit",
+      "Reguli de gestionare, stocare și rotație a cheilor criptografice | Cryptographic key storage, access, and rotation rules"
+    ]
+  }
+]

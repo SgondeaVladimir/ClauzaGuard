@@ -45,16 +45,18 @@ enum RiskSeverity {
 }
 
 model User {
-  id            String     @id @default(cuid())
-  email         String     @unique
-  name          String?
-  emailVerified Boolean    @default(false)
-  image         String?
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
-  documents     Document[]
-  sessions      Session[]
-  accounts      Account[]
+  id                  String               @id @default(cuid())
+  email               String               @unique
+  name                String?
+  emailVerified       Boolean              @default(false)
+  image               String?
+  preferredMode       WorkspaceMode        @default(CONSUMER)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  documents           Document[]
+  sessions            Session[]
+  accounts            Account[]
+  corporateWorkspaces CorporateWorkspace[]
 }
 
 model Session {
@@ -173,4 +175,198 @@ model ActionDraft {
   subjectLine String
   bodyText    String   @db.Text
   createdAt   DateTime @default(now())
+}
+
+// === ADDITIVE BUSINESS MODE ENUMS & MODELS ===
+
+enum WorkspaceMode {
+  CONSUMER
+  BUSINESS
+}
+
+enum PolicyCategory {
+  IT_SECURITY_POLICY
+  HR_INTERNAL_REGULATION // Regulament Intern
+  PRIVACY_GDPR_POLICY
+  PROCEDURE_SOP
+  INCIDENT_RUNBOOK
+  VENDOR_SUPPLY_CHAIN_POLICY
+  GENERAL_GOVERNANCE
+}
+
+enum ComplianceFramework {
+  NIS2_RO
+  ISO_27001_2022
+  GDPR_CORP
+  CODUL_MUNCII_RO
+  SOP_QUALITY
+}
+
+enum PolicyFindingType {
+  AMBIGUOUS_VAGUE
+  MISSING_OWNER
+  MISSING_SLA
+  UNVERIFIABLE_CONTROL
+  OUTDATED_REFERENCE
+  BROKEN_PROCESS_STEP
+  LEGAL_NON_COMPLIANCE
+  MISSING_METADATA
+}
+
+enum FindingSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ControlCoverageStatus {
+  COVERED
+  PARTIAL
+  MISSING
+  CONFLICTING
+}
+
+model CorporateWorkspace {
+  id                String                @id @default(cuid())
+  ownerId           String
+  owner             User                  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name              String // e.g., "Default Company Workspace"
+  industry          String? // e.g., "IT", "Healthcare", "Logistics", "Finance"
+  defaultFrameworks ComplianceFramework[]
+  policies          PolicyDocument[]
+  contradictions    PolicyContradiction[]
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+
+  @@index([ownerId])
+}
+
+model PolicyDocument {
+  id                     String                @id @default(cuid())
+  workspaceId            String
+  workspace              CorporateWorkspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parentPolicyId         String? // Points to previous version for V1 -> V2 diffing
+  parentPolicy           PolicyDocument?       @relation("PolicyVersions", fields: [parentPolicyId], references: [id])
+  childVersions          PolicyDocument[]      @relation("PolicyVersions")
+  versionNumber          Int                   @default(1)
+  title                  String
+  category               PolicyCategory        @default(GENERAL_GOVERNANCE)
+  language               String                @default("ro")
+  targetFrameworks       ComplianceFramework[]
+  status                 ScanStatus            @default(QUEUED)
+  readinessScore         Int? // 0 to 100 overall
+  complianceSubScore     Int?
+  claritySubScore        Int?
+  consistencySubScore    Int?
+  governanceSubScore     Int?
+  executiveSummary       String?               @db.Text
+  metadataJson           Json? // Extracted owner, approver, dates, version, stale flags
+  sopFlowAuditJson       Json? // Entry/exit criteria, escalation gaps, handoff issues
+  secretsRedactedCount   Int                   @default(0)
+  fileStorageKey         String?
+  errorMessage           String?
+  statements             PolicyStatement[]
+  findings               PolicyFinding[]
+  controlAssessments     ControlAssessment[]
+  contradictionsAsSource PolicyContradiction[] @relation("SourcePolicy")
+  contradictionsAsTarget PolicyContradiction[] @relation("TargetPolicy")
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+
+  @@index([workspaceId, createdAt])
+}
+
+model PolicyStatement {
+  id              String                      @id @default(cuid())
+  policyId        String
+  policy          PolicyDocument              @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  statementIndex  Int
+  sectionHeading  String?
+  statementType   String // OBLIGATION | PROCEDURE_STEP | ROLE_RESPONSIBILITY | DEFINITION
+  text            String                      @db.Text
+  pageNumber      Int?
+  boundingBoxJson Json?
+  embedding       Unsupported("vector(1024)") // BAAI/bge-m3 embedding for gap mapping & contradictions
+
+  @@index([policyId])
+}
+
+model PolicyFinding {
+  id                String            @id @default(cuid())
+  policyId          String
+  policy            PolicyDocument    @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  statementIndex    Int?
+  sectionHeading    String?
+  originalText      String?           @db.Text
+  pageNumber        Int?
+  boundingBoxJson   Json?
+  findingType       PolicyFindingType
+  severity          FindingSeverity
+  confidence        Float
+  issueTitle        String
+  explanation       String            @db.Text
+  auditImpact       String            @db.Text
+  suggestedRewrite  String?           @db.Text // Audit-ready replacement wording
+  suggestedOwner    String? // e.g., "CISO", "HR Manager", "IT Ops Lead"
+  remediationEffort String? // "QUICK_WIN" | "MODERATE" | "STRUCTURAL"
+  citedControlCode  String? // e.g., "NIS2-RO-ART11-B", "CM-ART242-D"
+
+  @@index([policyId, severity])
+}
+
+model ComplianceControl {
+  id                 String                      @id @default(cuid())
+  framework          ComplianceFramework
+  controlCode        String                      @unique // e.g., "NIS2_RO_ART13_24H", "ISO27001_A5_24", "CM_ART242_F"
+  title              String
+  category           String // e.g., "Incident Response", "Access Control", "Disciplinary Rules"
+  language           String                      @default("ro")
+  requirementText    String                      @db.Text
+  mandatoryCriteria  String[] // Checklist items required for COVERED status
+  statutoryReference String // e.g., "OUG 155/2024 Art. 13 + Legea 124/2025"
+  embedding          Unsupported("vector(1024)")
+  assessments        ControlAssessment[]
+
+  @@index([framework])
+}
+
+model ControlAssessment {
+  id                    String                @id @default(cuid())
+  policyId              String
+  policy                PolicyDocument        @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  controlId             String
+  control               ComplianceControl     @relation(fields: [controlId], references: [id], onDelete: Cascade)
+  status                ControlCoverageStatus
+  matchedSection        String?
+  matchedStatementIndex Int?
+  evidenceSnippet       String?               @db.Text
+  gapExplanation        String?               @db.Text
+  draftedClause         String?               @db.Text // Auto-drafted policy subsection when MISSING/PARTIAL
+
+  @@unique([policyId, controlId])
+  @@index([policyId, status])
+}
+
+model PolicyContradiction {
+  id              String             @id @default(cuid())
+  workspaceId     String
+  workspace       CorporateWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  sourcePolicyId  String
+  sourcePolicy    PolicyDocument     @relation("SourcePolicy", fields: [sourcePolicyId], references: [id], onDelete: Cascade)
+  targetPolicyId  String // Equals sourcePolicyId if intra-document contradiction
+  targetPolicy    PolicyDocument     @relation("TargetPolicy", fields: [targetPolicyId], references: [id], onDelete: Cascade)
+  isCrossDocument Boolean            @default(false)
+  sourceSection   String?
+  sourceExcerpt   String             @db.Text
+  targetSection   String?
+  targetExcerpt   String             @db.Text
+  nliScore        Float // Calibrated NLI contradiction probability
+  severity        FindingSeverity
+  conflictSummary String             @db.Text
+  recommendedFix  String             @db.Text
+  resolved        Boolean            @default(false)
+  createdAt       DateTime           @default(now())
+
+  @@index([workspaceId, isCrossDocument])
 }

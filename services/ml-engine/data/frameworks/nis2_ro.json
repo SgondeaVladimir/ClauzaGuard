@@ -1,0 +1,301 @@
+[
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_RISK_POLICY",
+    "title": "Politici de analiză a riscurilor și securitate a sistemelor informatice / Risk Analysis & Information System Security Policy",
+    "category": "Risk Management & Governance",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. a) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să adopte, să implementeze și să revizuiască periodic politici documentate de analiză a riscurilor și de securitate a rețelelor și sistemelor informatice, proporționale cu profilul de risc. / The entity must adopt, implement, and periodically review documented risk analysis and network/information system security policies proportionate to its risk exposure.",
+    "mandatoryCriteria": [
+      "Metodologie formală de evaluare și tratare a riscurilor cibernetice cu praguri de acceptare | Formal cybersecurity risk assessment and treatment methodology with risk acceptance thresholds",
+      "Frecvență explicită de revizuire a analizei de risc (cel puțin anual sau la schimbări majore) | Explicit risk review cadence (at least annually or upon major infrastructure changes)",
+      "Rol responsabil desemnat (CISO / Responsabil NIS) și aprobare de către conducere | Named accountable role (CISO / NIS Officer) and executive management approval"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_INCIDENT_HANDLING",
+    "title": "Gestionarea incidentelor de securitate cibernetică / Cybersecurity Incident Handling & Response",
+    "category": "Incident Response",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. b) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să mențină proceduri operaționale documentate pentru detectarea, trierea, izolarea, eradicarea, recuperarea și analiza post-incident a incidentelor de securitate cibernetică. / The entity must maintain documented operational procedures for detecting, triaging, containing, eradicating, recovering from, and conducting post-incident reviews of cybersecurity incidents.",
+    "mandatoryCriteria": [
+      "Criterii clare de clasificare a severității incidentelor și praguri de incident semnificativ | Clear incident severity classification criteria and significant-incident thresholds",
+      "Echipă sau rol desemnat pentru răspuns la incidente cu lanț de escaladare 24/7 și timpi SLA | Designated incident response role/team with 24/7 escalation path and measurable SLAs",
+      "Conservarea probelor, analiza cauzei rădăcină (RCA) și lecții învățate documentate | Evidence preservation, root cause analysis (RCA), and documented lessons learned"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART13_24H",
+    "title": "Avertizare timpurie către DNSC în 24 de ore / DNSC 24-Hour Early Warning Notification",
+    "category": "Incident Reporting (DNSC)",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 13 alin. (4) lit. a) + Legea nr. 124/2025",
+    "requirementText": "Orice incident semnificativ trebuie raportat către DNSC printr-o avertizare timpurie fără întârzieri nejustificate și, în orice caz, în termen de maximum 24 de ore de la luarea la cunoștință, indicând dacă incidentul este suspectat a fi cauzat de acțiuni ilegale sau rău intenționate și dacă are impact transfrontalier. / Any significant cybersecurity incident must be reported to DNSC via an early warning without undue delay and no later than 24 hours after becoming aware, indicating suspected unlawful/malicious origin and potential cross-border impact.",
+    "mandatoryCriteria": [
+      "Termen obligatoriu de maximum 24 de ore de la detectare/luare la cunoștință către DNSC (PNRISC) | Binding maximum 24-hour deadline from awareness to submit early warning to DNSC",
+      "Menționarea explicită a suspiciunii de act ilegal/rău intenționat și a impactului transfrontalier | Explicit indication of suspected unlawful/malicious cause and cross-border impact",
+      "SLA intern de escaladare (ex. 2–4 ore) și responsabil desemnat pentru transmiterea raportării | Internal escalation SLA (e.g., 2–4 hours) and named owner authorized to notify DNSC"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART13_72H",
+    "title": "Notificare oficială de incident către DNSC în 72 de ore / DNSC 72-Hour Incident Notification",
+    "category": "Incident Reporting (DNSC)",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 13 alin. (4) lit. b) + Legea nr. 124/2025",
+    "requirementText": "În termen de maximum 72 de ore de la luarea la cunoștință a unui incident semnificativ, entitatea trebuie să transmită către DNSC o notificare de incident care actualizează avertizarea timpurie și include evaluarea inițială a gravității, impactului și indicatorii de compromitere (IoC). / Within 72 hours of becoming aware of a significant incident, the entity must submit an incident notification to DNSC updating the early warning with initial severity/impact assessment and indicators of compromise (IoCs).",
+    "mandatoryCriteria": [
+      "Termen obligatoriu de 72 de ore de la luarea la cunoștință pentru notificarea completă către DNSC | Mandatory 72-hour deadline from awareness for formal DNSC incident notification",
+      "Includerea evaluării inițiale a gravității, serviciilor afectate și indicatorilor de compromitere (IoC) | Includes initial severity/impact assessment, affected services, and IoCs where available",
+      "Obligația de raport intermediar la cererea DNSC | Requirement to provide intermediate status updates upon DNSC request"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART13_FINAL_REPORT",
+    "title": "Raport final de incident către DNSC (1 lună) și informarea clienților / DNSC 1-Month Final Report & Recipient Notification",
+    "category": "Incident Reporting (DNSC)",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 13 alin. (4) lit. d) & alin. (1) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să transmită către DNSC un raport final în cel mult o lună de la notificarea de 72h (descriere detaliată, tipul amenințării, cauza rădăcină, măsuri de atenuare) și să informeze destinatarii serviciilor afectați atunci când incidentul afectează negativ furnizarea serviciilor. / The entity must submit a final report to DNSC within 1 month of the 72h notification (detailed description, threat type, root cause, mitigation measures) and notify affected service recipients when service delivery is adversely impacted.",
+    "mandatoryCriteria": [
+      "Termen de maximum 30 de zile / 1 lună pentru raportul final (sau raport de progres dacă incidentul continuă) | Maximum 1-month deadline for final report (or progress report if ongoing)",
+      "Structură clară a raportului final: cauză rădăcină, măsuri de remediere și impact transfrontalier | Defined final report contents: root cause, applied mitigations, and cross-border impact",
+      "Procedură de notificare a clienților/utilizatorilor afectați și recomandări de măsuri de protecție | Procedure to notify affected customers/recipients with actionable protective measures"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_BCP_BACKUP",
+    "title": "Continuitatea activității, managementul backup-urilor și recuperare în caz de dezastru / Business Continuity, Backup Management & Disaster Recovery",
+    "category": "Business Continuity & Resilience",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. c) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să dispună de planuri de continuitate a activității (BCP), recuperare în caz de dezastru (DRP) și management securizat al copiilor de rezervă (backup-uri izolate/imutabile), cu testare periodică documentată a restaurării. / The entity must maintain Business Continuity Plans (BCP), Disaster Recovery Plans (DRP), and secure backup management (offline/immutable copies) with documented periodic restore testing.",
+    "mandatoryCriteria": [
+      "Obiective măsurabile RTO și RPO definite pentru sistemele critice | Measurable RTO and RPO targets defined for critical systems",
+      "Copii de rezervă criptate și izolate logic/fizic (offsite/immutable) împotriva ransomware | Encrypted, logically/physically isolated (offsite/immutable) backups against ransomware",
+      "Program periodic și dovezi de audit pentru testarea restaurării backup-urilor (ex. trimestrial/semestrial) | Scheduled periodic backup restore testing with retained audit logs (e.g., quarterly/semi-annually)"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_SUPPLY_CHAIN",
+    "title": "Securitatea lanțului de aprovizionare și a furnizorilor critici / Supply Chain & Third-Party Vendor Security",
+    "category": "Supply Chain Security",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. d) & alin. (3) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să evalueze și să gestioneze riscurile cibernetice ale furnizorilor direcți și prestatorilor de servicii IT/cloud, incluzând cerințe contractuale de securitate, SLA-uri de raportare a incidentelor și evaluări periodice. / The entity must assess and manage cybersecurity risks of direct suppliers and IT/cloud providers, enforcing contractual security clauses, incident notification SLAs, and periodic vendor reviews.",
+    "mandatoryCriteria": [
+      "Evaluarea securității furnizorilor înainte de contractare și revizuire periodică pentru furnizorii critici | Pre-contract vendor security due diligence and periodic reassessment of critical suppliers",
+      "Clauze contractuale obligatorii privind securitatea, notificarea rapidă a incidentelor și dreptul de audit | Mandatory vendor contract clauses covering security controls, breach notice SLAs, and audit rights",
+      "Inventar actualizat al furnizorilor critici și al dependențelor software/servicii | Maintained inventory of critical suppliers and third-party service dependencies"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_VULN_MGMT",
+    "title": "Securitate în achiziție/dezvoltare și gestionarea vulnerabilităților / Secure Development & Vulnerability Disclosure/Patching",
+    "category": "Vulnerability Management",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. e) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să aplice practici de securitate în achiziția, dezvoltarea și mentenanța sistemelor și să gestioneze vulnerabilitățile prin scanare regulată și remediere (patching) în termene SLA clare. / The entity must enforce security in system acquisition, development, and maintenance, and manage vulnerabilities through regular scanning and SLA-bound patching.",
+    "mandatoryCriteria": [
+      "Termene SLA concrete de remediere/patching în funcție de severitate CVSS (ex. 24–72h critic, 14–30 zile ridicat) | Concrete patching SLAs by CVSS severity (e.g., 24–72h critical, 14–30 days high)",
+      "Scanări periodice de vulnerabilități și testare de penetrare pentru sistemele expuse | Scheduled vulnerability scans and penetration testing for exposed assets",
+      "Proces de recepție și divulgare coordonată a vulnerabilităților | Process for vulnerability intake and coordinated disclosure"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_EFFECTIVENESS",
+    "title": "Evaluarea eficacității măsurilor de gestionare a riscurilor / Security Control Effectiveness Assessment & Audit",
+    "category": "Risk Management & Governance",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. f) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să stabilească politici și proceduri pentru evaluarea periodică a eficacității măsurilor de gestionare a riscurilor cibernetice prin audituri interne, exerciții și indicatori KPI/KRI. / The entity must establish policies and procedures to periodically assess the effectiveness of cybersecurity risk-management measures through internal audits, exercises, and KPI/KRI reviews.",
+    "mandatoryCriteria": [
+      "Audituri interne sau externe programate cel puțin anual cu rapoarte păstrate ca dovezi | Scheduled internal or independent security audits at least annually with retained reports",
+      "Urmărirea acțiunilor corective (CAPA) cu termene și responsabili nominali | Corrective action tracking (CAPA) with named owners and remediation deadlines"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_HYGIENE_TRAINING",
+    "title": "Practici de igienă cibernetică și instruirea angajaților / Cyber Hygiene & Staff Security Awareness Training",
+    "category": "Training & Awareness",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. g) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să implementeze practici de bază de igienă cibernetică și programe obligatorii de formare și conștientizare în securitate cibernetică pentru toți angajații, cu dovezi de participare. / The entity must enforce baseline cyber hygiene practices and mandatory cybersecurity awareness training for all personnel with retained completion records.",
+    "mandatoryCriteria": [
+      "Instruire obligatorie la angajare (onboarding) și reîmprospătare anuală pentru tot personalul | Mandatory onboarding training and annual refresher training for all staff",
+      "Tematici practice: phishing, parole, raportare incidente, securitate muncă la distanță | Practical topics: phishing recognition, passwords, incident reporting, remote work hygiene",
+      "Evidențe verificabile ale participării/testării angajaților | Auditable completion/attendance records retained"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_CRYPTOGRAPHY",
+    "title": "Politici privind criptografia și utilizarea criptării / Cryptography & Encryption Policy",
+    "category": "Cryptography",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. h) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să definească politici și proceduri privind utilizarea criptografiei și a criptării datelor în tranzit și în repaus, inclusiv managementul ciclului de viață al cheilor criptografice. / The entity must define policies and procedures for cryptography and encryption of data in transit and at rest, including cryptographic key lifecycle management.",
+    "mandatoryCriteria": [
+      "Standarde criptografice aprobate pentru date în tranzit (TLS 1.2+/1.3) și în repaus (AES-256) | Approved cryptographic standards for data in transit (TLS 1.2+/1.3) and at rest (AES-256)",
+      "Reguli de generare, stocare securizată, rotație și revocare a cheilor și certificatelor | Key and certificate generation, secure storage, rotation, and revocation rules"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_HR_ACCESS_ASSETS",
+    "title": "Securitatea resurselor umane, controlul accesului și gestionarea activelor / HR Security, Access Control & Asset Management",
+    "category": "Access Control & Assets",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. i) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să aplice principiul privilegiului minim (least privilege), inventarierea activelor IT/informaționale și revocarea promptă a accesului la încetarea sau modificarea rolului angajaților. / The entity must enforce least-privilege access control, maintain an IT/information asset inventory, and promptly revoke access upon employee termination or role change.",
+    "mandatoryCriteria": [
+      "Principiul privilegiului minim și aprobare formală pentru acordarea accesului și conturilor privilegiate | Least-privilege principle and formal approval for granting standard and privileged access",
+      "Revizuire periodică a drepturilor de acces (ex. trimestrial pentru administratori, anual pentru utilizatori) | Periodic access reviews (e.g., quarterly for privileged accounts, annually for standard users)",
+      "Termen concret de revocare a accesului la plecarea angajatului (ex. în ziua încetării / < 24h) | Concrete access revocation SLA upon offboarding (e.g., same day / < 24 hours)",
+      "Inventar actualizat al activelor hardware/software cu proprietari desemnați | Up-to-date hardware/software asset inventory with assigned owners"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART11_MFA_COMMS",
+    "title": "Autentificare multi-factor (MFA) și comunicații securizate / Multi-Factor Authentication (MFA) & Secure Communications",
+    "category": "Access Control & Assets",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. j) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să impună autentificare multi-factor (MFA) sau soluții continue de autentificare pentru accesul la distanță, conturile privilegiate și sistemele critice, precum și canale criptate pentru comunicațiile de urgență. / The entity must enforce multi-factor authentication (MFA) or continuous authentication for remote access, privileged accounts, and critical systems, plus encrypted emergency communication channels.",
+    "mandatoryCriteria": [
+      "MFA obligatoriu pentru toate conturile privilegiate, acces VPN/remote și aplicații cloud critice | Mandatory MFA for all privileged accounts, VPN/remote access, and critical cloud systems",
+      "Canale de comunicații securizate (criptate) pentru managementul incidentelor de urgență | Encrypted out-of-band communication channels for emergency incident coordination"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ART14_MGMT_ACCOUNTABILITY",
+    "title": "Responsabilitatea conducerii și instruirea organelor de conducere / Management Body Approval, Oversight & Cybersecurity Training",
+    "category": "Risk Management & Governance",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 14 + Legea nr. 124/2025",
+    "requirementText": "Organele de conducere trebuie să aprobe măsurile de gestionare a riscurilor cibernetice, să supravegheze implementarea acestora, să răspundă pentru neconformități și să urmeze cursuri periodice de formare în securitate cibernetică. / Management bodies must approve cybersecurity risk-management measures, oversee their implementation, bear accountability for non-compliance, and complete regular cybersecurity training.",
+    "mandatoryCriteria": [
+      "Aprobarea formală a politicilor de securitate de către conducerea executivă / Consiliul de Administrație | Formal approval of security policies by executive management / Board",
+      "Obligație explicită de formare periodică în securitate cibernetică pentru membrii conducerii | Explicit periodic cybersecurity training obligation for management body members",
+      "Raportare regulată a stării de securitate către conducere | Regular security posture reporting to leadership"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_DNSC_REGISTRATION",
+    "title": "Înregistrarea la DNSC și desemnarea Responsabilului NIS / DNSC Entity Registration & NIS Officer Designation",
+    "category": "Regulatory Governance (DNSC)",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 9 & Art. 10 + Ordine DNSC + Legea nr. 124/2025",
+    "requirementText": "Entitatea esențială sau importantă trebuie să asigure înregistrarea și actualizarea datelor de contact la DNSC și să desemneze un responsabil/punct de contact pentru securitate cibernetică (Responsabil NIS / CISO). / Essential or important entities must maintain current registration and contact details with DNSC and designate an accountable cybersecurity officer / point of contact (NIS Officer / CISO).",
+    "mandatoryCriteria": [
+      "Desemnarea clară a Responsabilului NIS / CISO și a unui înlocuitor pentru comunicarea cu DNSC | Clear designation of NIS Officer / CISO and deputy for DNSC liaison",
+      "Procedură de actualizare a datelor de înregistrare la DNSC la modificări structurale (ex. 14 zile) | Procedure to update DNSC registration records upon organizational/IP changes"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_LOGGING_MONITORING",
+    "title": "Jurnalizare, monitorizare continuă și detectare anomalii / Security Logging, Monitoring & SIEM Detection",
+    "category": "Detection & Monitoring",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 + Ordine DNSC privind cerințele minime tehnice",
+    "requirementText": "Sistemele critice trebuie să genereze jurnale de audit (logs) centralizate, protejate împotriva modificării, sincronizate temporal și păstrate pentru o perioadă definită pentru investigarea incidentelor. / Critical systems must generate centralized, tamper-protected, time-synchronized security audit logs retained for a defined period to support incident investigation.",
+    "mandatoryCriteria": [
+      "Centralizarea jurnalelor de autentificare, acțiuni privilegiate și evenimente de securitate | Centralized logging of authentication, privileged actions, and security alerts",
+      "Durată minimă explicită de retenție a log-urilor (ex. 6–12 luni) și protecție la ștergere/alterare | Explicit minimum log retention period (e.g., 6–12 months) and tamper protection",
+      "Monitorizare activă și sincronizare ceasuri (NTP) | Active alert monitoring and NTP clock synchronization"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_NETWORK_SEGMENTATION",
+    "title": "Securitatea rețelei, segmentare și protecție perimetrală / Network Security, Segmentation & Perimeter Defense",
+    "category": "Network & Infrastructure",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. a) & e) + Cerințe DNSC",
+    "requirementText": "Rețeaua organizației trebuie segmentată pentru a izola sistemele critice, mediile de producție și accesul terților, utilizând firewall-uri configurate restrictiv și filtrare a traficului. / The organization's network must be segmented to isolate critical systems, production workloads, and third-party access using least-privilege firewall rules and traffic filtering.",
+    "mandatoryCriteria": [
+      "Separarea logică/fizică a mediilor (producție, dezvoltare, administrare, Wi-Fi oaspeți) | Logical/physical segmentation of environments (production, dev, admin, guest Wi-Fi)",
+      "Revizuire periodică a regulilor firewall și dezactivare servicii/porturi neutilizate | Periodic firewall rule review and disabling unnecessary ports/services"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_ENDPOINT_MALWARE",
+    "title": "Protecția stațiilor de lucru (EDR/Antimalware) și hardening / Endpoint Protection (EDR/Antimalware) & System Hardening",
+    "category": "Network & Infrastructure",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. e) & g)",
+    "requirementText": "Toate stațiile de lucru, laptopurile și serverele trebuie protejate prin soluții antimalware/EDR gestionate centralizat, configurații de securitate (hardening) și criptare completă a discului. / All workstations, laptops, and servers must be protected by centrally managed antimalware/EDR solutions, security hardening baselines, and full-disk encryption.",
+    "mandatoryCriteria": [
+      "Soluție EDR/antimalware activă și actualizată automat pe toate endpoint-urile și serverele | Active, auto-updated EDR/antimalware enforced across all endpoints and servers",
+      "Criptare disc complet (BitLocker/FileVault) și restricționare privilegii locale de administrator | Full-disk encryption and restriction of local administrator rights"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_PHYSICAL_ENV",
+    "title": "Securitate fizică și de mediu a infrastructurii critice / Physical & Environmental Security of Critical Infrastructure",
+    "category": "Physical Security",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. c) & i)",
+    "requirementText": "Camerele serverelor și echipamentele critice trebuie protejate prin control al accesului fizic, evidența vizitatorilor, protecție împotriva incendiilor, inundațiilor și întreruperilor de curent (UPS/generator). / Server rooms and critical facilities must be protected via physical access controls, visitor logs, and fire, flood, and power redundancy (UPS/generator).",
+    "mandatoryCriteria": [
+      "Control acces fizic restricționat și jurnalizat în camerele de echipamente/servere | Restricted and logged physical access to server rooms and critical facilities",
+      "Protecție de mediu (UPS, climatizare, detecție incendiu) verificată periodic | Environmental safeguards (UPS, cooling, fire detection) periodically tested"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_CHANGE_MGMT",
+    "title": "Managementul securizat al schimbărilor în sistemele informatice / Secure Change & Configuration Management",
+    "category": "Network & Infrastructure",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. e)",
+    "requirementText": "Modificările aduse sistemelor critice, configurațiilor de rețea și aplicațiilor trebuie aprobate formal, testate înainte de producție și însoțite de un plan de revenire (rollback). / Changes to critical systems, network configurations, and applications must be formally approved, tested before production, and accompanied by a rollback plan.",
+    "mandatoryCriteria": [
+      "Proces formal de aprobare și evaluare a impactului de securitate înainte de implementare | Formal change approval and security impact review prior to deployment",
+      "Plan documentat de revenire (rollback) și evidență a modificărilor efectuate | Documented rollback plan and retained change log"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_CRISIS_MGMT",
+    "title": "Managementul crizelor cibernetice și exerciții de simulare / Cyber Crisis Management & Tabletop Exercises",
+    "category": "Business Continuity & Resilience",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. c) + Legea nr. 124/2025",
+    "requirementText": "Entitatea trebuie să definească o structură de management al crizelor cibernetice (roluri decizionale, comunicare externă/PR, coordonare cu DNSC) și să desfășoare exerciții periodice de simulare. / The entity must establish a cyber crisis management structure (decision roles, external communications, DNSC coordination) and conduct periodic simulation/tabletop exercises.",
+    "mandatoryCriteria": [
+      "Celulă de criză cu roluri desemnate și supleanți (IT, Juridic, Conducere, Comunicare) | Crisis management team with primary roles and backups (IT, Legal, Executive, Comms)",
+      "Exerciții de simulare/tabletop planificate cel puțin anual cu raport de îmbunătățire | Scheduled annual tabletop/simulation exercises with documented improvement actions"
+    ]
+  },
+  {
+    "framework": "NIS2_RO",
+    "controlCode": "NIS2_RO_DATA_CLASSIFICATION",
+    "title": "Clasificarea informațiilor și protecția datelor sensibile / Information Classification & Handling Rules",
+    "category": "Access Control & Assets",
+    "language": "ro-en",
+    "statutoryReference": "OUG nr. 155/2024 Art. 11 alin. (2) lit. a) & i)",
+    "requirementText": "Informațiile organizației trebuie clasificate pe niveluri clare de confidențialitate (ex. Public, Intern, Confidențial, Strict Confidențial) cu reguli explicite de stocare, transmitere și distrugere securizată. / Organizational information must be classified into clear confidentiality tiers (e.g., Public, Internal, Confidential, Restricted) with explicit storage, transmission, and secure disposal rules.",
+    "mandatoryCriteria": [
+      "Schemă definită de clasificare a datelor cu criterii și etichetare clară | Defined data classification schema with clear tier criteria and labeling",
+      "Reguli obligatorii de transfer securizat și ștergere/distrugere la finalul ciclului de viață | Binding rules for secure transfer and end-of-life sanitization/disposal"
+    ]
+  }
+]

@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test test/ics.test.mjs"
+    "test": "node --test test/ics.test.mjs test/business.test.mjs"
   },
   "dependencies": {
     "zod": "^3.24.2"

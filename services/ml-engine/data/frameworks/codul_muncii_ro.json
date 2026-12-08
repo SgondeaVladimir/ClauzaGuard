@@ -1,0 +1,148 @@
+[
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART241_CONSULTATION",
+    "title": "Întocmirea Regulamentului Intern cu consultarea reprezentanților salariaților / Drafting Internal Regulation with Employee Representative Consultation (Art. 241)",
+    "category": "Governance & Consultation",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii (Legea nr. 53/2003) Art. 241",
+    "requirementText": "Regulamentul intern se întocmește de către angajator, cu consultarea sindicatului sau a reprezentanților salariaților, după caz, cu menționarea expresă a procesului de consultare și a aprobării legale. / The Internal Regulation must be drafted by the employer in consultation with the trade union or elected employee representatives, explicitly recording consultation and formal adoption.",
+    "mandatoryCriteria": [
+      "Menționarea explicită a consultării sindicatului sau a reprezentanților salariaților | Explicit record of consultation with the union or employee representatives",
+      "Aprobarea formală de către reprezentantul legal al angajatorului și data intrării în vigoare | Formal executive approval and explicit effective date"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_A_SSM_PSI",
+    "title": "Reguli privind protecția, igiena și securitatea în muncă (SSM & PSI) / Workplace Health, Hygiene & Occupational Safety Rules (Art. 242 lit. a)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. a) + Legea nr. 319/2006 (SSM)",
+    "requirementText": "Regulamentul intern trebuie să cuprindă reguli concrete privind protecția, igiena și securitatea în muncă în cadrul unității, inclusiv instruirile SSM/PSI obligatorii, raportarea accidentelor de muncă și protecția maternității. / The Internal Regulation must define concrete workplace health, hygiene, and safety rules, including mandatory OSH/fire training, workplace accident reporting, and maternity protection.",
+    "mandatoryCriteria": [
+      "Obligații clare ale angajatorului și salariaților privind SSM, PSI și echipamentele de protecție | Clear employer and employee duties for occupational safety (SSM), fire safety (PSI), and PPE",
+      "Procedură concretă de raportare a accidentelor de muncă și măsuri de protecție a maternității | Concrete workplace accident reporting procedure and maternity protection rules"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_B_NON_DISCRIMINATION",
+    "title": "Principiul nediscriminării, demnității și prevenirea hărțuirii / Non-Discrimination, Dignity & Anti-Harassment Rules (Art. 242 lit. b)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. b) + Art. 5 + OG nr. 137/2000 + HG nr. 970/2023",
+    "requirementText": "Regulamentul intern trebuie să includă reguli privind respectarea principiului nediscriminării și al înlăturării oricărei forme de încălcare a demnității, inclusiv prevenirea și combaterea hărțuirii morale și a hărțuirii pe criteriul de sex la locul de muncă (HG 970/2023). / The Internal Regulation must establish non-discrimination and workplace dignity protections, including explicit prevention and confidential reporting mechanisms for moral and sexual harassment (HG 970/2023).",
+    "mandatoryCriteria": [
+      "Interzicerea expresă a discriminării directe/indirecte, hărțuirii morale și hărțuirii sexuale | Explicit prohibition of direct/indirect discrimination, moral harassment, and sexual harassment",
+      "Procedură confidențială de sesizare, persoană responsabilă desemnată și protecție împotriva represaliilor | Confidential complaint procedure, designated officer, and anti-retaliation guarantee"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_C_RIGHTS_OBLIGATIONS",
+    "title": "Drepturile și obligațiile angajatorului și ale salariaților / Employer & Employee Rights and Obligations (Art. 242 lit. c)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. c) + Art. 39–40",
+    "requirementText": "Regulamentul intern trebuie să detalieze drepturile și obligațiile reciproce ale angajatorului și ale salariaților (timp de muncă, concedii, confidențialitate, salarizare, informare), respectând standardele minime legale din Art. 39–40. / The Internal Regulation must detail mutual rights and obligations of the employer and employees (working time, leave, confidentiality, pay, information rights) compliant with statutory baselines in Art. 39–40.",
+    "mandatoryCriteria": [
+      "Enumerarea clară a drepturilor și obligațiilor angajatorului (Art. 40) și ale salariaților (Art. 39) | Clear enumeration of employer (Art. 40) and employee (Art. 39) rights and obligations",
+      "Respectarea duratei legale a timpului de muncă, repausului, orelor suplimentare și concediilor | Compliance with statutory working hours, rest periods, overtime, and annual leave rules"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_D_GRIEVANCE",
+    "title": "Procedura de soluționare a cererilor sau reclamațiilor individuale ale salariaților / Employee Individual Petition & Grievance Procedure (Art. 242 lit. d)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. d) + Art. 231^1 (soluționare amiabilă)",
+    "requirementText": "Regulamentul intern trebuie să reglementeze o procedură clară de depunere, înregistrare și soluționare a cererilor, reclamațiilor individuale și a conflictelor individuale de muncă pe cale amiabilă, cu termene concrete de răspuns. / The Internal Regulation must establish a clear procedure for submitting, logging, and resolving individual employee petitions, grievances, and amicable dispute resolution with concrete response deadlines.",
+    "mandatoryCriteria": [
+      "Canal clar de depunere și înregistrare a petițiilor/reclamațiilor salariaților (HR / Conducere) | Clear channel and registration mechanism for employee petitions/grievances",
+      "Termen concret de soluționare și comunicare a răspunsului scris (ex. 15–30 zile) | Concrete written response deadline (e.g., 15–30 days)",
+      "Menționarea mecanismului de soluționare amiabilă a conflictelor individuale de muncă | Reference to amicable individual labor dispute resolution"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_E_DISCIPLINE_RULES",
+    "title": "Reguli concrete privind disciplina muncii în unitate / Concrete Workplace Discipline Rules (Art. 242 lit. e)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. e)",
+    "requirementText": "Regulamentul intern trebuie să conțină reguli concrete, obiective și verificabile privind disciplina muncii (program de lucru, pontaj, absențe, învoiri, utilizarea resurselor companiei, reguli pentru telemuncă). / The Internal Regulation must set concrete, objective, verifiable workplace discipline rules (working schedule, timekeeping, absences, leave notices, company resource usage, telework rules).",
+    "mandatoryCriteria": [
+      "Reguli obiective privind programul de lucru, evidența orelor (pontaj) și anunțarea absențelor | Objective rules on work schedule, timekeeping, and absence notification",
+      "Reguli clare de conduită profesională și utilizare a bunurilor/sistemelor companiei | Clear professional conduct and company asset usage rules"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_F_LAWFUL_SANCTIONS",
+    "title": "Abaterile disciplinare și sancțiunile legale (interzicerea amenzilor disciplinare) / Disciplinary Offenses & Lawful Sanctions Only (Art. 242 lit. f & Art. 248)",
+    "category": "Disciplinary Rules & Lawful Sanctions",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. f) + Art. 248 alin. (1) & (2)",
+    "requirementText": "Regulamentul intern trebuie să definească clar abaterile disciplinare și să prevadă exclusiv sancțiunile limitative permise de Art. 248 (avertisment scris, retrogradare max. 60 zile, reducere salariu de bază cu 5–10% pe 1–3 luni, desfacere disciplinară), interzicând expres amenzile disciplinare nelegale. / The Internal Regulation must clearly define disciplinary offenses and list strictly the lawful sanctions under Art. 248 (written warning, demotion up to 60 days, 5–10% base salary cut for 1–3 months, disciplinary dismissal), strictly prohibiting unlawful salary fines.",
+    "mandatoryCriteria": [
+      "Definirea clară a abaterilor disciplinare (inclusiv abateri grave care justifică concedierea) | Clear definition of disciplinary offenses (including gross misconduct)",
+      "Limitarea strictă la sancțiunile legale din Art. 248 alin. (1) — FĂRĂ amenzi disciplinare sau rețineri arbitrare | Strictly limited to statutory Art. 248(1) sanctions — NO unlawful salary fines or arbitrary deductions",
+      "Principiul proporționalității și regula unei singure sancțiuni pentru aceeași abatere (Art. 249 alin. 2) | Proportionality criteria and single-sanction rule per offense (Art. 249(2))"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_G_DISCIPLINARY_PROCEDURE",
+    "title": "Procedura cercetării disciplinare prealabile obligatorii / Mandatory Prior Disciplinary Investigation Procedure (Art. 242 lit. g & Art. 251–252)",
+    "category": "Disciplinary Rules & Lawful Sanctions",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. g) + Art. 251–252",
+    "requirementText": "Nicio sancțiune (cu excepția avertismentului scris) nu poate fi dispusă fără cercetare disciplinară prealabilă sub sancțiunea nulității absolute. Regulamentul trebuie să detalieze convocarea scrisă (obiect, dată, oră, loc), dreptul la apărare/asistență, comisia desemnată și emiterea deciziei în 30 de zile. / Under pain of absolute nullity, no sanction other than a written warning may be imposed without a prior disciplinary investigation. The regulation must detail written summons (subject, date, time, place), right to defense/counsel, appointed committee, and 30-day decision issuance.",
+    "mandatoryCriteria": [
+      "Obligativitatea cercetării disciplinare prealabile (cu excepția avertismentului scris) sub sancțiunea nulității | Mandatory prior disciplinary investigation (except written warning) under pain of nullity",
+      "Convocare scrisă explicită cu obiectul, data, ora și locul întrevederii și dreptul salariatului la apărare/asistență | Written summons with subject/date/time/location and employee right to defense/assistance",
+      "Termenul de emitere a deciziei de sancționare (30 zile de la luarea la cunoștință / max. 6 luni de la faptă) și comunicare în 5 zile | Statutory deadlines: decision within 30 days of awareness (max 6 months from act) and delivery within 5 days"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_H_NOTICE_PERIODS",
+    "title": "Modalitățile de aplicare a dispozițiilor legale/contractuale și termenele de preaviz / Application of Statutory Rules & Notice Periods (Art. 242 lit. h & Art. 75, 81)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. h) + Art. 75 + Art. 81",
+    "requirementText": "Regulamentul intern trebuie să precizeze modalitățile de aplicare a dispozițiilor legale și contractuale specifice, inclusiv regulile privind termenele legale de preaviz (concediere min. 20 zile lucrătoare; demisie max. 20 zile lucrătoare execuție / 45 zile conducere) și telemunca. / The Internal Regulation must specify how statutory and contractual provisions apply, including lawful notice periods (dismissal min 20 working days; resignation max 20 working days non-mgmt / 45 days mgmt) and telework rules.",
+    "mandatoryCriteria": [
+      "Precizarea termenelor legale de preaviz la concediere și demisie conforme cu Codul Muncii | Explicit dismissal and resignation notice periods compliant with the Labor Code",
+      "Reguli aplicabile telemuncii / muncii hibride și programului flexibil, dacă este cazul | Applicable telework / hybrid work and flexible schedule rules where used"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART242_I_EVALUATION",
+    "title": "Criteriile și procedurile de evaluare profesională a salariaților / Professional Performance Evaluation Criteria & Procedures (Art. 242 lit. i)",
+    "category": "Mandatory Chapter (Art. 242)",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 242 lit. i) + Art. 17 alin. (3) lit. e)",
+    "requirementText": "Regulamentul intern trebuie să stabilească criteriile obiective și procedurile de evaluare profesională periodică a salariaților (frecvență, indicatori, evaluatori, comunicarea rezultatului și dreptul de contestare). / The Internal Regulation must define objective criteria and procedures for periodic employee professional evaluation (cadence, metrics, evaluators, result communication, and appeal right).",
+    "mandatoryCriteria": [
+      "Criterii obiective și transparente de evaluare profesională corelate cu fișa postului | Objective, transparent evaluation criteria aligned with job descriptions",
+      "Frecvența evaluării, pașii procedurali, comunicarea scrisă și procedura de contestare | Evaluation cadence, procedural steps, written communication, and appeal mechanism"
+    ]
+  },
+  {
+    "framework": "CODUL_MUNCII_RO",
+    "controlCode": "CM_ART243_COMMUNICATION",
+    "title": "Informarea salariaților și dovada luării la cunoștință (Art. 243–245) / Employee Communication, Accessibility & Proof of Notice (Art. 243–245)",
+    "category": "Governance & Consultation",
+    "language": "ro-en",
+    "statutoryReference": "Codul Muncii Art. 243–245",
+    "requirementText": "Angajatorul are obligația să aducă regulamentul intern și orice modificare a acestuia la cunoștința fiecărui salariat în prima zi de lucru (pe hârtie sau în format electronic accesibil), cu păstrarea dovezii comunicării, iar regulamentul trebuie afișat la sediul angajatorului. / The employer must communicate the Internal Regulation and any amendments to every employee on day one (paper or accessible electronic format) with retained proof of notice, and keep it accessible at the workplace.",
+    "mandatoryCriteria": [
+      "Obligația de comunicare către fiecare salariat (inclusiv la modificări) cu dovadă verificabilă | Mandatory delivery to each employee (including updates) with verifiable proof of receipt",
+      "Accesibilitate permanentă la sediu și/sau pe intranetul companiei | Permanent accessibility at the workplace and/or company intranet"
+    ]
+  }
+]

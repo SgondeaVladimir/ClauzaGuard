@@ -1,0 +1,212 @@
+[
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART5_PRINCIPLES",
+    "title": "Principiile prelucrării și minimizarea datelor / Lawfulness, Purpose Limitation & Data Minimization (Art. 5)",
+    "category": "Core GDPR Principles",
+    "language": "ro-en",
+    "statutoryReference": "Regulamentul (UE) 2016/679 (GDPR) Art. 5 alin. (1)",
+    "requirementText": "Politica trebuie să stabilească respectarea principiilor legalității, echității, transparenței, limitării legate de scop, reducerii la minimum a datelor și exactității pentru toate prelucrările interne. / The policy must mandate lawfulness, fairness, transparency, purpose limitation, data minimization, and accuracy across all corporate data processing.",
+    "mandatoryCriteria": [
+      "Colectare strict pentru scopuri determinate, explicite și legitime | Collection strictly limited to specified, explicit, and legitimate purposes",
+      "Principiul minimizării datelor și responsabilitate (accountability) documentată | Data minimization requirement and documented accountability"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART6_LAWFUL_BASIS",
+    "title": "Temeiuri legale ale prelucrării / Lawful Basis Identification (Art. 6 & Art. 9)",
+    "category": "Core GDPR Principles",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 6 & Art. 9",
+    "requirementText": "Fiecare activitate de prelucrare a datelor cu caracter personal trebuie să aibă identificat și documentat un temei legal valid (consimțământ, executare contract, obligație legală, interes legitim), cu garanții suplimentare pentru datele speciale (Art. 9). / Every personal data processing activity must document a valid lawful basis (consent, contract, legal obligation, legitimate interest), with explicit safeguards for special category data (Art. 9).",
+    "mandatoryCriteria": [
+      "Identificarea obligatorie a temeiului legal înainte de demararea prelucrării | Mandatory lawful basis determination before starting processing",
+      "Evaluare documentată de echilibru (LIA) pentru interesul legitim și reguli stricte pentru date sensibile | Documented Legitimate Interest Assessment (LIA) and special-category safeguards"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART7_CONSENT",
+    "title": "Condiții privind consimțământul și retragerea acestuia / Valid Consent & Withdrawal Workflow (Art. 7)",
+    "category": "Core GDPR Principles",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 7",
+    "requirementText": "Atunci când prelucrarea se bazează pe consimțământ, acesta trebuie să fie liber, specific, informat, lipsit de ambiguitate, dovedibil și la fel de ușor de retras precum a fost acordat. / Where processing relies on consent, it must be freely given, specific, informed, unambiguous, demonstrable, and as easy to withdraw as to give.",
+    "mandatoryCriteria": [
+      "Păstrarea dovezii consimțământului (cine, când, ce versiune de informare) | Audit trail proving when, how, and for what notice consent was given",
+      "Mecanism simplu și gratuit de retragere a consimțământului cu termen clar de încetare | Simple, free withdrawal mechanism with clear cessation timeline"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART5_RETENTION",
+    "title": "Limitarea stocării și nomenclatorul de retenție / Storage Limitation & Data Retention Schedule (Art. 5(1)(e))",
+    "category": "Data Lifecycle & Retention",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 5 alin. (1) lit. e)",
+    "requirementText": "Politica trebuie să stabilească perioade concrete de stocare a datelor personale (sau criterii clare de determinare) și proceduri de ștergere ori anonimizare ireversibilă la expirarea termenelor. / The policy must establish concrete personal data retention periods (or clear criteria) and procedures for secure deletion or irreversible anonymization upon expiry.",
+    "mandatoryCriteria": [
+      "Termene concrete de retenție pe categorii de date (HR, clienți, CCTV, log-uri, financiar) | Concrete retention schedules by data category (HR, customers, CCTV, logs, finance)",
+      "Procedură periodică și dovezi de ștergere sau anonimizare la expirare | Scheduled deletion/anonymization workflow with audit logs"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART12_14_TRANSPARENCY",
+    "title": "Informarea persoanelor vizate / Transparency & Privacy Notices (Art. 12–14)",
+    "category": "Data Subject Rights",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 12, Art. 13 & Art. 14",
+    "requirementText": "Organizația trebuie să furnizeze note de informare clare, într-un limbaj simplu și accesibil, către angajați, candidați, clienți și parteneri cu toate elementele obligatorii din Art. 13–14. / The organization must provide clear, plain-language privacy notices to employees, candidates, customers, and partners covering all mandatory Art. 13–14 disclosures.",
+    "mandatoryCriteria": [
+      "Informarea obligatorie la momentul colectării datelor (scopuri, temei, destinatari, durată, drepturi, contact DPO) | Mandatory disclosure at collection (purposes, legal basis, recipients, retention, rights, DPO contact)",
+      "Actualizarea notelor de informare la introducerea de noi prelucrări | Updating privacy notices whenever processing changes"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART15_22_DSAR",
+    "title": "Gestionarea cererilor persoanelor vizate (DSAR — termen 1 lună) / Data Subject Rights Workflow (1-Month SLA)",
+    "category": "Data Subject Rights",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 12 alin. (3) & Art. 15–22",
+    "requirementText": "Trebuie să existe o procedură documentată pentru primirea, verificarea identității și soluționarea cererilor de acces, rectificare, ștergere, restricționare, portabilitate și opoziție în maximum 1 lună. / A documented workflow must exist to receive, verify identity for, and fulfill access, rectification, erasure, restriction, portability, and objection requests within 1 month.",
+    "mandatoryCriteria": [
+      "Termen obligatoriu de răspuns de cel mult 1 lună calendaristică (cu prelungire justificată max. 2 luni) | Mandatory maximum 1-month response SLA (extendable by up to 2 months only if complex)",
+      "Canal clar de depunere, verificare identitate solicitant și responsabil desemnat (DPO/Legal) | Clear submission channel, identity verification step, and assigned owner (DPO/Legal)"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART25_PRIVACY_BY_DESIGN",
+    "title": "Protecția datelor începând cu momentul conceperii și în mod implicit / Privacy by Design & by Default (Art. 25)",
+    "category": "Security & Accountability",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 25",
+    "requirementText": "Proiectele, aplicațiile și procesele noi care prelucrează date personale trebuie să integreze măsuri de protecție a datelor (pseudonimizare, minimizare, setări implicite restrictive) încă din faza de proiectare. / New projects, applications, and processes handling personal data must embed data protection safeguards (pseudonymization, minimization, restrictive defaults) from the design stage.",
+    "mandatoryCriteria": [
+      "Consultarea DPO / evaluare de confidențialitate înainte de lansarea noilor sisteme sau produse | DPO consultation / privacy review gate prior to launching new systems or tools",
+      "Setări implicite care limitează volumul, accesibilitatea și durata de stocare a datelor | Default configurations limiting data volume, accessibility, and retention"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART28_PROCESSORS",
+    "title": "Împuterniciți și Acorduri de Prelucrare a Datelor (DPA) / Data Processors & DPA Governance (Art. 28)",
+    "category": "Third Parties & Transfers",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 28",
+    "requirementText": "Organizația trebuie să contracteze doar persoane împuternicite care oferă garanții adecvate și să încheie obligatoriu Acorduri de Prelucrare a Datelor (DPA) care acoperă instrucțiunile, securitatea, sub-împuterniciții și ștergerea datelor. / The organization must engage only processors providing sufficient guarantees and execute mandatory Data Processing Agreements (DPAs) governing instructions, security, sub-processors, and end-of-contract deletion.",
+    "mandatoryCriteria": [
+      "DPA semnat obligatoriu înainte de partajarea datelor personale cu orice furnizor/împuternicit | Mandatory signed DPA prior to sharing personal data with any vendor/processor",
+      "Control asupra sub-împuterniciților, drept de audit și returnare/ștergere la încetarea contractului | Sub-processor authorization controls, audit rights, and return/deletion at contract end"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART30_ROPA",
+    "title": "Evidența activităților de prelucrare (RoPA) / Records of Processing Activities (Art. 30)",
+    "category": "Security & Accountability",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 30",
+    "requirementText": "Organizația trebuie să mențină actualizată Evidența Activităților de Prelucrare (RoPA), incluzând scopurile, categoriile de date, destinatarii, transferurile internaționale, termenele de ștergere și măsurile de securitate. / The organization must maintain up-to-date Records of Processing Activities (RoPA) detailing purposes, data categories, recipients, international transfers, retention schedules, and security measures.",
+    "mandatoryCriteria": [
+      "Registru RoPA centralizat cu responsabil desemnat pentru actualizare periodică | Centralized RoPA register with an assigned owner for periodic updates",
+      "Disponibilitate pentru prezentare la solicitarea autorității de supraveghere (ANSPDCP) | Ready to be produced upon supervisory authority (ANSPDCP) request"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART32_SECURITY",
+    "title": "Securitatea prelucrării datelor personale / Technical & Organizational Security Measures (Art. 32)",
+    "category": "Security & Accountability",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 32",
+    "requirementText": "Organizația trebuie să implementeze măsuri tehnice și organizatorice adecvate (criptare, pseudonimizare, control acces, reziliență, testare periodică) pentru asigurarea confidențialității, integrității și disponibilității datelor. / The organization must implement appropriate technical and organizational measures (encryption, pseudonymization, access control, resilience, regular testing) ensuring data CIA.",
+    "mandatoryCriteria": [
+      "Măsuri tehnice concrete (criptare, control acces pe roluri, backup testat) proporționale cu riscul | Concrete technical controls (encryption, RBAC, tested backups) proportionate to risk",
+      "Testarea și evaluarea periodică a eficacității măsurilor de securitate | Regular testing and assessment of security measure effectiveness"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART33_72H_BREACH",
+    "title": "Notificarea încălcării securității datelor către ANSPDCP în 72 de ore / 72-Hour Supervisory Authority Breach Notification (Art. 33)",
+    "category": "Breach Notification",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 33",
+    "requirementText": "Orice încălcare a securității datelor personale care poate genera un risc pentru drepturile și libertățile persoanelor trebuie notificată către ANSPDCP fără întârzieri nejustificate și în cel mult 72 de ore de la luarea la cunoștință, cu menținerea unui registru intern al tuturor breșelor. / Any personal data breach likely to result in a risk to individuals' rights and freedoms must be notified to ANSPDCP without undue delay and within 72 hours of awareness, alongside an internal breach register of all incidents.",
+    "mandatoryCriteria": [
+      "Termen imperativ de 72 de ore pentru notificarea ANSPDCP de la descoperirea breșei | Binding 72-hour deadline to notify ANSPDCP upon becoming aware of a breach",
+      "SLA intern rapid de raportare către DPO/Securitate (ex. 4–24 ore) și evaluare a riscului | Rapid internal reporting SLA to DPO/Security (e.g., 4–24 hours) and risk triage",
+      "Registru intern obligatoriu al tuturor incidentelor de date personale (inclusiv cele nenotificate) | Mandatory internal register documenting all data breaches (including non-notified ones)"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART34_SUBJECT_BREACH",
+    "title": "Informarea persoanelor vizate în caz de risc ridicat / Data Subject Breach Communication for High Risk (Art. 34)",
+    "category": "Breach Notification",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 34",
+    "requirementText": "Atunci când o încălcare a securității datelor este susceptibilă să genereze un risc ridicat pentru drepturile și libertățile persoanelor fizice, organizația trebuie să informeze direct persoanele vizate fără întârzieri nejustificate, într-un limbaj clar. / When a personal data breach is likely to result in a high risk to individuals' rights and freedoms, the organization must communicate the breach directly to affected individuals without undue delay in clear language.",
+    "mandatoryCriteria": [
+      "Criterii clare pentru declanșarea notificării directe a persoanelor afectate | Clear threshold criteria triggering direct communication to affected individuals",
+      "Conținut obligatoriu: natura breșei, date de contact DPO, consecințe probabile și măsuri recomandate | Mandatory notice elements: nature of breach, DPO contact, likely consequences, and mitigation steps"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART35_DPIA",
+    "title": "Evaluarea impactului asupra protecției datelor (DPIA) / Data Protection Impact Assessment (Art. 35)",
+    "category": "Security & Accountability",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 35 + Decizia ANSPDCP nr. 174/2018",
+    "requirementText": "Înainte de implementarea prelucrărilor cu risc ridicat (profilare, monitorizare sistematică pe scară largă, date biometrice/sănătate, tehnologii noi), organizația trebuie să efectueze și să documenteze un DPIA cu avizul DPO. / Prior to high-risk processing (profiling, large-scale systematic monitoring, biometric/health data, new technologies), the organization must conduct and document a DPIA with DPO advice.",
+    "mandatoryCriteria": [
+      "Criterii clare când DPIA este obligatoriu (inclusiv lista ANSPDCP) | Clear triggers requiring a DPIA (including ANSPDCP mandatory list)",
+      "Implicarea obligatorie a DPO și documentarea măsurilor de reducere a riscului înainte de go-live | Mandatory DPO consultation and documented risk mitigations prior to go-live"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART37_39_DPO",
+    "title": "Desemnarea, independența și datele de contact ale DPO / Data Protection Officer Designation & Contact Path (Art. 37–39)",
+    "category": "Governance & DPO",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 37–39",
+    "requirementText": "Politica trebuie să precizeze rolul, datele de contact dedicate și independența Responsabilului cu Protecția Datelor (DPO) sau a punctului responsabil cu protecția datelor, implicat în timp util în toate aspectele GDPR. / The policy must specify the role, dedicated contact path, and independence of the Data Protection Officer (DPO) or privacy lead, involved timely in all personal data matters.",
+    "mandatoryCriteria": [
+      "Date de contact clare și accesibile pentru DPO / echipa de protecția datelor (ex. dpo@...) | Clear, accessible contact path for the DPO / privacy officer",
+      "Independența funcțională a DPO și raportare directă către cel mai înalt nivel de conducere | Functional independence of DPO with direct reporting line to highest management"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_ART44_TRANSFERS",
+    "title": "Transferuri internaționale de date în afara SEE / International Data Transfers Outside the EEA (Art. 44–49)",
+    "category": "Third Parties & Transfers",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 44–49",
+    "requirementText": "Orice transfer de date personale în afara Spațiului Economic European (SEE) trebuie autorizat în prealabil și protejat printr-o decizie de adecvare, Clauze Contractuale Standard (SCC) și Evaluare de Impact a Transferului (TIA). / Any transfer of personal data outside the EEA must be pre-approved and safeguarded via an adequacy decision, EU Standard Contractual Clauses (SCCs), and Transfer Impact Assessment (TIA).",
+    "mandatoryCriteria": [
+      "Mecanism legal explicit pentru transferuri non-SEE (adecvare / SCC / BCR) | Explicit legal transfer safeguard for non-EEA transfers (adequacy / SCCs / BCRs)",
+      "Aprobare prealabilă DPO/Juridic și evaluare TIA pentru jurisdicții terțe | Pre-approval by DPO/Legal and TIA evaluation for third-country transfers"
+    ]
+  },
+  {
+    "framework": "GDPR_CORP",
+    "controlCode": "GDPR_RO_EMPLOYEE_MONITORING",
+    "title": "Proporționalitatea monitorizării angajaților la locul de muncă / Employee Monitoring Proportionality (Legea 190/2018 Art. 5)",
+    "category": "Workplace Privacy (RO)",
+    "language": "ro-en",
+    "statutoryReference": "GDPR Art. 88 + Legea nr. 190/2018 Art. 5",
+    "requirementText": "Monitorizarea electronică sau video a angajaților la locul de muncă este permisă în România doar cu interes legitim justificat, informare prealabilă completă, consultarea sindicatului/reprezentanților salariaților, demonstrarea lipsei alternativelor mai puțin intruzive și stocare maximă de 30 de zile (cu excepții justificate). / Electronic or CCTV workplace monitoring in Romania requires justified legitimate interest, full prior notice, consultation with employee representatives/unions, proof that less intrusive means failed, and a 30-day maximum storage cap unless expressly justified.",
+    "mandatoryCriteria": [
+      "Informare prealabilă explicită a salariaților și consultarea reprezentanților salariaților/sindicatului | Explicit prior employee notice and consultation with employee representatives/union",
+      "Limită de retenție de maximum 30 de zile pentru înregistrările de monitorizare (ex. CCTV) | Maximum 30-day retention cap for monitoring/CCTV footage absent documented legal exception",
+      "Justificarea proporționalității și interzicerea monitorizării ascunse | Proportionality justification and ban on covert surveillance"
+    ]
+  }
+]

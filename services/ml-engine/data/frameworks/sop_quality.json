@@ -1,0 +1,132 @@
+[
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_01_TRIGGER_ENTRY",
+    "title": "Criterii de declanșare și intrare în procedură / Clear Process Trigger & Entry Criteria",
+    "category": "Process Boundaries",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 1 (Entry Criteria)",
+    "requirementText": "Procedura (SOP) trebuie să definească explicit evenimentul declanșator, condițiile de intrare și datele/input-urile necesare înainte de începerea pasului 1. / The SOP must explicitly state the triggering event, entry preconditions, and required inputs before Step 1 begins.",
+    "mandatoryCriteria": [
+      "Eveniment declanșator explicit (ex. tichet aprobat, alertă monitorizare, cerere HR) | Explicit triggering event (e.g., approved ticket, monitoring alert, HR request)",
+      "Condiții prealabile și date de intrare clar enumerate | Preconditions and required inputs clearly listed"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_02_EXIT_DOD",
+    "title": "Criterii de finalizare și Definition of Done / Exit Criteria & Definition of Done",
+    "category": "Process Boundaries",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 2 (Exit Criteria)",
+    "requirementText": "Procedura trebuie să specifice condițiile verificabile care confirmă finalizarea corectă a procesului (Definition of Done) și starea finală a tichetului/sistemului. / The SOP must define verifiable completion criteria (Definition of Done) and the expected end state of systems or tickets.",
+    "mandatoryCriteria": [
+      "Condiții verificabile de închidere/finalizare a procedurii | Verifiable completion / closure conditions",
+      "Confirmarea livrabilului final către beneficiar sau închiderea formală a tichetului | Final deliverable confirmation or formal ticket closure step"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_03_NAMED_OWNER",
+    "title": "Proprietate clară pe roluri (fără obligații orfane) / Explicit Role Ownership per Step (RACI / No Orphaned Tasks)",
+    "category": "Accountability & Ownership",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 3 (Accountability)",
+    "requirementText": "Fiecare pas operațional sau aprobare trebuie atribuit unui rol nominal clar (ex. Administrator IT, Manager HR, CISO), evitând diateza pasivă sau formulări vagi precum «echipa relevantă». / Every operational step and approval must be assigned to a concrete named role (e.g., IT Administrator, HR Manager, CISO), avoiding passive voice or vague references like 'the relevant team'.",
+    "mandatoryCriteria": [
+      "Rol nominal explicit pentru executant și aprobator la fiecare etapă | Explicit named role for executor and approver at every stage",
+      "Lipsa pașilor la diateza pasivă fără responsabil desemnat | Zero passive/orphaned steps lacking a concrete owner"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_04_ESCALATION_FALLBACK",
+    "title": "Înlocuitor desemnat și cale de escaladare (fără Single Point of Failure) / Backup Owner & Escalation Path (No Single Point of Failure)",
+    "category": "Resilience & Escalation",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 4 (Escalation & Resilience)",
+    "requirementText": "Orice pas critic de aprobare, execuție sau răspuns la incidente trebuie să specifice un rol supleant (backup) și o cale de escaladare dacă responsabilul principal este indisponibil sau în concediu. / Every critical approval, execution, or incident step must define a deputy/backup owner and escalation path if the primary owner is unavailable or on leave.",
+    "mandatoryCriteria": [
+      "Rol de rezervă / supleant definit pentru pașii critici și aprobări | Deputy/backup role defined for critical steps and approvals",
+      "Prag temporal clar după care are loc escaladarea automată către nivelul superior | Clear time threshold triggering escalation to the next management/on-call tier"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_05_CONCRETE_SLAS",
+    "title": "Termene măsurabile, SLA-uri și frecvențe exacte / Measurable SLAs, Timelines & Concrete Frequencies",
+    "category": "Normative Clarity",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 5 (Measurable SLAs)",
+    "requirementText": "Procedura trebuie să folosească termene numerice măsurabile (ex. «în maximum 4 ore», «în fiecare luni», «trimestrial») în locul formulărilor subiective precum «prompt», «periodic» sau «cât mai curând». / The SOP must use concrete numerical timelines (e.g., 'within 4 hours', 'every Monday', 'quarterly') instead of subjective terms like 'promptly', 'periodically', or 'ASAP'.",
+    "mandatoryCriteria": [
+      "Termene SLA concrete (ore/zile lucrătoare) pentru execuție și aprobări | Concrete numerical SLAs (hours/business days) for execution and approvals",
+      "Frecvențe calendaristice exacte pentru controalele recurente | Exact calendar frequencies for recurring operational checks"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_06_EXCEPTION_HANDLING",
+    "title": "Tratarea excepțiilor, erorilor și planul de revenire (Rollback) / Exception Handling, Failure Paths & Rollback",
+    "category": "Resilience & Escalation",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 6 (Exception Handling)",
+    "requirementText": "Procedura nu trebuie să descrie doar fluxul ideal (happy path), ci să includă pași concreți pentru eșecuri de verificare, respingerea aprobării, eșecul restaurării sau revenirea la starea anterioară (rollback). / The SOP must go beyond the happy path and document explicit steps when verification fails, approvals are rejected, restores fail, or rollback is required.",
+    "mandatoryCriteria": [
+      "Acțiuni clare de urmat atunci când un pas de verificare/testare eșuează | Clear remediation steps when a verification or test step fails",
+      "Procedură de rollback sau oprire de urgență documentată pentru schimbări operaționale | Documented rollback or emergency stop procedure for operational changes"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_07_HANDOFFS",
+    "title": "Predări inter-departamentale cu canal și SLA (Handoffs) / Inter-Department Handoffs with Ticketing Channel & SLA",
+    "category": "Process Boundaries",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 7 (Cross-Team Handoffs)",
+    "requirementText": "Orice tranziție între departamente (ex. HR → IT la onboarding/offboarding, Operațiuni → Securitate) trebuie să definească sistemul/canalul oficial de predare (ex. Jira/ServiceNow), informațiile transmise și SLA-ul de preluare. / Every cross-department handoff (e.g., HR -> IT during offboarding, Ops -> Security) must specify the official ticketing channel, required handoff payload, and pickup SLA.",
+    "mandatoryCriteria": [
+      "Canal oficial de predare (sistem de tichete / formular standard) în locul emailurilor ad-hoc | Official handoff channel (ticketing tool / standard form) rather than ad-hoc messages",
+      "Confirmare explicită de preluare și SLA între echipa predătoare și echipa primitoare | Explicit handoff acknowledgment and SLA between sending and receiving teams"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_08_AUDIT_EVIDENCE",
+    "title": "Dovezi de audit, jurnale și trasabilitate / Retained Audit Evidence & Traceability Artifacts",
+    "category": "Auditability",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 8 (Audit Evidence)",
+    "requirementText": "Procedura trebuie să precizeze exact ce dovezi verificabile (ID tichet, log sistem, proces-verbal semnat, captură raport) se arhivează, unde se stochează și pentru cât timp pentru a demonstra execuția la audit. / The SOP must specify exact verifiable artifacts (ticket ID, system log, signed record, test report), storage location, and retention period to prove execution during audits.",
+    "mandatoryCriteria": [
+      "Artefact de dovadă explicit definit pentru pașii critici | Explicit evidence artifact named for critical control steps",
+      "Locație de stocare și durată minimă de păstrare a dovezilor | Defined repository/storage location and minimum retention period"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_09_PREREQ_TOOLS",
+    "title": "Cerințe preliminare, sisteme, unelte și permisiuni necesare / Prerequisites, Tools, Systems & Required Permissions",
+    "category": "Execution Readiness",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 9 (Prerequisites & Tooling)",
+    "requirementText": "Procedura trebuie să enumere aplicațiile, mediile, șabloanele și nivelul de acces necesar executantului astfel încât un membru nou al echipei să o poată executa fără cunoștințe tacite. / The SOP must list required tools, systems, templates, and access permissions so a trained backup operator can execute it without tribal knowledge.",
+    "mandatoryCriteria": [
+      "Listă explicită a sistemelor, uneltelor și formularelor utilizate | Explicit list of systems, tools, and templates used",
+      "Nivelul minim de permisiuni/acces necesar pentru executarea procedurii | Required access roles/permissions clearly stated"
+    ]
+  },
+  {
+    "framework": "SOP_QUALITY",
+    "controlCode": "SOP_QUAL_10_VERSION_REVIEW",
+    "title": "Controlul versiunii, aprobare și ciclu de revizuire / Document Control, Approval & Periodic Review Cycle",
+    "category": "Auditability",
+    "language": "ro-en",
+    "statutoryReference": "SOP Operational Excellence — Section 10 (Document Lifecycle)",
+    "requirementText": "Procedura trebuie să conțină antet complet de control al documentului (ID, versiune, proprietar, aprobator, data intrării în vigoare, data următoarei revizuiri cel puțin anual și istoric modificări). / The SOP must carry complete document control metadata (ID, version, owner, approver, effective date, next review date at least annually, and revision history).",
+    "mandatoryCriteria": [
+      "Versiune, proprietar, aprobator și dată efectivă prezente în antet | Version, owner, approver, and effective date present in header",
+      "Dată planificată de revizuire (cel puțin anual) și tabel istoric revizii | Planned review cycle (at least annually) and revision history table"
+    ]
+  }
+]
