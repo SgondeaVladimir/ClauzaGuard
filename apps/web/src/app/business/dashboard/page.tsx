@@ -211,8 +211,8 @@ export default async function BusinessDashboardPage() {
               readiness tracking.
             </p>
           </div>
-          <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-            Phase B1 Ready
+          <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-900">
+            {policies.length} {policies.length === 1 ? "Policy" : "Policies"}
           </span>
         </div>
 
@@ -222,15 +222,14 @@ export default async function BusinessDashboardPage() {
               <FileText className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-base font-bold text-slate-900">
-              Your Corporate Policy Library is initialized
+              Audit your first corporate policy or SOP
             </h3>
             <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-slate-600">
-              Your dedicated workspace{" "}
+              Your workspace{" "}
               <strong className="text-slate-900">{activeWorkspace.name}</strong>{" "}
-              is provisioned with isolated database tables and pgvector HNSW
-              indexes. Upload your first internal policy or SOP once compliance
-              controls and the corporate ML pipeline are connected in Phases
-              B2–B6.
+              is ready for full 6-stage GRC audits: secret scrubbing, governance
+              hygiene, compliance control mapping, redline rewrites, NLI
+              cross-document contradictions, and Excel matrix exports.
             </p>
 
             {/* Supported Compliance Packs Preview */}
@@ -262,7 +261,7 @@ export default async function BusinessDashboardPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sky-700"
               >
                 <UploadCloud className="h-4 w-4 text-amber-400" />
-                Preview Policy Upload &amp; Framework Selector
+                Upload Policy / SOP for Audit
               </Link>
               <Link
                 href="/dashboard"
@@ -281,8 +280,9 @@ export default async function BusinessDashboardPage() {
                   <th className="px-4 py-3">Category</th>
                   <th className="px-4 py-3">Ver.</th>
                   <th className="px-4 py-3">Frameworks</th>
-                  <th className="px-4 py-3">Readiness</th>
+                  <th className="px-4 py-3">Readiness Score</th>
                   <th className="px-4 py-3">Review Status</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -291,17 +291,26 @@ export default async function BusinessDashboardPage() {
                     is_stale?: boolean;
                   } | null;
                   const isStale = Boolean(metaObj?.is_stale);
+                  const score = pol.readinessScore ?? 0;
+                  const band = getReadinessBand(score);
                   return (
-                    <tr key={pol.id} className="hover:bg-slate-50/70">
-                      <td className="px-5 py-3.5 font-bold text-slate-900">
-                        {pol.title}
+                    <tr key={pol.id} className="hover:bg-slate-50/80">
+                      <td className="px-5 py-3.5">
+                        <Link
+                          href={`/business/policies/${pol.id}`}
+                          className="font-bold text-slate-900 hover:text-sky-700 hover:underline"
+                        >
+                          {pol.title}
+                        </Link>
                       </td>
                       <td className="px-4 py-3.5 text-slate-600">
                         {POLICY_CATEGORY_META[pol.category as PolicyCategory]
                           ?.label ?? pol.category}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-slate-700">
-                        v{pol.versionNumber}
+                      <td className="px-4 py-3.5">
+                        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                          v{pol.versionNumber}
+                        </span>
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex flex-wrap gap-1">
@@ -317,10 +326,28 @@ export default async function BusinessDashboardPage() {
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 font-bold text-slate-900">
-                        {pol.readinessScore !== null
-                          ? `${pol.readinessScore}/100`
-                          : pol.status}
+                      <td className="px-4 py-3.5">
+                        {pol.readinessScore !== null ? (
+                          <div className="flex items-center gap-2">
+                            <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-200">
+                              <div
+                                className={`h-full rounded-full ${
+                                  band === "AUDIT_READY"
+                                    ? "bg-emerald-600"
+                                    : band === "MODERATE_GAPS"
+                                      ? "bg-amber-500"
+                                      : "bg-red-600"
+                                }`}
+                                style={{ width: `${score}%` }}
+                              />
+                            </div>
+                            <span className="font-extrabold text-slate-900">
+                              {score}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-500">{pol.status}</span>
+                        )}
                       </td>
                       <td className="px-4 py-3.5">
                         {isStale ? (
@@ -333,6 +360,22 @@ export default async function BusinessDashboardPage() {
                             Current
                           </span>
                         )}
+                      </td>
+                      <td className="px-4 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <Link
+                            href={`/business/policies/${pol.id}`}
+                            className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-sky-700"
+                          >
+                            Inspect
+                          </Link>
+                          <a
+                            href={`/api/business/policies/${pol.id}/export?format=xlsx`}
+                            className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                          >
+                            .xlsx
+                          </a>
+                        </div>
                       </td>
                     </tr>
                   );

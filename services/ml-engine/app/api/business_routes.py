@@ -36,6 +36,7 @@ from app.business_pipeline.policy_synthesizer import (
     policy_synthesizer,
 )
 from app.business_pipeline.sop_logic_auditor import audit_sop_logic
+from app.business_pipeline.version_differ import diff_policy_versions
 from app.core.config import settings
 from app.pipeline.ocr_parser import ALLOWED_EXTENSIONS, ocr_parser
 
@@ -53,6 +54,11 @@ class DraftMissingControlRequest(BaseModel):
     industry: str | None = None
     existing_numbering_style: str | None = None
     document_title: str | None = None
+
+
+class DiffVersionsRequest(BaseModel):
+    old_policy_id: str = Field(min_length=3, max_length=64)
+    new_policy_id: str = Field(min_length=3, max_length=64)
 
 
 @business_router.post(
@@ -522,3 +528,22 @@ async def business_analyze_file(
         language_hint=language_hint,
         check_cross_doc_contradictions=check_cross_doc_contradictions,
     )
+
+
+@business_router.post(
+    "/diff-versions",
+    dependencies=[Depends(verify_service_token)],
+)
+async def business_diff_versions(payload: DiffVersionsRequest) -> dict[str, Any]:
+    """Section 6.3 endpoint: Semantic statement alignment & Readiness Score delta (V1 -> V2)."""
+    try:
+        result = diff_policy_versions(
+            old_policy_id=payload.old_policy_id,
+            new_policy_id=payload.new_policy_id,
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(exc),
+        ) from exc
+    return result.model_dump()

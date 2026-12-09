@@ -1,7 +1,9 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, GitCompareArrows } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import type { ContradictionViewItem } from "@/components/business/ContradictionCompareCard";
+import { WorkspaceContradictionsList } from "@/components/business/WorkspaceContradictionsList";
 import { auth } from "@/lib/auth";
 import { getOrCreateDefaultWorkspace } from "@/lib/business-workspace";
 import { prisma } from "@/lib/prisma";
@@ -18,14 +20,32 @@ export default async function BusinessContradictionsPage() {
     session.user.id,
   );
 
-  const contradictions = await prisma.policyContradiction.findMany({
+  const rows = await prisma.policyContradiction.findMany({
     where: { workspaceId: activeWorkspace.id },
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ resolved: "asc" }, { nliScore: "desc" }],
     include: {
       sourcePolicy: { select: { id: true, title: true } },
       targetPolicy: { select: { id: true, title: true } },
     },
   });
+
+  const serialized: ContradictionViewItem[] = rows.map((r) => ({
+    id: r.id,
+    isCrossDocument: r.isCrossDocument,
+    sourcePolicyId: r.sourcePolicyId,
+    sourcePolicyTitle: r.sourcePolicy.title,
+    targetPolicyId: r.targetPolicyId,
+    targetPolicyTitle: r.targetPolicy.title,
+    sourceSection: r.sourceSection,
+    sourceExcerpt: r.sourceExcerpt,
+    targetSection: r.targetSection,
+    targetExcerpt: r.targetExcerpt,
+    nliScore: r.nliScore,
+    severity: r.severity,
+    conflictSummary: r.conflictSummary,
+    recommendedFix: r.recommendedFix,
+    resolved: r.resolved,
+  }));
 
   return (
     <div className="space-y-5">
@@ -49,41 +69,7 @@ export default async function BusinessContradictionsPage() {
         </Link>
       </div>
 
-      {contradictions.length === 0 ? (
-        <div className="rounded-2xl border border-slate-300/80 bg-white p-10 text-center shadow-2xs">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-amber-400">
-            <GitCompareArrows className="h-6 w-6" />
-          </div>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
-            No policy contradictions recorded yet
-          </h2>
-          <p className="mx-auto mt-1.5 max-w-lg text-xs leading-relaxed text-slate-600">
-            Once corporate policies are audited in this workspace (Phase B5 NLI
-            Contradiction Engine), conflicting rules such as mismatched backup
-            restore frequencies or password expiry cycles will appear here
-            side-by-side.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {contradictions.map((c) => (
-            <article
-              key={c.id}
-              className="rounded-2xl border border-slate-300 bg-white p-4 shadow-2xs"
-            >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-slate-900">
-                  {c.sourcePolicy.title} vs. {c.targetPolicy.title}
-                </span>
-                <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">
-                  {c.severity} • NLI {Math.round(c.nliScore * 100)}%
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-slate-700">{c.conflictSummary}</p>
-            </article>
-          ))}
-        </div>
-      )}
+      <WorkspaceContradictionsList items={serialized} />
     </div>
   );
 }

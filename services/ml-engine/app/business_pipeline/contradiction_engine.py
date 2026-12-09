@@ -474,6 +474,13 @@ def load_workspace_statements(
         WHERE pd."workspaceId" = %s
           AND ps."statementType" = ANY(%s)
           AND (%s::text IS NULL OR ps."policyId" <> %s::text)
+          AND pd.status <> 'FAILED'::"ScanStatus"
+          AND NOT EXISTS (
+              SELECT 1
+              FROM "PolicyDocument" child
+              WHERE child."parentPolicyId" = pd.id
+                AND child.status <> 'FAILED'::"ScanStatus"
+          )
         ORDER BY pd."createdAt" DESC, ps."statementIndex" ASC
         LIMIT 800;
     """
