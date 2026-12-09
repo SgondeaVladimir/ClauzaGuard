@@ -116,7 +116,7 @@ _TOPIC_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(?:parol[ae]|parolele|password(?:s)?|passphrase|schimbarea\s+parolei|credential)\b"
     ),
     "access_review": re.compile(
-        r"\b(?:revizuir(?:e|ea)\s+(?:dreptur|contur|acces)|access\s+reviews?|recertific|drepturi(?:le)?\s+de\s+acces|conturi(?:le)?\s+(?:privilegiate|de\s+acces|utilizator))\b"
+        r"\b(?:revizuir(?:e|ea)\s+(?:dreptur|contur|acces)|access\s+reviews?|recertific|drepturi(?:le|lor)?\s+de\s+acces|conturi(?:le|lor)?\s+(?:privilegiate|de\s+acces|utilizator))\b"
     ),
     "incident_reporting": re.compile(
         r"\b(?:incident|dnsc|anspdcp|bresa|breach|notificare\s+(?:incident|bresa)|early\s+warning|avertizare\s+timpurie)\b"
@@ -172,6 +172,15 @@ _SCOPE_GROUPS: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
         re.compile(r"\b(?:functii(?:le)?\s+de\s+conducere|management\s+roles?|executive\s+staff)\b"),
         re.compile(r"\b(?:functii(?:le)?\s+de\s+executie|non[\-\s]?management\s+staff)\b"),
     ),
+    (
+        "severity_tier",
+        re.compile(
+            r"\b(?:critical\s+(?:vulnerabilit|incidents?|bugs?|systems?|cvss)|high[\-\s]?severity|sev[\-\s]?1|p1\s+incidents?|vulnerabilitati(?:le)?\s+critice|incidente(?:le)?\s+critice)\b"
+        ),
+        re.compile(
+            r"\b(?:low[\-\s]?severity|low[\-\s]?risk|minor\s+(?:vulnerabilit|incidents?)|sev[\-\s]?[34]|p[34]\s+incidents?|vulnerabilitati(?:le)?\s+(?:minore|scazute))\b"
+        ),
+    ),
 ]
 
 # --- Cadence / Numeric Value Extractors (canonicalized to days) ---
@@ -199,8 +208,16 @@ _PROHIBITION_RE = re.compile(
     r"strictly\s+prohibited|prohibited|forbidden|not\s+permitted|not\s+allowed|must\s+not|shall\s+not|banned)\b"
 )
 _PERMISSION_RE = re.compile(
-    r"\b(?:este\s+permis[ae]?|sunt\s+permise|se\s+permite|au\s+voie|optional[ae]?|"
-    r"is\s+permitted|are\s+permitted|is\s+allowed|are\s+allowed|may\s+use|allowed\s+to|permitted\s+to|optional)\b"
+    r"\b(?:este\s+permis[ae]?|sunt\s+permise|se\s+permite|au\s+voie|"
+    r"is\s+permitted|are\s+permitted|is\s+allowed|are\s+allowed|may\s+use|allowed\s+to|permitted\s+to)\b"
+)
+_MANDATORY_RE = re.compile(
+    r"\b(?:este\s+obligatori[ue]|sunt\s+obligatorii|strict\s+obligatori[ue]|obligatoriu|"
+    r"strictly\s+mandatory|is\s+mandatory|are\s+mandatory|mandatory\s+for|strictly\s+required|must\s+enforce)\b"
+)
+_OPTIONAL_RE = re.compile(
+    r"\b(?:este\s+optional[ae]?|optional[ae]?|facultativ[ae]?|nu\s+este\s+obligatori[ue]|"
+    r"is\s+optional|are\s+optional|optional\s+for|not\s+mandatory|not\s+required|voluntary)\b"
 )
 
 
@@ -352,6 +369,19 @@ def _analyze_deterministic_conflict(
             0.88,
             "Polaritate normativă contradictorie: o prevedere interzice explicit practica pe care cealaltă o permite.",
             "Direct normative polarity conflict: one provision prohibits what the other explicitly permits.",
+        )
+
+    # 5. Mandatory vs optional polarity on the same topic
+    a_opt = bool(_OPTIONAL_RE.search(folded_a))
+    b_opt = bool(_OPTIONAL_RE.search(folded_b))
+    a_mand = bool(_MANDATORY_RE.search(folded_a)) and not a_opt
+    b_mand = bool(_MANDATORY_RE.search(folded_b)) and not b_opt
+
+    if (a_mand and b_opt) or (b_mand and a_opt):
+        return (
+            0.89,
+            "Polaritate obligatoriu vs. opțional contradictorie: un control este impus ca obligatoriu într-o secțiune și opțional în alta.",
+            "Direct mandatory vs. optional conflict: a control is required as mandatory in one rule and optional in another.",
         )
 
     return 0.0, None, None
@@ -756,14 +786,14 @@ async def detect_contradictions(
             return
 
         sim = _cosine_sim(embeddings.get(src.statement_index, []), tgt_vec)
-        if sim > 0.96:
-            # Verbatim or near-verbatim duplicate across sections/versions
-            return
-
         shared_topics = norm_topics[src.statement_index] & _extract_topics(tgt_f)
         det_score, cue_ro, cue_en = _analyze_deterministic_conflict(
             src_f, tgt_f, shared_topics
         )
+
+        # Skip verbatim/near-verbatim duplicate ONLY when no numeric/polarity flip was detected
+        if sim > 0.96 and det_score < 0.72:
+            return
 
         # Keep pairs in Section 4 Stage B5 similarity band [0.62, 0.94] OR sharing concrete conflicting topics
         in_vector_band = 0.62 <= sim <= 0.94

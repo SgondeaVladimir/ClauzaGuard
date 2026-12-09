@@ -37,6 +37,7 @@ Instead of a raw LLM wrapper that hallucinates laws or leaks sensitive data, Cla
   - **`.xlsx` (ExcelJS):** Styled 2-sheet workbook (*Compliance Matrix* with color-coded statuses + *Findings & Redlines*) with mandatory legal disclaimer.
   - **`.csv`:** UTF-8 BOM CSV for seamless Romanian diacritics in Microsoft Excel.
   - **`.md`:** Executive Audit Report with governance table, full control matrix, contradictions, prioritized **30 / 60 / 90-Day Remediation Roadmap**, and RO + EN audit disclaimers.
+- **Chrome Extension Business Mode (`Personal | Business` Side Panel Toggle):** Audit browser-hosted internal corporate wikis (**Notion**, **Confluence**, **SharePoint**, GitBook, GitHub Wiki) directly from Chrome's Side Panel against `SOP_QUALITY` and any compliance framework (`NIS2_RO`, `ISO_27001_2022`, `GDPR_CORP`, `CODUL_MUNCII_RO`), with severity-colored DOM highlights, local secret masking, and one-click deep-linking into the full split-screen audit & `.xlsx` exporter.
 
 ---
 
@@ -131,9 +132,10 @@ ClauzaGuard/
 │       ├── app/business_pipeline/    # Business GRC pipeline (corp_scrubber, metadata_extractor, policy_classifier, sop_logic_auditor, gap_mapper, contradiction_engine, policy_synthesizer, version_differ, business_orchestrator)
 │       ├── data/statutes/            # Curated Consumer RO & EU legislation JSONs
 │       ├── data/frameworks/          # Curated Business Compliance Framework JSONs (86 controls)
+│       ├── data/evaluation/          # Gold-standard 10-policy + 16-pair Corporate Benchmark dataset
 │       ├── scripts/                  # seed_legal_corpus.py & seed_compliance_controls.py
-│       ├── training/                 # prepare_dataset.py, train_classifier.py, evaluate_ablation.py
-│       └── tests/                    # Consumer + Business (B2–B6) pytest suite
+│       ├── training/                 # prepare_dataset.py, train_classifier.py, evaluate_ablation.py (Consumer + Corporate benchmarks)
+│       └── tests/                    # Consumer + Business (B2–B7) pytest suite
 ├── packages/
 │   ├── database/                     # Prisma schema (Consumer + Business models), migrations, pgvector HNSW + FTS SQL
 │   └── shared/                       # Shared Zod schemas, mode helpers, RFC 5545 .ics generator, RO/EN disclaimers
@@ -233,11 +235,29 @@ services/ml-engine/.venv/Scripts/ruff.exe check services/ml-engine/app services/
 services/ml-engine/.venv/Scripts/pytest.exe services/ml-engine/tests -v
 ```
 
-### Fine-Tune Consumer Classifier & Run Ablation Benchmark
+### Run Consumer & Corporate Quantitative Benchmarks (`evaluate_ablation.py`)
+```bash
+# Run Corporate GRC Benchmark (10 gold-standard policies + 16 contradiction ablation pairs + citation faithfulness)
+python services/ml-engine/training/evaluate_ablation.py --suite business
+
+# Run Consumer Mode Evaluation & Ablation Suite
+python services/ml-engine/training/evaluate_ablation.py --suite consumer
+
+# Run both suites together
+python services/ml-engine/training/evaluate_ablation.py --suite all
+```
+
+**Latest Reproducible Corporate GRC Benchmark Results (`--suite business`, offline deterministic mode):**
+| Benchmark Dimension | Metric | Result |
+| --- | --- | --- |
+| **Control Gap Detection** *(10 RO/EN policies, 40 planted omissions + 36 covered controls)* | Precision / Recall / F1 | **94.6% / 87.5% / 90.9%** |
+| **Contradiction Ablation** *(16 pairs: 8 conflicts + 8 hard negatives)* | Naive Cosine vs. ClauzaGuard Engine F1 | **80.0% → 94.1%** (`+22.2%` Precision, `+14.1%` F1) |
+| **Redline Citation Faithfulness** *(PostgreSQL `ComplianceControl` verification)* | Faithfulness / Invented IDs / Repealed-Law Leaks | **100.0% (`24/24`) / `0` / `0`** |
+
+### Fine-Tune Consumer Classifier
 ```bash
 python services/ml-engine/training/prepare_dataset.py
 python services/ml-engine/training/train_classifier.py --model xlm-roberta-base --epochs 4
-python services/ml-engine/training/evaluate_ablation.py
 ```
 
 ---
@@ -271,7 +291,9 @@ python services/ml-engine/training/evaluate_ablation.py
 | **Web BFF (`:3000`)** | `GET /api/business/policies/[id]/diff` | Computes semantic clause alignment & Readiness Score delta between policy versions |
 | **Web BFF (`:3000`)** | `GET /api/business/policies/[id]/export?format=` | Downloads Compliance Matrix & Executive Report in `xlsx`, `csv`, or `md` |
 | **Web BFF (`:3000`)** | `PATCH /api/business/contradictions/[id]` | Toggles `resolved` status on an intra- or cross-document contradiction |
+| **Web BFF (`:3000`)** | `POST /api/extension/business/analyze` | CORS-enabled Chrome Extension endpoint for live Notion/Confluence/SharePoint policy & SOP audits |
 | **ML Engine (`:8000`)** | `POST /v1/business/analyze/file` | Full Business Stages B1–B6 orchestrator + `PolicyStatement` pgvector persistence |
+| **ML Engine (`:8000`)** | `POST /v1/business/analyze/text` | Stages B1b–B6 orchestrator on live internal wiki text (Notion/Confluence/SharePoint) |
 | **ML Engine (`:8000`)** | `POST /v1/business/hygiene-check` | Fast Stages B1–B3 secret redaction, governance hygiene & defect audit |
 | **ML Engine (`:8000`)** | `POST /v1/business/gap-audit` | Bidirectional Control → Policy compliance gap mapping + SOP logic audit |
 | **ML Engine (`:8000`)** | `POST /v1/business/draft-missing-control` | Grounded corporate boilerplate generator for any seeded `control_code` |

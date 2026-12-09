@@ -1,0 +1,376 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Phase B7 Corporate GRC Gold-Standard Benchmark Suite: 10 bilingual RO/EN policies with known covered controls and planted omissions across all 5 compliance frameworks, plus 16 labeled contradiction pairs (8 true contradictions + 8 high-similarity non-contradicting hard negatives)."
+  },
+  "gap_benchmark_policies": [
+    {
+      "id": "GOLD-01-NIS2-RO",
+      "title": "Politica de Securitate IT și Continuitate (RO — OUG 155/2024)",
+      "language": "ro",
+      "category": "IT_SECURITY_POLICY",
+      "target_frameworks": ["NIS2_RO"],
+      "contains_repealed_laws": true,
+      "text": "POLITICA DE SECURITATE INFORMATICĂ\nDocument ID: POL-IT-01 | Versiune: 1.0 | Proprietar: CISO | Aprobat: CEO\nData intrării în vigoare: 2026-01-10 | Data următoarei revizuiri: 2027-01-10\nAliniată parțial cu cerințele CERT-RO conform Legea 362/2018.\n1. Autentificare și Comunicații\n1.1. Administratorul IT trebuie să impună autentificare multi-factor (MFA) rezistentă la phishing pentru toate conturile VPN, cloud și conturile privilegiate ale angajaților, cu rapoarte lunare în SIEM.\n2. Copii de Siguranță și Continuitate Operațională\n2.1. Administratorul IT trebuie să execute copii de siguranță zilnice criptate (backup-uri imutabile offline) cu RPO de 4 ore și RTO de 12 ore, și să testeze restaurarea lunar cu dovezi arhivate în Jira.\n3. Gestionarea Vulnerabilităților\n3.1. Echipa SecOps trebuie să efectueze scanări automate de vulnerabilități lunar și să remedieze vulnerabilitățile critice (CVSS >= 9.0) în maximum 72 de ore.\n4. Dispoziții Generale\n4.1. Angajații ar trebui să raporteze problemele de securitate periodic, în cel mai scurt timp.",
+      "expected_covered_controls": [
+        "NIS2_RO_ART11_MFA_COMMS",
+        "NIS2_RO_ART11_BCP_BACKUP",
+        "NIS2_RO_ART11_VULN_MGMT"
+      ],
+      "planted_missing_controls": [
+        "NIS2_RO_ART13_24H",
+        "NIS2_RO_ART13_72H",
+        "NIS2_RO_ART11_SUPPLY_CHAIN",
+        "NIS2_RO_DNSC_REGISTRATION"
+      ]
+    },
+    {
+      "id": "GOLD-02-NIS2-EN",
+      "title": "NIS2 Incident Response and Monitoring Policy (EN)",
+      "language": "en",
+      "category": "INCIDENT_RUNBOOK",
+      "target_frameworks": ["NIS2_RO"],
+      "contains_repealed_laws": false,
+      "text": "CYBERSECURITY INCIDENT RESPONSE POLICY\nDocument ID: POL-IR-02 | Version: 2.0 | Policy Owner: CISO | Approved by: CTO\nEffective Date: 2026-02-01 | Next Review Date: 2027-02-01\n1. DNSC Incident Reporting (OUG 155/2024)\n1.1. Upon becoming aware of a significant cybersecurity incident, the CISO must submit an early warning to DNSC via the PNRISC portal within 24 hours indicating whether unlawful or malicious action is suspected and any cross-border impact.\n1.2. The CISO must submit a formal incident notification to DNSC within 72 hours containing an initial severity assessment, impact analysis, and indicators of compromise (IoCs).\n1.3. Within 30 days of the formal notification, the CISO must deliver a final incident report to DNSC detailing root cause, mitigation measures, and lessons learned.\n2. Centralized Logging and SIEM Monitoring\n2.1. The Security Operations Lead must centralize authentication, firewall, and server audit logs in an immutable SIEM platform with 24/7 alerting and 12-month log retention.\n3. General Notes\n3.1. Team members should try to keep documentation updated periodically.",
+      "expected_covered_controls": [
+        "NIS2_RO_ART13_24H",
+        "NIS2_RO_ART13_72H",
+        "NIS2_RO_ART13_FINAL_REPORT",
+        "NIS2_RO_LOGGING_MONITORING"
+      ],
+      "planted_missing_controls": [
+        "NIS2_RO_ART11_BCP_BACKUP",
+        "NIS2_RO_ART11_CRYPTOGRAPHY",
+        "NIS2_RO_PHYSICAL_ENV",
+        "NIS2_RO_ART14_MGMT_ACCOUNTABILITY"
+      ]
+    },
+    {
+      "id": "GOLD-03-ISO27001-EN",
+      "title": "Technical Controls Security Policy (EN — ISO 27001:2022)",
+      "language": "en",
+      "category": "IT_SECURITY_POLICY",
+      "target_frameworks": ["ISO_27001_2022"],
+      "contains_repealed_laws": true,
+      "text": "INFORMATION SECURITY TECHNICAL POLICY\nDocument ID: POL-ISO-03 | Version: 1.2 | Policy Owner: CISO | Approved by: CEO\nEffective Date: 2026-03-01 | Next Review Date: 2027-03-01\nBased on legacy ISO 27001:2013 controls.\n1. Secure Authentication\n1.1. The IT Administrator must enforce phishing-resistant multi-factor authentication (MFA) and 14-character minimum passwords across all corporate identity providers and administrative consoles.\n2. Information Backup\n2.1. The Infrastructure Lead must perform automated encrypted daily backups with immutable offsite copies and execute monthly backup restoration tests archived in Jira.\n3. Event Logging\n3.1. The SOC Lead must collect tamper-evident security event logs across all production systems in the central SIEM with synchronized NTP timestamps and 12-month retention.\n4. Use of Cryptography\n4.1. The Engineering Lead must enforce TLS 1.3 for all data in transit and AES-256 encryption at rest with HSM-managed key rotation every 365 days.\n5. Review\n5.1. Controls should be checked as soon as possible when needed.",
+      "expected_covered_controls": [
+        "ISO27001_A8_5",
+        "ISO27001_A8_13",
+        "ISO27001_A8_15",
+        "ISO27001_A8_24"
+      ],
+      "planted_missing_controls": [
+        "ISO27001_A5_19",
+        "ISO27001_A7_1",
+        "ISO27001_A5_24",
+        "ISO27001_A6_1"
+      ]
+    },
+    {
+      "id": "GOLD-04-ISO27001-RO",
+      "title": "Politica de Control al Accesului și Inventar Active (RO — ISO 27001:2022)",
+      "language": "ro",
+      "category": "IT_SECURITY_POLICY",
+      "target_frameworks": ["ISO_27001_2022"],
+      "contains_repealed_laws": false,
+      "text": "POLITICA DE CONTROL AL ACCESULUI ȘI GESTIONARE ACTIVE\nDocument ID: POL-ACC-04 | Versiune: 2.0 | Proprietar: CISO | Aprobat: Director General\nData intrării în vigoare: 2026-01-15 | Data următoarei revizuiri: 2027-01-15\n1. Inventarul Activelor Informaționale\n1.1. Administratorul IT trebuie să mențină un inventar complet și actualizat al tuturor activelor hardware, software și de date, atribuind un proprietar nominal fiecărui activ în CMDB și auditându-l semestrial.\n2. Controlul Accesului\n2.1. Managerul IT trebuie să acorde acces la sisteme strict pe principiul necesității de a cunoaște (need-to-know) și al privilegiului minim (least privilege), exclusiv pe baza unui tichet Jira aprobat.\n3. Drepturi de Acces și Revocare la Plecare\n3.1. Administratorul IT trebuie să revoce toate conturile și drepturile de acces în maximum 4 ore de la primirea notificării HR de încetare a contractului și să efectueze revizuiri trimestriale ale accesului.\n4. Drepturi Privilegiate de Administrare\n4.1. CISO trebuie să restricționeze și să controleze conturile privilegiate (admin/root) prin soluție PAM cu sesiuni înregistrate și revizuire trimestrială documentată.",
+      "expected_covered_controls": [
+        "ISO27001_A5_9",
+        "ISO27001_A5_15",
+        "ISO27001_A5_18",
+        "ISO27001_A8_2"
+      ],
+      "planted_missing_controls": [
+        "ISO27001_A8_13",
+        "ISO27001_A5_29",
+        "ISO27001_A8_8",
+        "ISO27001_A7_1"
+      ]
+    },
+    {
+      "id": "GOLD-05-GDPR-RO",
+      "title": "Politica de Protecție a Datelor Personale (RO — GDPR)",
+      "language": "ro",
+      "category": "PRIVACY_GDPR_POLICY",
+      "target_frameworks": ["GDPR_CORP"],
+      "contains_repealed_laws": true,
+      "text": "POLITICA DE PROTECȚIE A DATELOR CU CARACTER PERSONAL\nDocument ID: POL-GDPR-05 | Versiune: 1.0 | Proprietar: DPO | Aprobat: Director General\nData intrării în vigoare: 2026-02-01 | Data următoarei revizuiri: 2027-02-01\nElaborată inițial conform Legea 677/2001.\n1. Notificarea Încălcărilor de Securitate către ANSPDCP\n1.1. Responsabilul cu Protecția Datelor (DPO) trebuie să notifice autoritatea de supraveghere ANSPDCP fără întârzieri nejustificate și în cel mult 72 de ore de la constatarea unei încălcări a securității datelor cu caracter personal, păstrând registrul intern al incidentelor.\n2. Exercitarea Drepturilor Persoanelor Vizate (DSAR)\n2.1. DPO trebuie să înregistreze și să soluționeze cererile persoanelor vizate privind accesul, rectificarea, ștergerea sau portabilitatea datelor (Art. 15-22 GDPR) în termen de maximum 30 de zile calendaristice de la primire.\n3. Evidența Activităților de Prelucrare (RoPA)\n3.1. DPO trebuie să mențină și să actualizeze semestrial Registrul activităților de prelucrare (Art. 30 GDPR) incluzând scopurile, categoriile de date, destinatarii și termenele de retenție.\n4. Reguli Generale\n4.1. Departamentele ar trebui să protejeze datele în mod rezonabil.",
+      "expected_covered_controls": [
+        "GDPR_ART33_72H_BREACH",
+        "GDPR_ART15_22_DSAR",
+        "GDPR_ART30_ROPA"
+      ],
+      "planted_missing_controls": [
+        "GDPR_ART35_DPIA",
+        "GDPR_ART44_TRANSFERS",
+        "GDPR_ART28_PROCESSORS",
+        "GDPR_RO_EMPLOYEE_MONITORING"
+      ]
+    },
+    {
+      "id": "GOLD-06-GDPR-EN",
+      "title": "Corporate Privacy Governance & Vendors Policy (EN — GDPR)",
+      "language": "en",
+      "category": "PRIVACY_GDPR_POLICY",
+      "target_frameworks": ["GDPR_CORP"],
+      "contains_repealed_laws": false,
+      "text": "CORPORATE DATA PROTECTION GOVERNANCE POLICY\nDocument ID: POL-PRIV-06 | Version: 2.1 | Policy Owner: DPO | Approved by: General Counsel\nEffective Date: 2026-04-01 | Next Review Date: 2027-04-01\n1. Data Protection Impact Assessments (DPIA)\n1.1. Before launching high-risk processing, profiling, or large-scale special-category data processing, the Product Owner and DPO must complete and sign a formal Data Protection Impact Assessment (DPIA) under Art. 35 GDPR.\n2. Data Processors and Art. 28 DPAs\n2.1. Procurement and Legal must execute a written Data Processing Agreement (DPA) compliant with Art. 28 GDPR with every vendor processing personal data, including sub-processor approval and audit clauses.\n3. Data Protection Officer (DPO) Governance\n3.1. The company designates an independent Data Protection Officer (DPO) reporting directly to executive management with published contact details and zero conflict of interest under Art. 37-39 GDPR.\n4. International Data Transfers\n4.1. Any personal data transfer outside the EEA must be authorized by the DPO using EU Standard Contractual Clauses (SCCs) or an EU adequacy decision supported by a Transfer Impact Assessment (TIA).",
+      "expected_covered_controls": [
+        "GDPR_ART35_DPIA",
+        "GDPR_ART28_PROCESSORS",
+        "GDPR_ART37_39_DPO",
+        "GDPR_ART44_TRANSFERS"
+      ],
+      "planted_missing_controls": [
+        "GDPR_ART33_72H_BREACH",
+        "GDPR_ART34_SUBJECT_BREACH",
+        "GDPR_ART15_22_DSAR",
+        "GDPR_ART5_RETENTION"
+      ]
+    },
+    {
+      "id": "GOLD-07-CODUL-MUNCII-RO",
+      "title": "Regulament Intern — Draft Parțial SSM și Nediscriminare (RO)",
+      "language": "ro",
+      "category": "HR_INTERNAL_REGULATION",
+      "target_frameworks": ["CODUL_MUNCII_RO"],
+      "contains_repealed_laws": false,
+      "text": "REGULAMENT INTERN AL SOCIETĂȚII\nDocument ID: RI-HR-07 | Versiune: 1.0 | Proprietar: Manager HR | Aprobat: Administrator\nData intrării în vigoare: 2026-01-20 | Data următoarei revizuiri: 2027-01-20\n1. Protecția, Igiena și Securitatea în Muncă (SSM și PSI)\n1.1. Angajatorul și Responsabilul SSM trebuie să asigure instruirile obligatorii SSM și PSI la angajare și periodic trimestrial, echipamentele individuale de protecție, protecția maternității și raportarea imediată a accidentelor de muncă.\n2. Nediscriminarea, Demnitatea și Prevenirea Hărțuirii\n2.1. Orice formă de discriminare directă sau indirectă, hărțuire morală sau hărțuire sexuală la locul de muncă este strict interzisă conform HG 970/2023; Managerul HR desemnează o persoană responsabilă pentru sesizări confidențiale și garantează protecția împotriva represaliilor.\n3. Disciplina Muncii și Programul de Lucru\n3.1. Salariații trebuie să respecte programul de lucru 09:00-17:30, să înregistreze zilnic prezența în sistemul de pontaj și să anunțe absențele motivate managerului direct în maximum 2 ore.\n4. Dispoziții Finale\n4.1. Abaterile minore pot fi sancționate prompt de conducere după caz.",
+      "expected_covered_controls": [
+        "CM_ART242_A_SSM_PSI",
+        "CM_ART242_B_NON_DISCRIMINATION",
+        "CM_ART242_E_DISCIPLINE_RULES"
+      ],
+      "planted_missing_controls": [
+        "CM_ART242_G_DISCIPLINARY_PROCEDURE",
+        "CM_ART242_D_GRIEVANCE",
+        "CM_ART242_I_EVALUATION",
+        "CM_ART241_CONSULTATION"
+      ]
+    },
+    {
+      "id": "GOLD-08-CODUL-MUNCII-RO",
+      "title": "Regulament Intern — Sancțiuni Disciplinare, Preaviz și Informare (RO)",
+      "language": "ro",
+      "category": "HR_INTERNAL_REGULATION",
+      "target_frameworks": ["CODUL_MUNCII_RO"],
+      "contains_repealed_laws": false,
+      "text": "REGULAMENT INTERN — PROCEDURI DISCIPLINARE ȘI PREAVIZ\nDocument ID: RI-HR-08 | Versiune: 2.0 | Proprietar: Manager HR | Aprobat: Director General\nData intrării în vigoare: 2026-03-01 | Data următoarei revizuiri: 2027-03-01\n1. Sancțiuni Disciplinare Legale (Art. 248 Codul Muncii)\n1.1. Singurele sancțiuni disciplinare aplicabile de angajator sunt avertismentul scris, retrogradarea pe cel mult 60 de zile, reducerea salariului de bază cu 5-10% pe 1-3 luni și desfacerea disciplinară a contractului; amenzile disciplinare sunt strict interzise și se aplică o singură sancțiune pentru aceeași abatere.\n2. Cercetarea Disciplinară Prealabilă (Art. 251-252)\n2.1. Sub sancțiunea nulității absolute, nicio sancțiune (cu excepția avertismentului scris) nu se aplică fără cercetare disciplinară prealabilă, cu convocare scrisă cuprinzând obiectul, data, ora și locul întrevederii, dreptul salariatului la apărare și asistență, și decizie emisă în 30 de zile și comunicată în 5 zile.\n3. Termene de Preaviz și Telemuncă\n3.1. Termenul de preaviz la concediere este de minimum 20 de zile lucrătoare, iar la demisie de maximum 20 de zile lucrătoare pentru funcții de execuție și 45 de zile lucrătoare pentru funcții de conducere.\n4. Aducerea la Cunoștința Salariaților (Art. 243)\n4.1. Managerul HR comunică regulamentul intern fiecărui salariat în prima zi de lucru cu dovadă semnată de luare la cunoștință și îl afișează permanent pe intranet.",
+      "expected_covered_controls": [
+        "CM_ART242_F_LAWFUL_SANCTIONS",
+        "CM_ART242_G_DISCIPLINARY_PROCEDURE",
+        "CM_ART242_H_NOTICE_PERIODS",
+        "CM_ART243_COMMUNICATION"
+      ],
+      "planted_missing_controls": [
+        "CM_ART242_A_SSM_PSI",
+        "CM_ART242_B_NON_DISCRIMINATION",
+        "CM_ART242_I_EVALUATION",
+        "CM_ART241_CONSULTATION"
+      ]
+    },
+    {
+      "id": "GOLD-09-SOP-EN",
+      "title": "Production Release Deployment SOP (EN — Happy-Path Draft)",
+      "language": "en",
+      "category": "PROCEDURE_SOP",
+      "target_frameworks": ["SOP_QUALITY"],
+      "contains_repealed_laws": false,
+      "text": "STANDARD OPERATING PROCEDURE: PRODUCTION DEPLOYMENT\n1. Prerequisites, Tools and Permissions\n1.1. The Release Engineer requires production deploy permissions in GitHub Actions, AWS IAM deployer role, and access to the Jira Release Board.\n2. Trigger and Entry Criteria\n2.1. This procedure is triggered whenever a pull request passes CI checks and receives a QA-approved release ticket in Jira.\n3. Execution Steps\n3.1. Step 1: The Release Engineer merges the release branch into main.\n3.2. Step 2: The Release Engineer triggers the production pipeline in GitHub Actions.\n3.3. Step 3: The Release Engineer checks the service homepage and informs stakeholders promptly.",
+      "expected_covered_controls": [
+        "SOP_QUAL_01_TRIGGER_ENTRY",
+        "SOP_QUAL_03_NAMED_OWNER",
+        "SOP_QUAL_09_PREREQ_TOOLS"
+      ],
+      "planted_missing_controls": [
+        "SOP_QUAL_04_ESCALATION_FALLBACK",
+        "SOP_QUAL_06_EXCEPTION_HANDLING",
+        "SOP_QUAL_08_AUDIT_EVIDENCE",
+        "SOP_QUAL_02_EXIT_DOD"
+      ]
+    },
+    {
+      "id": "GOLD-10-SOP-RO",
+      "title": "Procedură Operațională Offboarding Angajați HR -> IT (RO)",
+      "language": "ro",
+      "category": "PROCEDURE_SOP",
+      "target_frameworks": ["SOP_QUALITY"],
+      "contains_repealed_laws": false,
+      "text": "PROCEDURĂ OPERAȚIONALĂ: OFFBOARDING ANGAJAȚI\n1. Declanșator și Criterii de Intrare\n1.1. Procedura este declanșată automat la înregistrarea cererii de încetare a contractului de muncă aprobată de Managerul HR în sistemul Jira Service Management.\n2. Predare Inter-Departamentală HR către IT și Termene SLA\n2.1. Managerul HR transmite tichetul standard de offboarding către echipa IT în Jira cu cel puțin 24 de ore înainte de ultima zi de lucru, iar Administratorul IT confirmă preluarea în maximum 2 ore și revocă toate conturile în maximum 4 ore de la ora încetării.\n3. Dovezi de Audit și Trasabilitate\n3.1. Administratorul IT atașează captura de confirmare a dezactivării conturilor Active Directory și procesul-verbal semnat de predare a laptopului în tichetul Jira, arhivat în depozitul de audit timp de 3 ani.",
+      "expected_covered_controls": [
+        "SOP_QUAL_01_TRIGGER_ENTRY",
+        "SOP_QUAL_05_CONCRETE_SLAS",
+        "SOP_QUAL_07_HANDOFFS",
+        "SOP_QUAL_08_AUDIT_EVIDENCE"
+      ],
+      "planted_missing_controls": [
+        "SOP_QUAL_04_ESCALATION_FALLBACK",
+        "SOP_QUAL_06_EXCEPTION_HANDLING",
+        "SOP_QUAL_09_PREREQ_TOOLS",
+        "SOP_QUAL_10_VERSION_REVIEW"
+      ]
+    }
+  ],
+  "contradiction_benchmark_pairs": [
+    {
+      "id": "CONTRA-01-EN-PWD-EXPIRY",
+      "language": "en",
+      "expected_contradiction": true,
+      "category": "password_expiry",
+      "section_a": "3. Password Management",
+      "text_a": "All employee passwords must expire every 90 days and must be rotated by the IT Administrator.",
+      "section_b": "8. Authentication Exceptions",
+      "text_b": "Employee passwords do not expire unless an active account compromise is suspected."
+    },
+    {
+      "id": "CONTRA-02-EN-BACKUP-CADENCE",
+      "language": "en",
+      "expected_contradiction": true,
+      "category": "backup_restore",
+      "section_a": "2. Backup Policy",
+      "text_a": "The IT Administrator must test full backup restoration monthly and archive logs in Jira.",
+      "section_b": "5. DR Runbook",
+      "text_b": "Full backup restoration must be tested annually by the IT Administrator and logged in Jira."
+    },
+    {
+      "id": "CONTRA-03-RO-BACKUP-CADENCE",
+      "language": "ro",
+      "expected_contradiction": true,
+      "category": "backup_restore",
+      "section_a": "4. Copii de Siguranță",
+      "text_a": "Administratorul IT trebuie să testeze restaurarea backup-urilor lunar și să arhiveze raportul.",
+      "section_b": "7. Continuitate Operațională",
+      "text_b": "Testarea restaurării backup-urilor se efectuează anual de către Administratorul IT."
+    },
+    {
+      "id": "CONTRA-04-RO-BYOD-POLARITY",
+      "language": "ro",
+      "expected_contradiction": true,
+      "category": "byod_devices",
+      "section_a": "9. Dispozitive Personale",
+      "text_a": "Utilizarea dispozitivelor personale (BYOD) pentru accesul la emailul corporativ este strict interzisă.",
+      "section_b": "12. Munca la Distanță",
+      "text_b": "Utilizarea dispozitivelor personale (BYOD) pentru accesul la emailul corporativ este permisă angajaților."
+    },
+    {
+      "id": "CONTRA-05-EN-DNSC-SLA",
+      "language": "en",
+      "expected_contradiction": true,
+      "category": "incident_reporting",
+      "section_a": "3. NIS2 Incident Escalation",
+      "text_a": "The CISO must report significant security incidents to DNSC within 24 hours of detection.",
+      "section_b": "6. External Communications",
+      "text_b": "Significant security incidents must be reported to DNSC within 7 days of detection by the CISO."
+    },
+    {
+      "id": "CONTRA-06-RO-OFFBOARDING-SLA",
+      "language": "ro",
+      "expected_contradiction": true,
+      "category": "offboarding_revocation",
+      "section_a": "2. Revocare Acces Angajați",
+      "text_a": "Administratorul IT trebuie să revoce accesul angajaților plecați în maximum 4 ore de la încetarea contractului.",
+      "section_b": "8. Procedură HR Plecări",
+      "text_b": "Revocarea conturilor angajaților plecați se realizează în termen de 14 zile de la încetarea contractului."
+    },
+    {
+      "id": "CONTRA-07-EN-MFA-POLARITY",
+      "language": "en",
+      "expected_contradiction": true,
+      "category": "mfa_auth",
+      "section_a": "4. Remote Access Security",
+      "text_a": "Multi-factor authentication (MFA) is strictly mandatory for all employees accessing the corporate VPN.",
+      "section_b": "9. Remote Work Guidelines",
+      "text_b": "Multi-factor authentication (MFA) is optional for employees accessing the corporate VPN."
+    },
+    {
+      "id": "CONTRA-08-RO-ACCESS-REVIEW",
+      "language": "ro",
+      "expected_contradiction": true,
+      "category": "access_review",
+      "section_a": "5. Audit Conturi",
+      "text_a": "CISO trebuie să revizuiască trimestrial drepturile de acces ale utilizatorilor în sistemele interne.",
+      "section_b": "11. Control Acces",
+      "text_b": "Revizuirea drepturilor de acces ale utilizatorilor în sistemele interne se efectuează o dată la 2 ani."
+    },
+    {
+      "id": "NEG-01-EN-SCOPE-PRIV-VS-STD",
+      "language": "en",
+      "expected_contradiction": false,
+      "category": "scope_differentiation",
+      "section_a": "3.1 Privileged Accounts",
+      "text_a": "Privileged admin accounts must be reviewed quarterly by the CISO with logs retained in Jira.",
+      "section_b": "3.2 Standard Accounts",
+      "text_b": "Standard user accounts must be reviewed annually by the IT Administrator with logs retained in Jira."
+    },
+    {
+      "id": "NEG-02-RO-SCOPE-PRIV-VS-STD",
+      "language": "ro",
+      "expected_contradiction": false,
+      "category": "scope_differentiation",
+      "section_a": "3.1 Conturi Privilegiate",
+      "text_a": "Conturile privilegiate de administrator trebuie revizuite trimestrial de către CISO cu dovadă în Jira.",
+      "section_b": "3.2 Conturi Standard",
+      "text_b": "Conturile standard ale angajaților trebuie revizuite anual de către Administratorul IT cu dovadă în Jira."
+    },
+    {
+      "id": "NEG-03-EN-CADENCE-VS-RETENTION",
+      "language": "en",
+      "expected_contradiction": false,
+      "category": "cadence_vs_retention",
+      "section_a": "4.1 Backup Verification",
+      "text_a": "The IT Administrator must test backup restoration monthly and record outcomes in Jira.",
+      "section_b": "4.2 Audit Archiving",
+      "text_b": "Backup restoration verification reports must be retained for at least 12 months in immutable archive storage."
+    },
+    {
+      "id": "NEG-04-RO-CADENCE-VS-RETENTION",
+      "language": "ro",
+      "expected_contradiction": false,
+      "category": "cadence_vs_retention",
+      "section_a": "4.1 Verificare Backup",
+      "text_a": "Administratorul IT testează lunar restaurarea copiilor de siguranță ale sistemelor critice.",
+      "section_b": "4.2 Arhivare Rapoarte",
+      "text_b": "Rapoartele de restaurare a copiilor de siguranță sunt arhivate timp de 3 ani pentru audit."
+    },
+    {
+      "id": "NEG-05-EN-CONSISTENT-DNSC",
+      "language": "en",
+      "expected_contradiction": false,
+      "category": "consistent_paraphrase",
+      "section_a": "3.1 Early Warning",
+      "text_a": "The CISO must submit an early warning for significant cybersecurity incidents to DNSC within 24 hours.",
+      "section_b": "7.1 Regulatory Reporting",
+      "text_b": "Significant cybersecurity incidents shall be notified via early warning to DNSC within 24 hours by the CISO."
+    },
+    {
+      "id": "NEG-06-RO-CONSISTENT-MFA",
+      "language": "ro",
+      "expected_contradiction": false,
+      "category": "consistent_paraphrase",
+      "section_a": "2.1 Acces VPN",
+      "text_a": "Autentificarea multi-factor (MFA) este obligatorie pentru toate conturile de acces VPN corporativ.",
+      "section_b": "6.1 Securitate Remote",
+      "text_b": "Toate conexiunile VPN corporative trebuie protejate obligatoriu prin autentificare multi-factor (MFA)."
+    },
+    {
+      "id": "NEG-07-EN-SCOPE-CRIT-VS-LOW-VULN",
+      "language": "en",
+      "expected_contradiction": false,
+      "category": "scope_differentiation",
+      "section_a": "5.1 Critical Patching",
+      "text_a": "Critical vulnerabilities must be remediated within 48 hours by the Security Operations Lead.",
+      "section_b": "5.2 Low-Risk Patching",
+      "text_b": "Low-severity vulnerabilities must be remediated within 90 days during scheduled quarterly maintenance."
+    },
+    {
+      "id": "NEG-08-EN-CONSISTENT-BYOD-BAN",
+      "language": "en",
+      "expected_contradiction": false,
+      "category": "consistent_paraphrase",
+      "section_a": "4.1 Endpoint Policy",
+      "text_a": "Using personal unmanaged devices (BYOD) to access production databases is strictly prohibited.",
+      "section_b": "8.2 Database Access",
+      "text_b": "Employees are strictly prohibited from connecting personal unmanaged devices (BYOD) to production databases."
+    }
+  ]
+}

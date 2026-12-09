@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   BookOpen,
+  Building2,
   CalendarClock,
   Check,
   Copy,
@@ -15,21 +16,27 @@ import {
   Settings,
   ShieldAlert,
   ShieldCheck,
+  User,
 } from "lucide-react";
 import {
+  BUSINESS_AUDIT_DISCLAIMER,
   formatIsoDateUtc,
   generateIcsCalendar,
   getRiskBand,
   LEGAL_DISCLAIMER,
   resolveDeadlineDates,
+  type ComplianceFramework,
 } from "@clauzaguard/shared";
 import type {
   ExtensionAnalyzeResponse,
+  ExtensionBusinessAnalyzeResponse,
   ExtensionFinding,
   ExtensionMessage,
+  ExtensionMode,
   ExtractedPagePayload,
   HighlightRequestItem,
 } from "../types";
+import { BusinessModePanel } from "./BusinessModePanel";
 
 const DEFAULT_API_BASE = "http://localhost:3000";
 
@@ -42,17 +49,33 @@ interface SessionState {
 export function App() {
   const [apiBaseUrl, setApiBaseUrl] = useState(DEFAULT_API_BASE);
   const [showSettings, setShowSettings] = useState(false);
+  const [mode, setMode] = useState<ExtensionMode>("consumer");
+  const [hasStoredMode, setHasStoredMode] = useState(false);
   const [session, setSession] = useState<SessionState>({
     loading: true,
     authenticated: false,
     user: null,
   });
 
+  // Personal (Consumer) Mode state
   const [contractType, setContractType] = useState<string>("TERMS_OF_SERVICE");
   const [scanning, setScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ExtensionAnalyzeResponse | null>(null);
   const [highlightedCount, setHighlightedCount] = useState<number>(0);
+
+  // Business Mode state (Notion / Confluence / SharePoint wiki auditing)
+  const [policyCategory, setPolicyCategory] = useState<string>("AUTO");
+  const [selectedFrameworks, setSelectedFrameworks] = useState<
+    ComplianceFramework[]
+  >(["SOP_QUALITY"]);
+  const [businessScanning, setBusinessScanning] = useState(false);
+  const [businessError, setBusinessError] = useState<string | null>(null);
+  const [businessResult, setBusinessResult] =
+    useState<ExtensionBusinessAnalyzeResponse | null>(null);
+  const [businessHighlightedCount, setBusinessHighlightedCount] =
+    useState<number>(0);
+
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedOmissionCode, setCopiedOmissionCode] = useState<string | null>(
     null,
@@ -64,39 +87,71 @@ export function App() {
   const [deadlineStartDate, setDeadlineStartDate] = useState<string>(todayIso);
   const [icsDownloaded, setIcsDownloaded] = useState(false);
 
-  // Load saved API base URL from chrome.storage.local
+  // Load saved API base URL & mode preference from chrome.storage.local
   useEffect(() => {
-    chrome.storage?.local.get(["apiBaseUrl"], (stored) => {
+    chrome.storage?.local.get(["apiBaseUrl", "extensionMode"], (stored) => {
       if (typeof stored.apiBaseUrl === "string" && stored.apiBaseUrl.trim()) {
         setApiBaseUrl(stored.apiBaseUrl.trim().replace(/\/$/, ""));
+      }
+      if (
+        stored.extensionMode === "consumer" ||
+        stored.extensionMode === "business"
+      ) {
+        setMode(stored.extensionMode);
+        setHasStoredMode(true);
       }
     });
   }, []);
 
-  const checkSession = useCallback(async (baseUrl: string) => {
-    setSession((prev) => ({ ...prev, loading: true }));
-    try {
-      const res = await fetch(`${baseUrl}/api/extension/session`, {
-        method: "GET",
-        credentials: "include",
-      });
-      if (!res.ok) {
-        setSession({ loading: false, authenticated: false, user: null });
-        return;
+  function handleModeSwitch(next: ExtensionMode) {
+    setMode(next);
+    setHasStoredMode(true);
+    chrome.storage?.local.set({ extensionMode: next });
+  }
+
+  function handleToggleFramework(fw: ComplianceFramework) {
+    setSelectedFrameworks((prev) => {
+      if (prev.includes(fw)) {
+        return prev.length > 1 ? prev.filter((item) => item !== fw) : prev;
       }
-      const data = (await res.json()) as {
-        authenticated: boolean;
-        user: { id: string; email: string; name: string | null } | null;
-      };
-      setSession({
-        loading: false,
-        authenticated: Boolean(data.authenticated),
-        user: data.user ?? null,
-      });
-    } catch {
-      setSession({ loading: false, authenticated: false, user: null });
-    }
-  }, []);
+      return [...prev, fw];
+    });
+  }
+
+  const checkSession = useCallback(
+    async (baseUrl: string) => {
+      setSession((prev) => ({ ...prev, loading: true }));
+      try {
+        const res = await fetch(`${baseUrl}/api/extension/session`, {
+          method: "GET",
+          credentials: "include",
+        });
+        if (!res.ok) {
+          setSession({ loading: false, authenticated: false, user: null });
+          return;
+        }
+        const data = (await res.json()) as {
+          authenticated: boolean;
+          user: { id: string; email: string; name: string | null } | null;
+          mode?: ExtensionMode;
+        };
+        setSession({
+          loading: false,
+          authenticated: Boolean(data.authenticated),
+          user: data.user ?? null,
+        });
+        if (
+          !hasStoredMode &&
+          (data.mode === "consumer" || data.mode === "business")
+        ) {
+          setMode(data.mode);
+        }
+      } catch {
+        setSession({ loading: false, authenticated: false, user: null });
+      }
+    },
+    [hasStoredMode],
+  );
 
   useEffect(() => {
     void checkSession(apiBaseUrl);
@@ -209,6 +264,114 @@ export function App() {
     }
   }
 
+  async function handleBusinessScanCurrentPage() {
+    setBusinessError(null);
+    setBusinessScanning(true);
+
+    try {
+      const tab = await getActiveTab();
+      if (!tab?.id) {
+        throw new Error(
+          "No active browser tab found. Click on the wiki or policy tab you want to audit.",
+        );
+      }
+      if (tab.url && !/^https?:\/\//i.test(tab.url)) {
+        throw new Error(
+          "Open any http:// or https:// wiki page (Notion, Confluence, SharePoint, or internal portal) to audit.",
+        );
+      }
+
+      let extracted: ExtractedPagePayload | undefined;
+      try {
+        extracted = (await chrome.tabs.sendMessage(tab.id, {
+          type: "EXTRACT_PAGE_TEXT",
+        } satisfies ExtensionMessage)) as ExtractedPagePayload | undefined;
+      } catch {
+        throw new Error(
+          "Please refresh this webpage tab (F5) once after loading/reloading the extension, then click Audit This Wiki Page again.",
+        );
+      }
+
+      if (!extracted || extracted.rawText.trim().length < 30) {
+        throw new Error(
+          "Could not extract enough policy or SOP text from this page. Try scrolling or reloading the tab.",
+        );
+      }
+
+      const resolvedCategory =
+        policyCategory === "AUTO"
+          ? extracted.detectedPolicyCategory
+          : policyCategory;
+
+      const response = await fetch(
+        `${apiBaseUrl}/api/extension/business/analyze`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url: extracted.url,
+            title: extracted.title,
+            rawText: extracted.rawText,
+            category: resolvedCategory,
+            targetFrameworks: selectedFrameworks,
+            languageHint: "auto",
+            checkCrossDocContradictions: true,
+          }),
+        },
+      );
+
+      const payload = (await response.json()) as
+        | ExtensionBusinessAnalyzeResponse
+        | { error?: string };
+
+      if (!response.ok || !("policyId" in payload)) {
+        if (response.status === 401) {
+          setSession({ loading: false, authenticated: false, user: null });
+        }
+        throw new Error(
+          ("error" in payload && payload.error) ||
+            `Business wiki audit failed with HTTP ${response.status}`,
+        );
+      }
+
+      setBusinessResult(payload);
+
+      // Inject severity-colored DOM highlights for findings linked to extracted statements
+      const highlightItems: HighlightRequestItem[] = payload.findings
+        .filter(
+          (f) =>
+            typeof f.statement_index === "number" &&
+            typeof f.original_text === "string" &&
+            f.original_text.trim().length >= 15,
+        )
+        .map((f) => ({
+          clauseIndex: f.statement_index as number,
+          severity: f.severity,
+          originalText: f.original_text as string,
+          plainExplanation: `${f.issue_title}: ${f.explanation}`,
+        }));
+
+      if (highlightItems.length > 0) {
+        const hlResp = (await chrome.tabs.sendMessage(tab.id, {
+          type: "APPLY_HIGHLIGHTS",
+          items: highlightItems,
+        } satisfies ExtensionMessage)) as { highlightedCount?: number };
+        setBusinessHighlightedCount(hlResp?.highlightedCount ?? 0);
+      } else {
+        setBusinessHighlightedCount(0);
+      }
+    } catch (err) {
+      setBusinessError(
+        err instanceof Error
+          ? err.message
+          : "Unable to audit this wiki page. Ensure the ClauzaGuard app is running.",
+      );
+    } finally {
+      setBusinessScanning(false);
+    }
+  }
+
   async function handleClearHighlights() {
     const tab = await getActiveTab();
     if (!tab?.id) return;
@@ -217,6 +380,7 @@ export function App() {
         type: "CLEAR_HIGHLIGHTS",
       } satisfies ExtensionMessage);
       setHighlightedCount(0);
+      setBusinessHighlightedCount(0);
     } catch {
       // Ignore if tab has no content script
     }
@@ -296,30 +460,85 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      {/* Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-emerald-400">
-            <ShieldCheck className="h-4 w-4" />
-          </span>
-          <div>
-            <h1 className="text-sm font-bold leading-tight text-slate-900">
-              ClauzaGuard
-            </h1>
-            <p className="text-[10px] font-medium text-slate-500">
-              Live Webpage Fine-Print Scanner
-            </p>
+      {/* Header + Personal | Business Mode Toggle */}
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span
+              className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                mode === "business"
+                  ? "bg-slate-900 text-sky-400"
+                  : "bg-slate-900 text-emerald-400"
+              }`}
+            >
+              {mode === "business" ? (
+                <Building2 className="h-4 w-4" />
+              ) : (
+                <ShieldCheck className="h-4 w-4" />
+              )}
+            </span>
+            <div>
+              <h1 className="text-sm font-bold leading-tight text-slate-900">
+                ClauzaGuard{" "}
+                {mode === "business" && (
+                  <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-extrabold text-sky-800">
+                    BUSINESS
+                  </span>
+                )}
+              </h1>
+              <p className="text-[10px] font-medium text-slate-500">
+                {mode === "business"
+                  ? "Internal Wiki & SOP Policy Auditor"
+                  : "Live Webpage Fine-Print Scanner"}
+              </p>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowSettings((prev) => !prev)}
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            title="Extension Settings"
+          >
+            <Settings className="h-4 w-4" />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowSettings((prev) => !prev)}
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-          title="Extension Settings"
+        {/* Segmented Personal | Business Workspace Toggle */}
+        <div
+          role="tablist"
+          aria-label="ClauzaGuard Mode"
+          className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold"
         >
-          <Settings className="h-4 w-4" />
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "consumer"}
+            onClick={() => handleModeSwitch("consumer")}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 transition ${
+              mode === "consumer"
+                ? "bg-white text-slate-900 shadow-2xs"
+                : "text-slate-500 hover:text-slate-800"
+            }`}
+          >
+            <User className="h-3.5 w-3.5 text-emerald-600" />
+            Personal
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "business"}
+            onClick={() => handleModeSwitch("business")}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 transition ${
+              mode === "business"
+                ? "bg-slate-900 text-sky-300 shadow-2xs"
+                : "text-slate-500 hover:text-slate-800"
+            }`}
+          >
+            <Building2 className="h-3.5 w-3.5 text-sky-500" />
+            Business
+          </button>
+        </div>
       </header>
 
       {/* Optional Server URL Settings */}
@@ -397,6 +616,25 @@ export function App() {
           </div>
         )}
 
+        {/* Mode-Specific Audit Workspace */}
+        {mode === "business" ? (
+          <BusinessModePanel
+            apiBaseUrl={apiBaseUrl}
+            authenticated={session.authenticated}
+            scanning={businessScanning}
+            error={businessError}
+            result={businessResult}
+            highlightedCount={businessHighlightedCount}
+            category={policyCategory}
+            onCategoryChange={setPolicyCategory}
+            selectedFrameworks={selectedFrameworks}
+            onToggleFramework={handleToggleFramework}
+            onScan={() => void handleBusinessScanCurrentPage()}
+            onClearHighlights={() => void handleClearHighlights()}
+            onScrollToClause={(idx) => void handleScrollToClause(idx)}
+          />
+        ) : (
+          <>
         {/* Scan Controls */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
           <div>
@@ -859,12 +1097,23 @@ export function App() {
             </div>
           </div>
         )}
+          </>
+        )}
       </main>
 
-      {/* Mandatory Section 10 Legal Disclaimer */}
+      {/* Mandatory Section 10 Legal Disclaimer (Consumer vs Business) */}
       <footer className="border-t border-slate-200 bg-white px-4 py-3 text-[10px] leading-snug text-slate-500">
-        <p>{LEGAL_DISCLAIMER.ro}</p>
-        <p className="mt-1 text-slate-400">{LEGAL_DISCLAIMER.en}</p>
+        {mode === "business" ? (
+          <>
+            <p>{BUSINESS_AUDIT_DISCLAIMER.ro}</p>
+            <p className="mt-1 text-slate-400">{BUSINESS_AUDIT_DISCLAIMER.en}</p>
+          </>
+        ) : (
+          <>
+            <p>{LEGAL_DISCLAIMER.ro}</p>
+            <p className="mt-1 text-slate-400">{LEGAL_DISCLAIMER.en}</p>
+          </>
+        )}
       </footer>
     </div>
   );

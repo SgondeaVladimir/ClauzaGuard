@@ -269,6 +269,43 @@ export async function analyzePolicyFileWithMl(params: {
   return (await response.json()) as BusinessMlAnalyzeResponse;
 }
 
+export async function analyzePolicyTextWithMl(params: {
+  rawText: string;
+  workspaceId: string;
+  policyId: string;
+  category: string;
+  targetFrameworks: string[];
+  languageHint: string;
+  checkCrossDocContradictions: boolean;
+}): Promise<BusinessMlAnalyzeResponse> {
+  const response = await fetch(`${ML_ENGINE_URL}/v1/business/analyze/text`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Service-Token": ML_SERVICE_TOKEN,
+    },
+    body: JSON.stringify({
+      raw_text: params.rawText,
+      workspace_id: params.workspaceId,
+      policy_id: params.policyId,
+      category: params.category,
+      target_frameworks: params.targetFrameworks,
+      language_hint: params.languageHint,
+      check_cross_doc_contradictions: params.checkCrossDocContradictions,
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(180_000),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(
+      `Business wiki text analysis failed (${response.status}): ${errText}`,
+    );
+  }
+  return (await response.json()) as BusinessMlAnalyzeResponse;
+}
+
 export async function draftMissingControlWithMl(params: {
   controlCode: string;
   language: "ro" | "en";

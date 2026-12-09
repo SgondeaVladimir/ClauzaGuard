@@ -15,7 +15,10 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from pydantic import BaseModel, Field
 
 from app.api.routes import verify_service_token
-from app.business_pipeline.business_orchestrator import analyze_policy_file
+from app.business_pipeline.business_orchestrator import (
+    analyze_policy_file,
+    analyze_policy_text,
+)
 from app.business_pipeline.corp_scrubber import corporate_scrubber
 from app.business_pipeline.gap_mapper import (
     list_valid_control_codes,
@@ -59,6 +62,16 @@ class DraftMissingControlRequest(BaseModel):
 class DiffVersionsRequest(BaseModel):
     old_policy_id: str = Field(min_length=3, max_length=64)
     new_policy_id: str = Field(min_length=3, max_length=64)
+
+
+class BusinessAnalyzeTextRequest(BaseModel):
+    raw_text: str = Field(min_length=30, max_length=60_000)
+    workspace_id: str = ""
+    policy_id: str | None = None
+    category: str = "PROCEDURE_SOP"
+    target_frameworks: list[str] = Field(default_factory=lambda: ["SOP_QUALITY"])
+    language_hint: Literal["ro", "en", "auto"] = "auto"
+    check_cross_doc_contradictions: bool = True
 
 
 @business_router.post(
@@ -527,6 +540,25 @@ async def business_analyze_file(
         target_frameworks=parsed_fws,
         language_hint=language_hint,
         check_cross_doc_contradictions=check_cross_doc_contradictions,
+    )
+
+
+@business_router.post(
+    "/analyze/text",
+    dependencies=[Depends(verify_service_token)],
+)
+async def business_analyze_text(payload: BusinessAnalyzeTextRequest) -> dict[str, Any]:
+    """Phase B7 endpoint: Executes Business Mode Stages B1b-B6 on raw policy/SOP text
+    extracted from browser-hosted corporate wikis (Notion, Confluence, SharePoint).
+    """
+    return await analyze_policy_text(
+        raw_text=payload.raw_text,
+        workspace_id=payload.workspace_id,
+        policy_id=payload.policy_id,
+        category=payload.category,
+        target_frameworks=payload.target_frameworks,
+        language_hint=payload.language_hint,
+        check_cross_doc_contradictions=payload.check_cross_doc_contradictions,
     )
 
 

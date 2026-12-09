@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 import uuid
 from typing import Any, Literal
@@ -46,7 +47,8 @@ from app.business_pipeline.policy_synthesizer import (
 )
 from app.business_pipeline.sop_logic_auditor import audit_sop_logic
 from app.core.config import settings
-from app.pipeline.ocr_parser import ocr_parser
+from app.pipeline.models import ParsedBlock
+from app.pipeline.ocr_parser import normalize_romanian_text, ocr_parser
 from app.pipeline.rag_retriever import BgeM3Embedder, format_pgvector
 
 logger = logging.getLogger("clauzaguard.business.orchestrator")
@@ -185,19 +187,51 @@ def persist_policy_contradictions(
     return len(contradictions)
 
 
-async def analyze_policy_file(
+_CORP_RO_RE = re.compile(
+    r"\b(?:politic[ăa]|procedur[ăa]|regulament(?:ul)?|angajaț(?:ii|ilor)|angajat(?:ii|ilor)?|"
+    r"trebuie|obligați[ia]|responsabil(?:ul)?|revizuire|aprobat|încălcare|incalcare|"
+    r"securitat(?:e|ea)|confidențialitat|conform|către|fără|între|preveder(?:i|ile))\b",
+    re.IGNORECASE,
+)
+_CORP_EN_RE = re.compile(
+    r"\b(?:policy|procedure|runbook|employees|must|shall|should|owner|approved|"
+    r"review\s+date|effective\s+date|incident|backup|access\s+control|compliance|"
+    r"security|escalat(?:e|ion)|audit|within\s+\d+\s+(?:hours|days))\b",
+    re.IGNORECASE,
+)
+
+
+def detect_corporate_language(
+    text: str,
+    language_hint: Literal["ro", "en", "auto"] = "auto",
+) -> Literal["ro", "en"]:
+    """Detect Romanian vs English accurately on corporate policy & SOP wiki text."""
+    if language_hint in {"ro", "en"}:
+        return language_hint
+    ro_diacritics = sum(text.count(ch) for ch in "ăâîșțĂÂÎȘȚ")
+    ro_hits = len(_CORP_RO_RE.findall(text))
+    en_hits = len(_CORP_EN_RE.findall(text))
+    if ro_diacritics >= 3 or (ro_hits * 2 + ro_diacritics) > (en_hits * 2):
+        return "ro"
+    if en_hits > 0:
+        return "en"
+    return "ro"
+
+
+async def _run_business_pipeline(
     *,
-    content: bytes,
-    filename: str,
+    blocks: list[ParsedBlock],
+    detected_lang: Literal["ro", "en"],
+    ocr_used: bool,
     workspace_id: str = "",
     policy_id: str | None = None,
     category: str = "IT_SECURITY_POLICY",
     target_frameworks: list[str] | None = None,
-    language_hint: Literal["ro", "en", "auto"] = "auto",
     check_cross_doc_contradictions: bool = True,
+    started_at: float | None = None,
 ) -> dict[str, Any]:
-    """Execute full Business Mode Stages B1-B6 on an uploaded PDF/DOCX policy or SOP."""
-    start = time.perf_counter()
+    """Shared Stages B1b-B6 execution on layout/text ParsedBlocks."""
+    start = started_at if started_at is not None else time.perf_counter()
     frameworks = [
         fw.strip().upper()
         for fw in (target_frameworks or ["NIS2_RO", "ISO_27001_2022"])
@@ -206,15 +240,11 @@ async def analyze_policy_file(
     if not frameworks:
         frameworks = ["SOP_QUALITY"]
 
-    # Stage B1: Docling layout-aware parsing (reuses Consumer OCR singleton)
-    parsed = ocr_parser.parse_bytes(content, filename, language_hint=language_hint)
-    detected_lang = parsed.detected_language
-
     # Stage B2: Local Corporate Secret & Employee PII Scrubbing
     scrubbed_blocks = []
     total_redacted = 0
     redaction_counts: dict[str, int] = {}
-    for blk in parsed.blocks:
+    for blk in blocks:
         res = corporate_scrubber.scrub_text(blk.text)
         total_redacted += res.redacted_count
         for cat, n in res.counts_by_category.items():
@@ -462,7 +492,77 @@ async def analyze_policy_file(
             "controls_evaluated": len(gap_result.assessments),
             "contradiction_candidates": contradiction_result.candidate_pairs_evaluated,
             "nli_backend_used": contradiction_result.nli_backend_used,
-            "ocr_used": parsed.ocr_used,
+            "ocr_used": ocr_used,
             "processing_ms": elapsed_ms,
         },
     }
+
+
+async def analyze_policy_file(
+    *,
+    content: bytes,
+    filename: str,
+    workspace_id: str = "",
+    policy_id: str | None = None,
+    category: str = "IT_SECURITY_POLICY",
+    target_frameworks: list[str] | None = None,
+    language_hint: Literal["ro", "en", "auto"] = "auto",
+    check_cross_doc_contradictions: bool = True,
+) -> dict[str, Any]:
+    """Execute full Business Mode Stages B1-B6 on an uploaded PDF/DOCX policy or SOP."""
+    start = time.perf_counter()
+    parsed = ocr_parser.parse_bytes(content, filename, language_hint=language_hint)
+    return await _run_business_pipeline(
+        blocks=parsed.blocks,
+        detected_lang=parsed.detected_language,
+        ocr_used=parsed.ocr_used,
+        workspace_id=workspace_id,
+        policy_id=policy_id,
+        category=category,
+        target_frameworks=target_frameworks,
+        check_cross_doc_contradictions=check_cross_doc_contradictions,
+        started_at=start,
+    )
+
+
+async def analyze_policy_text(
+    *,
+    raw_text: str,
+    workspace_id: str = "",
+    policy_id: str | None = None,
+    category: str = "PROCEDURE_SOP",
+    target_frameworks: list[str] | None = None,
+    language_hint: Literal["ro", "en", "auto"] = "auto",
+    check_cross_doc_contradictions: bool = True,
+) -> dict[str, Any]:
+    """Execute Business Mode Stages B1b-B6 on live wiki/HTML policy text (Notion/Confluence/SharePoint)."""
+    start = time.perf_counter()
+    normalized = normalize_romanian_text(raw_text or "").strip()
+    detected_lang = detect_corporate_language(normalized, language_hint=language_hint)
+
+    blocks: list[ParsedBlock] = []
+    for idx, line in enumerate(normalized.splitlines()):
+        cleaned = re.sub(r"[ \t]+", " ", line).strip()
+        if not cleaned:
+            continue
+        blocks.append(
+            ParsedBlock(
+                index=idx,
+                text=cleaned,
+                page_number=1,
+                label="text",
+                bounding_box=None,
+            )
+        )
+
+    return await _run_business_pipeline(
+        blocks=blocks,
+        detected_lang=detected_lang,
+        ocr_used=False,
+        workspace_id=workspace_id,
+        policy_id=policy_id,
+        category=category,
+        target_frameworks=target_frameworks,
+        check_cross_doc_contradictions=check_cross_doc_contradictions,
+        started_at=start,
+    )

@@ -1,14 +1,18 @@
 import type { ExtensionMessage } from "../types";
-import { detectLegalPage, extractPageLegalText } from "./extractor";
+import {
+  detectInternalWikiPage,
+  detectLegalPage,
+  extractPageLegalText,
+} from "./extractor";
 import {
   applyHighlights,
   clearHighlights,
   scrollToHighlightedClause,
 } from "./highlighter";
 
-// Passively detect legal/Terms pages and notify background service worker to update badge
+// Passively detect consumer legal pages or internal policy/SOP wikis and notify background worker
 function notifyLegalDetection(): void {
-  const isLegal = detectLegalPage();
+  const isLegal = detectLegalPage() || detectInternalWikiPage();
   try {
     chrome.runtime.sendMessage({
       type: "LEGAL_PAGE_DETECTED",

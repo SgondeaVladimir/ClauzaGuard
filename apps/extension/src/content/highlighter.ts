@@ -7,15 +7,25 @@ function ensureHighlightStyles(): void {
   const style = document.createElement("style");
   style.id = STYLE_ELEMENT_ID;
   style.textContent = `
-    mark[data-clauzaguard="abusive"] {
-      background: rgba(239, 68, 68, 0.22) !important;
+    mark[data-clauzaguard="abusive"],
+    mark[data-clauzaguard="critical"] {
+      background: rgba(220, 38, 38, 0.22) !important;
       border-bottom: 2px solid #dc2626 !important;
       color: inherit !important;
       border-radius: 3px;
       padding: 1px 2px;
       transition: box-shadow 0.25s ease, background 0.25s ease;
     }
-    mark[data-clauzaguard="caution"] {
+    mark[data-clauzaguard="high"] {
+      background: rgba(234, 88, 12, 0.22) !important;
+      border-bottom: 2px solid #ea580c !important;
+      color: inherit !important;
+      border-radius: 3px;
+      padding: 1px 2px;
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    mark[data-clauzaguard="caution"],
+    mark[data-clauzaguard="medium"] {
       background: rgba(245, 158, 11, 0.25) !important;
       border-bottom: 2px solid #d97706 !important;
       color: inherit !important;
@@ -23,8 +33,16 @@ function ensureHighlightStyles(): void {
       padding: 1px 2px;
       transition: box-shadow 0.25s ease, background 0.25s ease;
     }
+    mark[data-clauzaguard="low"] {
+      background: rgba(2, 132, 199, 0.18) !important;
+      border-bottom: 2px solid #0284c7 !important;
+      color: inherit !important;
+      border-radius: 3px;
+      padding: 1px 2px;
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
     mark[data-clauzaguard-pulse="true"] {
-      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.45) !important;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.45) !important;
       background: rgba(239, 68, 68, 0.35) !important;
     }
   `;

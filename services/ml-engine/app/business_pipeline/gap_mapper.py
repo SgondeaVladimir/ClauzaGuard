@@ -145,6 +145,43 @@ def _tokenize_keywords(text: str) -> set[str]:
     }
 
 
+def _to_stem(token: str) -> str:
+    """Light RO/EN morphology stem so inflected nouns match cleanly (e.g. transferuri -> transf)."""
+    return token[:6] if len(token) >= 6 else token
+
+
+def _compute_framework_boilerplate_tokens(
+    controls: list[LoadedComplianceControl],
+) -> dict[str, set[str]]:
+    """Identify domain-generic boilerplate tokens appearing in >= 35% of controls in a framework
+    (e.g. 'gdpr', 'personal', 'data', 'date', 'regulament', 'intern', 'angajator', 'salariat').
+
+    Filtering these low-IDF tokens prevents unrelated controls from falsely matching on shared
+    framework vocabulary alone.
+    """
+    by_fw: dict[str, list[LoadedComplianceControl]] = {}
+    for ctrl in controls:
+        by_fw.setdefault(ctrl.framework, []).append(ctrl)
+
+    boilerplate: dict[str, set[str]] = {}
+    for fw, fw_controls in by_fw.items():
+        n = len(fw_controls)
+        if n < 4:
+            boilerplate[fw] = set()
+            continue
+        df: dict[str, int] = {}
+        for ctrl in fw_controls:
+            toks = _tokenize_keywords(
+                f"{ctrl.title} {ctrl.category} {ctrl.requirement_text} {' '.join(ctrl.mandatory_criteria)}"
+            )
+            for t in toks:
+                stem = _to_stem(t)
+                df[stem] = df.get(stem, 0) + 1
+        threshold = max(3, math.ceil(n * 0.35))
+        boilerplate[fw] = {stem for stem, count in df.items() if count >= threshold}
+    return boilerplate
+
+
 def load_controls_for_frameworks(
     frameworks: list[str],
 ) -> list[LoadedComplianceControl]:
@@ -438,12 +475,16 @@ def map_compliance_gaps(
         for stmt, vec in zip(searchable, raw_vecs, strict=True):
             statement_embeddings[stmt.statement_index] = vec
 
-    # Pre-tokenize statements once for fast lexical RRF fusion
+    # Pre-tokenize statements once for fast lexical RRF fusion & stem-based specificity matching
     stmt_tokens: dict[int, set[str]] = {
         s.statement_index: _tokenize_keywords(
             f"{s.section_heading or ''} {s.redacted_text or s.original_text}"
         )
         for s in searchable
+    }
+    stmt_stems: dict[int, set[str]] = {
+        idx: {_to_stem(t) for t in toks}
+        for idx, toks in stmt_tokens.items()
     }
     stmt_folded: dict[int, str] = {
         s.statement_index: _fold_diacritics(
@@ -452,15 +493,29 @@ def map_compliance_gaps(
         for s in searchable
     }
     full_folded = " ".join(stmt_folded.values())
+    fw_boilerplate = _compute_framework_boilerplate_tokens(controls)
 
     assessments: list[ControlAssessmentItem] = []
 
     for ctrl in controls:
-        ctrl_tokens = _tokenize_keywords(
+        bp = fw_boilerplate.get(ctrl.framework, set())
+        raw_ctrl_tokens = _tokenize_keywords(
             f"{ctrl.title} {ctrl.category} {ctrl.requirement_text} {' '.join(ctrl.mandatory_criteria)}"
         )
+        # Distinctive (high-IDF) stems for this specific control
+        ctrl_distinctive_stems = {
+            _to_stem(t) for t in raw_ctrl_tokens if _to_stem(t) not in bp
+        }
+        if not ctrl_distinctive_stems:
+            ctrl_distinctive_stems = {_to_stem(t) for t in raw_ctrl_tokens}
 
-        # Rank all searchable statements by dense cosine similarity and lexical overlap
+        title_distinctive_stems = {
+            _to_stem(t)
+            for t in _tokenize_keywords(ctrl.title)
+            if _to_stem(t) not in bp
+        }
+
+        # Rank all searchable statements by dense cosine similarity and distinctive lexical overlap
         dense_scores: list[tuple[int, float]] = []
         lex_scores: list[tuple[int, float]] = []
 
@@ -468,8 +523,9 @@ def map_compliance_gaps(
             s_idx = stmt.statement_index
             cos = _cosine_sim(ctrl.embedding, statement_embeddings.get(s_idx, []))
             overlap = (
-                len(ctrl_tokens & stmt_tokens[s_idx]) / max(1, min(len(ctrl_tokens), 14))
-                if ctrl_tokens
+                len(ctrl_distinctive_stems & stmt_stems[s_idx])
+                / max(1, min(len(ctrl_distinctive_stems), 12))
+                if ctrl_distinctive_stems
                 else 0.0
             )
             dense_scores.append((s_idx, cos))
@@ -510,6 +566,10 @@ def map_compliance_gaps(
         best_lex = best.lexical_overlap if best else 0.0
 
         combined_top_folded = " ".join(stmt_folded[c.statement_index] for c in top_3)
+        combined_top_stems: set[str] = set()
+        for c in top_3:
+            combined_top_stems |= stmt_stems[c.statement_index]
+
         rule = _STATUTORY_CHECKS.get(ctrl.control_code)
 
         # 1. Check explicit statutory CONFLICT first
@@ -521,6 +581,59 @@ def map_compliance_gaps(
             ):
                 is_conflicting = True
 
+        # Precompute distinctive topic & mandatory-criteria signal to distinguish genuine
+        # partial coverage from absent controls matching only framework boilerplate.
+        title_hits = len(title_distinctive_stems & combined_top_stems)
+        distinctive_hits = len(ctrl_distinctive_stems & combined_top_stems)
+
+        rule_matched_patterns = 0
+        rule_total_patterns = 0
+        if rule and "required_patterns" in rule:
+            patterns = rule["required_patterns"]
+            if isinstance(patterns, list):
+                rule_total_patterns = len(patterns)
+                rule_matched_patterns = sum(
+                    1
+                    for p in patterns
+                    if isinstance(p, re.Pattern) and bool(p.search(combined_top_folded))
+                )
+
+        crit_hits = 0
+        for crit in ctrl.mandatory_criteria:
+            c_stems = {
+                _to_stem(t) for t in _tokenize_keywords(crit) if _to_stem(t) not in bp
+            }
+            if not c_stems:
+                c_stems = {_to_stem(t) for t in _tokenize_keywords(crit)}
+            if not c_stems:
+                continue
+            matched_c = len(c_stems & combined_top_stems)
+            if matched_c >= 2 or (len(c_stems) <= 5 and matched_c >= 1) or (matched_c / len(c_stems) >= 0.22):
+                crit_hits += 1
+
+        # Determine whether the control topic is genuinely absent (MISSING):
+        # - No candidates, OR cosine < 0.58 with low distinctive lexical overlap, OR
+        # - Statutory rule has 0 matched patterns (topic itself absent) and weak semantic match (< 0.72), OR
+        # - Generic control has 0 title hits & 0 criteria hits with modest semantic match (< 0.68).
+        is_missing = (
+            not best
+            or (best_cos < MIN_SEMANTIC_COVERAGE_THRESHOLD and best_lex < 0.22)
+            or (rule_total_patterns > 0 and rule_matched_patterns == 0 and best_cos < 0.72)
+            or (
+                rule_total_patterns == 0
+                and title_hits == 0
+                and crit_hits == 0
+                and distinctive_hits <= 1
+                and best_cos < 0.68
+            )
+            or (
+                rule_total_patterns == 0
+                and title_hits == 0
+                and best_lex < 0.10
+                and best_cos < 0.68
+            )
+        )
+
         status: CoverageStatus
         gap_explanation: str | None = None
 
@@ -531,7 +644,7 @@ def map_compliance_gaps(
                 if is_ro
                 else f"Policy contains provisions directly conflicting with {ctrl.statutory_reference}."
             )
-        elif not best or (best_cos < MIN_SEMANTIC_COVERAGE_THRESHOLD and best_lex < 0.22):
+        elif is_missing:
             status = "MISSING"
             if rule:
                 gap_explanation = str(rule["missing_ro"] if is_ro else rule["missing_en"])
@@ -557,31 +670,12 @@ def map_compliance_gaps(
                 and primary_pred.severity in {"CRITICAL", "HIGH"}
             )
 
-            criteria_satisfied = True
-            if rule and "required_patterns" in rule:
-                patterns = rule["required_patterns"]
-                if isinstance(patterns, list):
-                    criteria_satisfied = all(
-                        isinstance(p, re.Pattern) and bool(p.search(combined_top_folded))
-                        for p in patterns
-                    )
+            if rule_total_patterns > 0:
+                criteria_satisfied = rule_matched_patterns == rule_total_patterns
             else:
-                # Generic criteria check across top-3 matched statements
-                crit_hits = 0
-                for crit in ctrl.mandatory_criteria:
-                    c_toks = _tokenize_keywords(crit)
-                    if not c_toks:
-                        continue
-                    matched_toks = sum(
-                        1
-                        for t in c_toks
-                        if t in combined_top_folded
-                    )
-                    if matched_toks / len(c_toks) >= 0.16:
-                        crit_hits += 1
                 required_hits = max(1, math.ceil(len(ctrl.mandatory_criteria) * 0.5))
                 criteria_satisfied = (
-                    best_cos >= 0.64 and crit_hits >= required_hits
+                    best_cos >= 0.64 and crit_hits >= required_hits and (title_hits >= 1 or best_lex >= 0.16)
                 )
 
             if (
