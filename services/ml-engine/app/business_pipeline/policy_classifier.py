@@ -275,6 +275,12 @@ _LEGAL_CONFLICT_PATTERNS: list[tuple[str, re.Pattern[str], str, str, str]] = [
 ]
 
 
+_CLAUSE_VERB_RE = re.compile(
+    r"(?i)\b(?:must|shall|should|will|may|trebuie|este\s+obligat|sunt\s+obligati|"
+    r"se\s+verifica|se\s+testeaza|se\s+aplica|se\s+interzice|ar\s+trebui)\b"
+)
+
+
 def _heading_depth(text: str) -> tuple[int, str] | None:
     stripped = re.sub(r"\s+", " ", text).strip()
     if len(stripped) < 4 or len(stripped) > 125:
@@ -282,12 +288,15 @@ def _heading_depth(text: str) -> tuple[int, str] | None:
     # Sentences and numbered SOP steps end with punctuation; headings do not
     if stripped.endswith((".", "!", "?", ";")):
         return None
+    # Lines with normative verbs (e.g., wrapped PDF clause "2.1. Backup restore must...") are never headings
+    if _CLAUSE_VERB_RE.search(_fold_diacritics(stripped)):
+        return None
 
     m_num = _NUMERIC_HEADING_RE.match(stripped)
     if m_num:
         num_part = m_num.group(1)
-        # Skip list items that are full sentences (e.g. "1. Employees must report...")
-        if len(stripped.split()) > 14:
+        # Skip list items that are long prose clauses
+        if len(stripped.split()) > 10:
             return None
         depth = num_part.count(".") + 1
         return depth, stripped
@@ -316,13 +325,38 @@ def _split_into_sentences(text: str) -> list[str]:
     return result
 
 
+def _merge_wrapped_pdf_blocks(blocks: list[ParsedBlock]) -> list[ParsedBlock]:
+    """Rejoin sentences split across adjacent PDF lines when the next line starts lowercase."""
+    merged: list[ParsedBlock] = []
+    for blk in blocks:
+        txt = blk.text.strip()
+        if not txt:
+            continue
+        if (
+            merged
+            and merged[-1].page_number == blk.page_number
+            and not merged[-1].text.rstrip().endswith((".", "!", "?", ";", ":"))
+            and _heading_depth(merged[-1].text) is None
+            and not _METADATA_LINE_RE.match(_fold_diacritics(merged[-1].text))
+            and not _METADATA_LINE_RE.match(_fold_diacritics(txt))
+            and _heading_depth(txt) is None
+            and txt[0].islower()
+        ):
+            prev = merged[-1]
+            merged[-1] = prev.model_copy(update={"text": f"{prev.text.rstrip()} {txt}"})
+        else:
+            merged.append(blk)
+    return merged
+
+
 def segment_policy_blocks(blocks: list[ParsedBlock]) -> list[PolicyStatementItem]:
     """Segment Docling blocks into hierarchical Policy Statements preserving section paths & bboxes."""
+    normalized_blocks = _merge_wrapped_pdf_blocks(blocks)
     statements: list[PolicyStatementItem] = []
     heading_stack: dict[int, str] = {}
     idx = 0
 
-    for block in blocks:
+    for block in normalized_blocks:
         raw_text = block.text.strip()
         if len(raw_text) < 4:
             continue

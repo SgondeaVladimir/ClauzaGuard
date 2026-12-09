@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from pydantic import BaseModel, Field
 
 from app.api.routes import verify_service_token
+from app.business_pipeline.business_orchestrator import analyze_policy_file
 from app.business_pipeline.corp_scrubber import corporate_scrubber
 from app.business_pipeline.gap_mapper import (
     list_valid_control_codes,
@@ -462,3 +463,62 @@ async def business_gap_audit(
             "processing_ms": elapsed_ms,
         },
     }
+
+
+@business_router.post(
+    "/analyze/file",
+    dependencies=[Depends(verify_service_token)],
+)
+async def business_analyze_file(
+    file: Annotated[UploadFile, File(...)],
+    workspace_id: Annotated[str, Form()] = "",
+    policy_id: Annotated[str | None, Form()] = None,
+    category: Annotated[str, Form()] = "IT_SECURITY_POLICY",
+    target_frameworks: Annotated[str, Form()] = '["NIS2_RO", "ISO_27001_2022"]',
+    language_hint: Annotated[Literal["ro", "en", "auto"], Form()] = "auto",
+    check_cross_doc_contradictions: Annotated[bool, Form()] = True,
+) -> dict[str, Any]:
+    """Section 6.1 endpoint: Executes full Business Mode Stages B1-B6 on an uploaded
+    corporate policy or SOP PDF/DOCX, including intra- and cross-document contradiction
+    detection and optional PostgreSQL pgvector + contradiction persistence.
+    """
+    filename = file.filename or "policy.pdf"
+    ext = Path(filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unsupported file extension '{ext}'. Allowed: {sorted(ALLOWED_EXTENSIONS)}",
+        )
+
+    content = await file.read()
+    if not content:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded file is empty.",
+        )
+    if len(content) > settings.max_upload_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=f"File exceeds maximum size of {settings.max_upload_bytes // (1024 * 1024)} MB.",
+        )
+
+    try:
+        parsed_fws = json.loads(target_frameworks)
+        if not isinstance(parsed_fws, list) or not all(isinstance(x, str) for x in parsed_fws):
+            raise ValueError("target_frameworks must be a JSON string array")
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid target_frameworks JSON: {exc}",
+        ) from exc
+
+    return await analyze_policy_file(
+        content=content,
+        filename=filename,
+        workspace_id=workspace_id,
+        policy_id=policy_id,
+        category=category,
+        target_frameworks=parsed_fws,
+        language_hint=language_hint,
+        check_cross_doc_contradictions=check_cross_doc_contradictions,
+    )

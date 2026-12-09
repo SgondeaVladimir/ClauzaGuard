@@ -55,6 +55,9 @@ class Settings(BaseSettings):
         Path(__file__).resolve().parents[2] / "models" / "policy-classifier"
     )
     enable_local_nli: bool = True
+    nli_model_name: str = "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+    nli_contradiction_threshold: float = 0.72
+    contradiction_max_llm_pairs: int = 15
 
     @property
     def cors_origins_list(self) -> list[str]:
